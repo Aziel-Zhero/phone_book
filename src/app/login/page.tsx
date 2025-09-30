@@ -25,7 +25,7 @@ export default function LoginPage() {
         <PixelBlast
           variant="circle"
           pixelSize={4}
-          color="#FFFFFF"
+          color="#0E7104"
           patternScale={2.75}
           patternDensity={1.2}
           pixelSizeJitter={0}
