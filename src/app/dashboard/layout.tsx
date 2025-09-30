@@ -5,9 +5,17 @@ import * as React from 'react';
 import {
   Home,
   Users,
-  PlusCircle,
   LogOut,
   List,
+  Laptop,
+  Building,
+  Briefcase,
+  LayoutGrid,
+  Stethoscope,
+  UserPlus,
+  UserMinus,
+  Settings,
+  Building2,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -24,7 +32,6 @@ import {
   SidebarTrigger,
   SidebarInset,
 } from '@/components/ui/sidebar';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 export default function DashboardLayout({
@@ -67,32 +74,123 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
+            
             <SidebarMenuItem>
-               <Link href="/dashboard/contacts" passHref legacyBehavior>
-                <SidebarMenuButton asChild isActive={isActive('/dashboard/contacts')}>
+               <Link href="/dashboard/ti" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/ti')}>
                   <a>
-                    <List />
-                    <span>Lista de Contatos</span>
+                    <Laptop />
+                    <span>Tecnologia da Informação</span>
                   </a>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
+
             <SidebarMenuItem>
-               <Link href="/dashboard/contacts/new" passHref legacyBehavior>
-                 <SidebarMenuButton asChild isActive={isActive('/dashboard/contacts/new')}>
-                    <a>
-                      <PlusCircle />
-                      <span>Cadastrar Contato</span>
-                    </a>
-                 </SidebarMenuButton>
-                </Link>
+               <Link href="/dashboard/hospital" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/hospital')}>
+                  <a>
+                    <Building />
+                    <span>Hospital</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
             </SidebarMenuItem>
+
             <SidebarMenuItem>
-              <Link href="/dashboard/users" passHref legacyBehavior>
-                <SidebarMenuButton asChild isActive={isActive('/dashboard/users')}>
+               <Link href="/dashboard/sede" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/sede')}>
+                  <a>
+                    <Building2 />
+                    <span>Sede</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+
+            <SidebarMenuItem>
+               <Link href="/dashboard/unimeds" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/unimeds')}>
+                  <a>
+                    <Building />
+                    <span>Unimeds</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem>
+               <Link href="/dashboard/corporativo" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/corporativo')}>
+                  <a>
+                    <Briefcase />
+                    <span>Corporativos</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            
+            <SidebarMenuItem>
+               <Link href="/dashboard/outros-setores" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/outros-setores')}>
+                  <a>
+                    <LayoutGrid />
+                    <span>Outros Setores</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+
+            <SidebarMenuItem>
+               <Link href="/dashboard/medicos-cooperados" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/medicos-cooperados')}>
+                  <a>
+                    <Stethoscope />
+                    <span>Médicos Cooperados</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+
+             <SidebarMenuItem>
+               <Link href="/dashboard/outros-medicos" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/outros-medicos')}>
+                  <a>
+                    <UserPlus />
+                    <span>Outros Médicos</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+
+            <SidebarMenuItem>
+              <Link href="/dashboard/funcionarios" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/funcionarios')}>
                   <a>
                     <Users />
-                    <span>Usuários</span>
+                    <span>Funcionários</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+
+            <SidebarMenuItem>
+              <Link href="/dashboard/ex-funcionarios" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/ex-funcionarios')}>
+                  <a>
+                    <UserMinus />
+                    <span>Ex-funcionários</span>
+                  </a>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+
+            <SidebarMenuItem>
+              <Link href="/dashboard/personalizado" passHref legacyBehavior>
+                <SidebarMenuButton asChild isActive={isActive('/dashboard/personalizado')}>
+                  <a>
+                    <Settings />
+                    <span>Personalizado</span>
                   </a>
                 </SidebarMenuButton>
               </Link>
