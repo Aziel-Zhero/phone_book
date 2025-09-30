@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Mail, Phone, Settings } from 'lucide-react';
+import { Phone, Star } from 'lucide-react';
 import type { Contact } from '@/lib/contacts-data';
 import AnimationSuggester from './animation-suggester';
 
@@ -42,17 +42,10 @@ const ContactNode: React.FC<NodeProps<Contact>> = ({ data }) => {
             </div>
           )}
         </CardContent>
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-muted-foreground hover:text-primary">
-              <Settings className="h-5 w-5" />
-              <span className="sr-only">Animation Settings</span>
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-96" side="right">
-            <AnimationSuggester />
-          </PopoverContent>
-        </Popover>
+          <div className="absolute top-2 right-2 text-muted-foreground">
+            <Star className="h-5 w-5 text-amber-400 fill-amber-400" />
+            <span className="sr-only">Decoration</span>
+          </div>
       </Card>
       <Handle type="source" position={Position.Bottom} className="!bg-accent w-3 h-3" />
     </>

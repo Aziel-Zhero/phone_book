@@ -3,6 +3,7 @@
 import React, { useMemo } from 'react';
 import ReactFlow, { Background } from 'reactflow';
 import 'reactflow/dist/style.css';
+import Image from 'next/image';
 
 import { contacts } from '@/lib/contacts-data';
 import type { Contact } from '@/lib/contacts-data';
@@ -14,17 +15,6 @@ import { TreeDeciduous } from 'lucide-react';
 const nodeTypes = {
   contact: ContactNode,
 };
-
-function Logo() {
-  return (
-    <div className="flex items-center gap-2">
-      <div className="bg-primary rounded-full p-2">
-        <TreeDeciduous className="h-6 w-6 text-primary-foreground" />
-      </div>
-      <span className="font-bold text-xl text-primary hidden sm:inline">AGENDA</span>
-    </div>
-  )
-}
 
 const nodePositions: { [key: number]: { x: number; y: number } } = {
   1: { x: 350, y: -200 },   // Joao
@@ -77,7 +67,7 @@ export default function Home() {
       <header className="sticky top-0 z-10 w-full border-b bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Link href="/dashboard">
-            <Logo />
+            <Image src="/logo.png" alt="Logo" width={150} height={40} />
           </Link>
           <nav className="flex items-center gap-2">
             <Button variant="ghost" asChild>
@@ -108,7 +98,7 @@ export default function Home() {
             <Background />
           </ReactFlow>
         </div>
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+        <div className="absolute inset-0 flex items-center justify-center z-10">
           <div className="text-center flex flex-col items-center gap-4">
             <h2 className="text-2xl font-bold text-primary">Bem-vindo a Agenda Telefonica</h2>
              <div className="flex items-center gap-4 text-primary/30 opacity-80">
