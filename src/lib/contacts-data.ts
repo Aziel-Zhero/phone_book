@@ -16,7 +16,7 @@ export const contacts: Contact[] = [
         "nome": "João da Silva",
         "setor": "Vendas",
         "ramal": "1234",
-        "telefone": "",
+        "telefone": "(12) 3333-1111",
         "email": "joao.silva@unimed.com.br",
         "observacoes": "Gerente de Contas Chave",
         "cargo": "Gerente de Contas"
@@ -35,8 +35,8 @@ export const contacts: Contact[] = [
         "id": 3,
         "nome": "Carlos Pereira",
         "setor": "Desenvolvimento",
-        "ramal": "1236",
-        "telefone": "11 2345-6789",
+        "ramal": "1236 / 1237 / 1238 / 1239",
+        "telefone": "(12) 3333-2222 / (12) 3333-2223",
         "email": "carlos.pereira@unimed.com.br",
         "observacoes": "Desenvolvedor Full Stack Sênior",
         "cargo": "Desenvolvedor Sênior"
@@ -45,8 +45,8 @@ export const contacts: Contact[] = [
         "id": 4,
         "nome": "Ana Costa",
         "setor": "Recursos Humanos",
-        "ramal": "",
-        "telefone": "11 3456-7890",
+        "ramal": "1240",
+        "telefone": "",
         "email": "ana.costa@unimed.com.br",
         "observacoes": "Gerente de RH",
         "cargo": "Gerente de RH"
@@ -55,8 +55,8 @@ export const contacts: Contact[] = [
         "id": 5,
         "nome": "Pedro Santos",
         "setor": "Design",
-        "ramal": "1238",
-        "telefone": "",
+        "ramal": "1241",
+        "telefone": "(12) 3333-4444",
         "email": "pedro.santos@unimed.com.br",
         "observacoes": "UI/UX Designer",
         "cargo": "UI/UX Designer"
@@ -75,7 +75,7 @@ export const contacts: Contact[] = [
         "id": 7,
         "nome": "Lucas Gomes",
         "setor": "Suporte Técnico",
-        "ramal": "",
+        "ramal": "1242 / 1243",
         "telefone": "",
         "email": "lucas.gomes@unimed.com.br",
         "observacoes": "Atendimento Nível 2",
@@ -105,7 +105,7 @@ export const contacts: Contact[] = [
         "id": 10,
         "nome": "Camila Martins",
         "setor": "Marketing",
-        "ramal": "",
+        "ramal": "1244",
         "telefone": "",
         "email": "camila.martins@unimed.com.br",
         "observacoes": "Especialista em SEO",
@@ -212,4 +212,5 @@ export const contacts: Contact[] = [
         "cargo": "Scrum Master"
     }
 ];
+
 

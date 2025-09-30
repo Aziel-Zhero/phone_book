@@ -87,11 +87,11 @@ export default function TiPage() {
             {paginatedContacts.length > 0 ? (
               paginatedContacts.map((contact) => (
                 <TableRow key={contact.id}>
-                  <TableCell>{contact.setor}</TableCell>
-                  <TableCell className="font-medium">{contact.nome}</TableCell>
-                  <TableCell>{contact.ramal}</TableCell>
-                  <TableCell>{contact.telefone}</TableCell>
-                  <TableCell>{contact.observacoes}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.setor}</TableCell>
+                  <TableCell className="font-medium py-2 px-4">{contact.nome}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.ramal}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.telefone}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.observacoes}</TableCell>
                 </TableRow>
               ))
             ) : (
