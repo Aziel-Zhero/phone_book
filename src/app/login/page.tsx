@@ -44,16 +44,16 @@ export default function LoginPage() {
 
             <div className="bg-white p-8 pt-20">
               <form method="POST" action="" onSubmit={handleLogin} className="flex flex-col gap-6">
-                <div className="flex items-center gap-2">
-                  <Label htmlFor="inputEmail" className="text-gray-700 whitespace-nowrap text-sm">Usuário</Label>
+                <div className="grid grid-cols-[auto_1fr] items-center gap-2">
+                  <Label htmlFor="inputEmail" className="text-gray-700 whitespace-nowrap text-sm text-right">Usuário</Label>
                   <Input type="text" id="inputEmail" name="login" autoComplete="username"
-                    className="flex-grow p-2 text-xs bg-transparent border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite seu usuário" required autoFocus />
+                    className="p-2 text-xs bg-transparent border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite seu usuário" required autoFocus />
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <Label htmlFor="inputPassword" className="text-gray-700 whitespace-nowrap text-sm">Senha</Label>
+                <div className="grid grid-cols-[auto_1fr] items-center gap-2">
+                  <Label htmlFor="inputPassword" className="text-gray-700 whitespace-nowrap text-sm text-right">Senha</Label>
                   <Input type="password" id="inputPassword" name="senha" autoComplete="current-password"
-                    className="flex-grow p-2 text-xs bg-transparent border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite sua senha" required />
+                    className="p-2 text-xs bg-transparent border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite sua senha" required />
                 </div>
 
                 <Button type="submit"
