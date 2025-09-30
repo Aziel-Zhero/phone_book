@@ -34,7 +34,7 @@ export default function TiPage() {
       contact.nome.toLowerCase().includes(lowercasedFilter) ||
       contact.setor.toLowerCase().includes(lowercasedFilter) ||
       contact.ramal.toLowerCase().includes(lowercasedFilter) ||
-      contact.celular.toLowerCase().includes(lowercasedFilter) ||
+      contact.telefone.toLowerCase().includes(lowercasedFilter) ||
       contact.observacoes.toLowerCase().includes(lowercasedFilter)
     );
     setFilteredContacts(filtered);
@@ -76,10 +76,10 @@ export default function TiPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Nome</TableHead>
               <TableHead>Setor</TableHead>
+              <TableHead>Nome</TableHead>
               <TableHead>Ramal</TableHead>
-              <TableHead>Celular</TableHead>
+              <TableHead>Telefone</TableHead>
               <TableHead>Observações</TableHead>
             </TableRow>
           </TableHeader>
@@ -87,10 +87,10 @@ export default function TiPage() {
             {paginatedContacts.length > 0 ? (
               paginatedContacts.map((contact) => (
                 <TableRow key={contact.id}>
-                  <TableCell className="font-medium">{contact.nome}</TableCell>
                   <TableCell>{contact.setor}</TableCell>
+                  <TableCell className="font-medium">{contact.nome}</TableCell>
                   <TableCell>{contact.ramal}</TableCell>
-                  <TableCell>{contact.celular}</TableCell>
+                  <TableCell>{contact.telefone}</TableCell>
                   <TableCell>{contact.observacoes}</TableCell>
                 </TableRow>
               ))

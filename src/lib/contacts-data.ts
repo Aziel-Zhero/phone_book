@@ -4,9 +4,10 @@ export type Contact = {
   nome: string;
   setor: string;
   ramal: string;
-  celular: string;
+  telefone: string;
   email: string;
   observacoes: string;
+  cargo: string;
 };
 
 export const contacts: Contact[] = [
@@ -15,180 +16,200 @@ export const contacts: Contact[] = [
         "nome": "João da Silva",
         "setor": "Vendas",
         "ramal": "1234",
-        "celular": "11 98765-4321",
+        "telefone": "",
         "email": "joao.silva@unimed.com.br",
-        "observacoes": "Gerente de Contas Chave"
+        "observacoes": "Gerente de Contas Chave",
+        "cargo": "Gerente de Contas"
     },
     {
         "id": 2,
         "nome": "Maria Oliveira",
         "setor": "Marketing",
         "ramal": "1235",
-        "celular": "11 98765-4322",
+        "telefone": "",
         "email": "maria.oliveira@unimed.com.br",
-        "observacoes": "Especialista em Mídias Sociais"
+        "observacoes": "Especialista em Mídias Sociais",
+        "cargo": "Especialista em Mídias"
     },
     {
         "id": 3,
         "nome": "Carlos Pereira",
         "setor": "Desenvolvimento",
         "ramal": "1236",
-        "celular": "11 98765-4323",
+        "telefone": "11 2345-6789",
         "email": "carlos.pereira@unimed.com.br",
-        "observacoes": "Desenvolvedor Full Stack Sênior"
+        "observacoes": "Desenvolvedor Full Stack Sênior",
+        "cargo": "Desenvolvedor Sênior"
     },
     {
         "id": 4,
         "nome": "Ana Costa",
         "setor": "Recursos Humanos",
-        "ramal": "1237",
-        "celular": "11 98765-4324",
+        "ramal": "",
+        "telefone": "11 3456-7890",
         "email": "ana.costa@unimed.com.br",
-        "observacoes": "Gerente de RH"
+        "observacoes": "Gerente de RH",
+        "cargo": "Gerente de RH"
     },
     {
         "id": 5,
         "nome": "Pedro Santos",
         "setor": "Design",
         "ramal": "1238",
-        "celular": "11 98765-4325",
+        "telefone": "",
         "email": "pedro.santos@unimed.com.br",
-        "observacoes": "UI/UX Designer"
+        "observacoes": "UI/UX Designer",
+        "cargo": "UI/UX Designer"
     },
     {
         "id": 6,
         "nome": "Juliana Ferreira",
         "setor": "Financeiro",
-        "ramal": "1239",
-        "celular": "11 98765-4326",
+        "ramal": "",
+        "telefone": "",
         "email": "juliana.ferreira@unimed.com.br",
-        "observacoes": "Analista Financeiro"
+        "observacoes": "Analista Financeiro",
+        "cargo": "Analista Financeiro"
     },
     {
         "id": 7,
         "nome": "Lucas Gomes",
         "setor": "Suporte Técnico",
-        "ramal": "1240",
-        "celular": "11 98765-4327",
+        "ramal": "",
+        "telefone": "",
         "email": "lucas.gomes@unimed.com.br",
-        "observacoes": "Atendimento Nível 2"
+        "observacoes": "Atendimento Nível 2",
+        "cargo": "Suporte Nível 2"
     },
     {
         "id": 8,
         "nome": "Beatriz Lima",
         "setor": "Projetos",
-        "ramal": "1241",
-        "celular": "11 98765-4328",
+        "ramal": "",
+        "telefone": "",
         "email": "beatriz.lima@unimed.com.br",
-        "observacoes": "Gerente de Projetos"
+        "observacoes": "Gerente de Projetos",
+        "cargo": "Gerente de Projetos"
     },
     {
         "id": 9,
         "nome": "Fernando Almeida",
         "setor": "Infraestrutura",
-        "ramal": "1242",
-        "celular": "11 98765-4329",
+        "ramal": "",
+        "telefone": "",
         "email": "fernando.almeida@unimed.com.br",
-        "observacoes": "Engenheiro de Redes"
+        "observacoes": "Engenheiro de Redes",
+        "cargo": "Engenheiro de Redes"
     },
     {
         "id": 10,
         "nome": "Camila Martins",
         "setor": "Marketing",
-        "ramal": "1243",
-        "celular": "11 98765-4330",
+        "ramal": "",
+        "telefone": "",
         "email": "camila.martins@unimed.com.br",
-        "observacoes": "Especialista em SEO"
+        "observacoes": "Especialista em SEO",
+        "cargo": "Especialista em SEO"
     },
     {
         "id": 11,
         "nome": "Ricardo Souza",
         "setor": "Desenvolvimento",
-        "ramal": "1244",
-        "celular": "11 98765-4331",
+        "ramal": "",
+        "telefone": "",
         "email": "ricardo.souza@unimed.com.br",
-        "observacoes": "Desenvolvedor Backend"
+        "observacoes": "Desenvolvedor Backend",
+        "cargo": "Desenvolvedor Backend"
     },
     {
         "id": 12,
         "nome": "Fernanda Costa",
         "setor": "Recursos Humanos",
-        "ramal": "1245",
-        "celular": "11 98765-4332",
+        "ramal": "",
+        "telefone": "",
         "email": "fernanda.costa@unimed.com.br",
-        "observacoes": "Analista de Recrutamento"
+        "observacoes": "Analista de Recrutamento",
+        "cargo": "Recrutadora"
     },
     {
         "id": 13,
         "nome": "Marcos Ribeiro",
         "setor": "Suporte Técnico",
-        "ramal": "1246",
-        "celular": "11 98765-4333",
+        "ramal": "",
+        "telefone": "",
         "email": "marcos.ribeiro@unimed.com.br",
-        "observacoes": "Atendimento Nível 1"
+        "observacoes": "Atendimento Nível 1",
+        "cargo": "Suporte Nível 1"
     },
     {
         "id": 14,
         "nome": "Aline Pereira",
         "setor": "Financeiro",
-        "ramal": "1247",
-        "celular": "11 98765-4334",
+        "ramal": "",
+        "telefone": "",
         "email": "aline.pereira@unimed.com.br",
-        "observacoes": "Contas a Pagar"
+        "observacoes": "Contas a Pagar",
+        "cargo": "Financeiro"
     },
     {
         "id": 15,
         "nome": "Gustavo Lima",
         "setor": "Vendas",
-        "ramal": "1248",
-        "celular": "11 98765-4335",
+        "ramal": "",
+        "telefone": "",
         "email": "gustavo.lima@unimed.com.br",
-        "observacoes": "Executivo de Vendas"
+        "observacoes": "Executivo de Vendas",
+        "cargo": "Vendedor"
     },
     {
         "id": 16,
         "nome": "Larissa Fernandes",
         "setor": "Design",
-        "ramal": "1249",
-        "celular": "11 98765-4336",
+        "ramal": "",
+        "telefone": "",
         "email": "larissa.fernandes@unimed.com.br",
-        "observacoes": "Web Designer"
+        "observacoes": "Web Designer",
+        "cargo": "Web Designer"
     },
     {
         "id": 17,
         "nome": "Thiago Martins",
         "setor": "Desenvolvimento",
         "ramal": "1250",
-        "celular": "11 98765-4337",
+        "telefone": "",
         "email": "thiago.martins@unimed.com.br",
-        "observacoes": "Desenvolvedor Frontend"
+        "observacoes": "Desenvolvedor Frontend",
+        "cargo": "Desenvolvedor Frontend"
     },
     {
         "id": 18,
         "nome": "Bruna Gonçalves",
         "setor": "Marketing",
-        "ramal": "1251",
-        "celular": "11 98765-4338",
+        "ramal": "",
+        "telefone": "",
         "email": "bruna.goncalves@unimed.com.br",
-        "observacoes": "Analista de Conteúdo"
+        "observacoes": "Analista de Conteúdo",
+        "cargo": "Analista de Conteúdo"
     },
     {
         "id": 19,
         "nome": "Rafael Azevedo",
         "setor": "Infraestrutura",
-        "ramal": "1252",
-        "celular": "11 98765-4339",
+        "ramal": "",
+        "telefone": "",
         "email": "rafael.azevedo@unimed.com.br",
-        "observacoes": "Administrador de Sistemas"
+        "observacoes": "Administrador de Sistemas",
+        "cargo": "SysAdmin"
     },
     {
         "id": 20,
         "nome": "Patrícia Nogueira",
         "setor": "Projetos",
-        "ramal": "1253",
-        "celular": "11 98765-4340",
+        "ramal": "",
+        "telefone": "",
         "email": "patricia.nogueira@unimed.com.br",
-        "observacoes": "Scrum Master"
+        "observacoes": "Scrum Master",
+        "cargo": "Scrum Master"
     }
 ];
 
