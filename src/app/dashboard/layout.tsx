@@ -14,6 +14,7 @@ import {
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { cn } from "@/lib/utils";
+import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -85,17 +86,16 @@ function Header() {
     <header className="bg-primary text-primary-foreground shadow-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <div className="flex items-center gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="h-8 w-8"><rect width="256" height="256" fill="none"/><path d="M128,24a104,104,0,1,0,104,104A104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-40-88a40,40,0,0,1,74.58-20.44l-54.14,54.14A39.85,39.85,0,0,1,88,128Zm40,40a40,40,0,0,1-74.58,20.44l54.14-54.14A39.85,39.85,0,0,1,168,128Z" fill="currentColor"/></svg>
-          <h1 className="text-xl font-bold">
-            Unimed Contacts
-          </h1>
+          <Link href="/dashboard">
+            <Image src="/logocoop.png" alt="Unimed Logo" width={150} height={40} />
+          </Link>
         </div>
         <div className="flex items-center gap-4">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="flex items-center gap-2 focus:ring-0">
                 <Avatar className="h-9 w-9">
-                  <AvatarImage src="https://picsum.photos/seed/user/100/100" />
+                  <AvatarImage src="/man.png" />
                   <AvatarFallback>U</AvatarFallback>
                 </Avatar>
                 <span className="hidden sm:inline">Nome do Usuário</span>
