@@ -74,15 +74,15 @@ export default function Home() {
 
   return (
     <div className="bg-background text-foreground h-screen flex flex-col">
-       <header className="sticky top-0 z-10 w-full border-b bg-background/80 backdrop-blur-sm">
+       <header className="sticky top-0 z-10 w-full border-b bg-primary text-primary-foreground shadow-md">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Link href="/dashboard">
-            <Image src="/logo.png" alt="Logo" width={150} height={40} />
+            <Image src="/logocoop.png" alt="Logo" width={150} height={40} />
           </Link>
           <nav className="flex items-center gap-2">
              <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="ghost">Relatar Problema</Button>
+                <Button variant="ghost" className="hover:bg-primary/80 hover:text-primary-foreground">Relatar Problema</Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
@@ -105,7 +105,7 @@ export default function Home() {
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
-            <Button variant="ghost" asChild>
+            <Button variant="ghost" asChild className="hover:bg-primary/80 hover:text-primary-foreground">
               <Link href="/login">Login</Link>
             </Button>
           </nav>
