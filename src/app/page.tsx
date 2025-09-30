@@ -15,7 +15,7 @@ const nodeTypes = {
   contact: ContactNode,
 };
 
-const CIRCLE_RADIUS = 450;
+const CIRCLE_RADIUS = 400;
 const NODE_WIDTH = 320;
 const NODE_HEIGHT = 190;
 
@@ -36,7 +36,7 @@ export default function Home() {
     const edges: any[] = [];
     const numNodes = contacts.length;
     const centerX = 0;
-    const centerY = 100; 
+    const centerY = 150; 
 
     contacts.forEach((contact: Contact, i: number) => {
       const angle = (i / numNodes) * 2 * Math.PI;
