@@ -140,7 +140,7 @@ function Header() {
           </DropdownMenu>
         </div>
       </div>
-    </header>s
+    </header>
   );
 }
 
