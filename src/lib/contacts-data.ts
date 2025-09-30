@@ -130,87 +130,8 @@ export const contacts: Contact[] = [
         "email": "fernanda.costa@unimed.com.br",
         "observacoes": "Analista de Recrutamento",
         "cargo": "Recrutadora"
-    },
-    {
-        "id": 13,
-        "nome": "Marcos Ribeiro",
-        "setor": "Suporte Técnico",
-        "ramal": "",
-        "telefone": "",
-        "email": "marcos.ribeiro@unimed.com.br",
-        "observacoes": "Atendimento Nível 1",
-        "cargo": "Suporte Nível 1"
-    },
-    {
-        "id": 14,
-        "nome": "Aline Pereira",
-        "setor": "Financeiro",
-        "ramal": "",
-        "telefone": "",
-        "email": "aline.pereira@unimed.com.br",
-        "observacoes": "Contas a Pagar",
-        "cargo": "Financeiro"
-    },
-    {
-        "id": 15,
-        "nome": "Gustavo Lima",
-        "setor": "Vendas",
-        "ramal": "",
-        "telefone": "",
-        "email": "gustavo.lima@unimed.com.br",
-        "observacoes": "Executivo de Vendas",
-        "cargo": "Vendedor"
-    },
-    {
-        "id": 16,
-        "nome": "Larissa Fernandes",
-        "setor": "Design",
-        "ramal": "",
-        "telefone": "",
-        "email": "larissa.fernandes@unimed.com.br",
-        "observacoes": "Web Designer",
-        "cargo": "Web Designer"
-    },
-    {
-        "id": 17,
-        "nome": "Thiago Martins",
-        "setor": "Desenvolvimento",
-        "ramal": "1250",
-        "telefone": "",
-        "email": "thiago.martins@unimed.com.br",
-        "observacoes": "Desenvolvedor Frontend",
-        "cargo": "Desenvolvedor Frontend"
-    },
-    {
-        "id": 18,
-        "nome": "Bruna Gonçalves",
-        "setor": "Marketing",
-        "ramal": "",
-        "telefone": "",
-        "email": "bruna.goncalves@unimed.com.br",
-        "observacoes": "Analista de Conteúdo",
-        "cargo": "Analista de Conteúdo"
-    },
-    {
-        "id": 19,
-        "nome": "Rafael Azevedo",
-        "setor": "Infraestrutura",
-        "ramal": "",
-        "telefone": "",
-        "email": "rafael.azevedo@unimed.com.br",
-        "observacoes": "Administrador de Sistemas",
-        "cargo": "SysAdmin"
-    },
-    {
-        "id": 20,
-        "nome": "Patrícia Nogueira",
-        "setor": "Projetos",
-        "ramal": "",
-        "telefone": "",
-        "email": "patricia.nogueira@unimed.com.br",
-        "observacoes": "Scrum Master",
-        "cargo": "Scrum Master"
     }
 ];
+
 
 
