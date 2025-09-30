@@ -13,7 +13,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { contacts, Contact } from '@/lib/contacts-data';
-import { Laptop, Search } from 'lucide-react';
+import { Laptop } from 'lucide-react';
+import Image from 'next/image';
 import {
   ChevronLeft,
   ChevronRight,
@@ -79,7 +80,9 @@ export default function TiPage() {
           <h1 className="text-2xl font-bold text-primary">Tecnologia da Informação</h1>
         </div>
         <div className="relative w-full sm:w-auto sm:min-w-80">
-           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+           <div className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground">
+             <Image src="/search.png" alt="Buscar" width={20} height={20} className="opacity-60" />
+           </div>
            <Input
             type="text"
             placeholder="Buscar por nome, setor, ramal..."

@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 const units = [
-  { id: 'sede', name: "SEDE | Shopping Pátio Pinda", address: "Rua Alcides Ramos Nogueira, 650 Mombaça", href: "#", imgSrc: "/setores/1.png" },
-  { id: 'lab_centro', name: "LABORATÓRIO | Unidade Centro", address: "Rua Dr. Gregorio Costa, 75 - Centro", href: "#", imgSrc: "/setores/2.png" },
-  { id: 'lab_hospital', name: "LABORATÓRIO | Hospital 10 de Julho", address: "Av. Aristides Joaquim de Oliveira, 115 - Socorro", href: "#", imgSrc: "/setores/3.png" },
-  { id: 'hospital', name: "HOSPITAL 10 DE JULHO | Unimed", address: "Av. Aristides Joaquim de Oliveira, 115 - Socorro", href: "#", imgSrc: "/setores/4.png" },
+  { id: 'sede', name: "SEDE | Shopping Pátio Pinda", address: "Rua Alcides Ramos Nogueira, 650 Mombaça", href: "#", imgSrc: "/sede.png" },
+  { id: 'lab_centro', name: "LABORATÓRIO | Unidade Centro", address: "Rua Dr. Gregorio Costa, 75 - Centro", href: "#", imgSrc: "/lab.png" },
+  { id: 'lab_hospital', name: "LABORATÓRIO | Hospital 10 de Julho", address: "Av. Aristides Joaquim de Oliveira, 115 - Socorro", href: "#", imgSrc: "/lab.png" },
+  { id: 'hospital', name: "HOSPITAL 10 DE JULHO | Unimed", address: "Av. Aristides Joaquim de Oliveira, 115 - Socorro", href: "#", imgSrc: "/hp10ju.png" },
   { id: 'cem', name: "CEM | Centro de Especialidades Médicas", address: "R. Bulgária, 767 - Res. Pasin", href: "#", imgSrc: "/setores/5.png" },
   { id: 'sou', name: "SOU | Saúde Ocupacional Unimed", address: "R. Major José dos Santos Moreira, 749 - São Benedito", href: "#", imgSrc: "/setores/6.png" },
-  { id: 'farmacia', name: "FARMÁCIA | Unimed", address: "Av. Nossa Sra. do Bom Sucesso, 914 - São Benedito", href: "#", imgSrc: "/setores/7.png" },
+  { id: 'farmacia', name: "FARMÁCIA | Unimed", address: "Av. Nossa Sra. do Bom Sucesso, 914 - São Benedito", href: "#", imgSrc: "/farm.png" },
   { id: 'outras', name: "OUTRAS UNIDADES", address: "Outros Ramais", href: "#", imgSrc: "/setores/8.png" },
 ];
 
