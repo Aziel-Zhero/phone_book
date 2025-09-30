@@ -26,16 +26,12 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   SidebarProvider,
   Sidebar,
-  SidebarHeader,
   SidebarContent,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarFooter,
   SidebarTrigger,
-  SidebarInset,
 } from '@/components/ui/sidebar';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -66,6 +62,47 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen w-full bg-background">
       <SidebarProvider>
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-4 border-b bg-background px-4 lg:px-6">
+          <SidebarTrigger className="md:hidden" />
+          <div className="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="h-6 w-6 text-primary"><rect width="256" height="256" fill="none"/><path d="M128,24a104,104,0,1,0,104,104A104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-40-88a40,40,0,0,1,74.58-20.44l-54.14,54.14A39.85,39.85,0,0,1,88,128Zm40,40a40,40,0,0,1-74.58,20.44l54.14-54.14A39.85,39.85,0,0,1,168,128Z" fill="currentColor"/></svg>
+            <h1 className="text-lg font-bold text-primary">
+              Unimed Contacts
+            </h1>
+          </div>
+          <div className="ml-auto flex items-center gap-4">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="flex items-center gap-2">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src="https://picsum.photos/seed/user/100/100" />
+                    <AvatarFallback>U</AvatarFallback>
+                  </Avatar>
+                  <span>Nome</span>
+                  <ChevronDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                  <User className="mr-2 h-4 w-4" />
+                  <span>Perfil</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <KeyRound className="mr-2 h-4 w-4" />
+                  <span>Alterar Senha</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Sair</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </header>
+
         <div className="flex">
           <Sidebar>
             <SidebarContent className="p-2">
@@ -204,51 +241,9 @@ export default function DashboardLayout({
               </SidebarMenu>
             </SidebarContent>
           </Sidebar>
-          <div className="flex flex-1 flex-col">
-            <header className="flex h-14 items-center gap-4 border-b bg-background px-4 lg:px-6">
-              <SidebarTrigger className="md:hidden" />
-              <div className="flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="h-6 w-6 text-primary"><rect width="256" height="256" fill="none"/><path d="M128,24a104,104,0,1,0,104,104A104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-40-88a40,40,0,0,1,74.58-20.44l-54.14,54.14A39.85,39.85,0,0,1,88,128Zm40,40a40,40,0,0,1-74.58,20.44l54.14-54.14A39.85,39.85,0,0,1,168,128Z" fill="currentColor"/></svg>
-                <h1 className="text-lg font-bold text-primary">
-                  Unimed Contacts
-                </h1>
-              </div>
-              <div className="ml-auto flex items-center gap-4">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="flex items-center gap-2">
-                      <Avatar className="h-8 w-8">
-                        <AvatarImage src="https://picsum.photos/seed/user/100/100" />
-                        <AvatarFallback>U</AvatarFallback>
-                      </Avatar>
-                      <span>Nome</span>
-                      <ChevronDown className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>
-                      <User className="mr-2 h-4 w-4" />
-                      <span>Perfil</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                      <KeyRound className="mr-2 h-4 w-4" />
-                      <span>Alterar Senha</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={handleLogout}>
-                      <LogOut className="mr-2 h-4 w-4" />
-                      <span>Sair</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </header>
-            <main className="flex-1 overflow-auto p-4 lg:p-6">
-              {children}
-            </main>
-          </div>
+          <main className="flex-1 overflow-auto p-4 lg:p-6">
+            {children}
+          </main>
         </div>
       </SidebarProvider>
     </div>
