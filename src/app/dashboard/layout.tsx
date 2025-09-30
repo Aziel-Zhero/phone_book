@@ -105,9 +105,11 @@ function Header() {
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                <User className="mr-2 h-4 w-4" />
-                <span>Perfil</span>
+              <DropdownMenuItem asChild>
+                 <Link href="/dashboard/profile">
+                  <User className="mr-2 h-4 w-4" />
+                  <span>Perfil</span>
+                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <KeyRound className="mr-2 h-4 w-4" />
@@ -138,7 +140,7 @@ function Header() {
           </DropdownMenu>
         </div>
       </div>
-    </header>
+    </header>s
   );
 }
 
