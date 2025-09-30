@@ -1,0 +1,149 @@
+
+'use client';
+
+import * as React from 'react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { contacts, Contact } from '@/lib/contacts-data';
+import { Laptop, Search } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from 'lucide-react';
+
+const ROWS_PER_PAGE = 10;
+
+export default function TiPage() {
+  const [filter, setFilter] = React.useState('');
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const [filteredContacts, setFilteredContacts] = React.useState<Contact[]>(contacts);
+
+  React.useEffect(() => {
+    const lowercasedFilter = filter.toLowerCase();
+    const filtered = contacts.filter(contact =>
+      contact.nome.toLowerCase().includes(lowercasedFilter) ||
+      contact.cargo.toLowerCase().includes(lowercasedFilter) ||
+      contact.ramal.toLowerCase().includes(lowercasedFilter) ||
+      contact.celular.toLowerCase().includes(lowercasedFilter) ||
+      contact.email.toLowerCase().includes(lowercasedFilter)
+    );
+    setFilteredContacts(filtered);
+    setCurrentPage(1); 
+  }, [filter]);
+
+  const totalPages = Math.ceil(filteredContacts.length / ROWS_PER_PAGE);
+
+  const paginatedContacts = filteredContacts.slice(
+    (currentPage - 1) * ROWS_PER_PAGE,
+    currentPage * ROWS_PER_PAGE
+  );
+
+  const handleFirstPage = () => setCurrentPage(1);
+  const handlePreviousPage = () => setCurrentPage(prev => Math.max(prev - 1, 1));
+  const handleNextPage = () => setCurrentPage(prev => Math.min(prev + 1, totalPages));
+  const handleLastPage = () => setCurrentPage(totalPages);
+  
+  return (
+    <div className="flex flex-1 flex-col">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-2">
+          <Laptop className="h-6 w-6 text-primary" />
+          <h1 className="text-2xl font-bold text-primary">Tecnologia da Informação</h1>
+        </div>
+        <div className="relative w-full max-w-md">
+           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+           <Input
+            type="text"
+            placeholder="Buscar por nome, setor, ramal..."
+            className="w-full pl-10 pr-4 py-2"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          />
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-auto rounded-lg border bg-card shadow-sm">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Nome</TableHead>
+              <TableHead>Cargo</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Ramal</TableHead>
+              <TableHead>Celular</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {paginatedContacts.length > 0 ? (
+              paginatedContacts.map((contact) => (
+                <TableRow key={contact.id}>
+                  <TableCell className="font-medium">{contact.nome}</TableCell>
+                  <TableCell>{contact.cargo}</TableCell>
+                  <TableCell>{contact.email}</TableCell>
+                  <TableCell>{contact.ramal}</TableCell>
+                  <TableCell>{contact.celular}</TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={5} className="h-24 text-center">
+                  Nenhum resultado encontrado.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-end space-x-2 py-4">
+          <span className="text-sm text-muted-foreground">
+            Página {currentPage} de {totalPages}
+          </span>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={handleFirstPage}
+            disabled={currentPage === 1}
+          >
+            <ChevronsLeft className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={handlePreviousPage}
+            disabled={currentPage === 1}
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={handleNextPage}
+            disabled={currentPage === totalPages}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={handleLastPage}
+            disabled={currentPage === totalPages}
+          >
+            <ChevronsRight className="h-4 w-4" />
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
