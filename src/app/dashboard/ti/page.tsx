@@ -53,8 +53,8 @@ export default function TiPage() {
   const handleLastPage = () => setCurrentPage(totalPages);
   
   return (
-    <div className="flex flex-1 flex-col">
-      <div className="flex items-center justify-between mb-6">
+    <div className="flex flex-1 flex-col h-full">
+      <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Laptop className="h-6 w-6 text-primary" />
           <h1 className="text-2xl font-bold text-primary">Tecnologia da Informação</h1>
