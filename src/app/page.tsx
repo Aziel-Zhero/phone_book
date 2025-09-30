@@ -50,7 +50,7 @@ export default function Home() {
     const nodeIds = contacts.map(c => c.id.toString());
 
     contacts.forEach((contact: Contact, i: number) => {
-      const position = nodePositions[contact.id] || { x: 0, y: 0 };
+      const position = nodePositions[contact.id] || { x: Math.random() * 800 - 400, y: Math.random() * 600 - 300 };
       nodes.push({
         id: contact.id.toString(),
         type: 'contact',
@@ -98,12 +98,12 @@ export default function Home() {
             fitView
             className="bg-background"
             proOptions={{ hideAttribution: true }}
-            zoomOnScroll={false}
-            panOnDrag={false}
+            zoomOnScroll={true}
+            panOnDrag={true}
             preventScrolling={false}
-            nodesDraggable={false}
+            nodesDraggable={true}
             nodesConnectable={false}
-            elementsSelectable={false}
+            elementsSelectable={true}
           >
             <Background />
           </ReactFlow>
