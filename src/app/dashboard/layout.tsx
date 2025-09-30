@@ -3,19 +3,8 @@
 
 import * as React from 'react';
 import {
-  Home,
-  Users,
   LogOut,
   List,
-  Laptop,
-  Building,
-  Briefcase,
-  LayoutGrid,
-  Stethoscope,
-  UserPlus,
-  UserMinus,
-  Settings,
-  Building2,
   ChevronDown,
   User,
   KeyRound,
@@ -39,18 +28,18 @@ function Sidebar() {
   const isActive = (path: string) => pathname === path;
 
   const menuItems = [
-    { href: '/dashboard', icon: <Home />, label: 'Início' },
-    { href: '/dashboard/ti', icon: <Laptop />, label: 'Tecnologia da Informação' },
-    { href: '/dashboard/hospital', icon: <Building />, label: 'Hospital' },
-    { href: '/dashboard/sede', icon: <Building2 />, label: 'Sede' },
-    { href: '/dashboard/unimeds', icon: <Building />, label: 'Unimeds' },
-    { href: '/dashboard/corporativo', icon: <Briefcase />, label: 'Corporativos' },
-    { href: '/dashboard/outros-setores', icon: <LayoutGrid />, label: 'Outros Setores' },
-    { href: '/dashboard/medicos-cooperados', icon: <Stethoscope />, label: 'Médicos Cooperados' },
-    { href: '/dashboard/outros-medicos', icon: <UserPlus />, label: 'Outros Médicos' },
-    { href: '/dashboard/funcionarios', icon: <Users />, label: 'Funcionários' },
-    { href: '/dashboard/ex-funcionarios', icon: <UserMinus />, label: 'Ex-funcionários' },
-    { href: '/dashboard/personalizado', icon: <Settings />, label: 'Personalizado' },
+    { href: '/dashboard', label: 'Início' },
+    { href: '/dashboard/ti', label: 'Tecnologia da Informação' },
+    { href: '/dashboard/hospital', label: 'Hospital' },
+    { href: '/dashboard/sede', label: 'Sede' },
+    { href: '/dashboard/unimeds', label: 'Unimeds' },
+    { href: '/dashboard/corporativo', label: 'Corporativos' },
+    { href: '/dashboard/outros-setores', label: 'Outros Setores' },
+    { href: '/dashboard/medicos-cooperados', label: 'Médicos Cooperados' },
+    { href: '/dashboard/outros-medicos', label: 'Outros Médicos' },
+    { href: '/dashboard/funcionarios', label: 'Funcionários' },
+    { href: '/dashboard/ex-funcionarios', label: 'Ex-funcionários' },
+    { href: '/dashboard/personalizado', label: 'Personalizado' },
   ];
 
   return (
@@ -69,7 +58,6 @@ function Sidebar() {
                       ? 'bg-accent/20 text-white'
                       : 'hover:bg-accent/10 hover:text-white/90'
                   }`}>
-                  {item.icon}
                   <span>{item.label}</span>
                 </a>
               </Link>
