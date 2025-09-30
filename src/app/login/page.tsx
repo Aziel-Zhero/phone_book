@@ -8,6 +8,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from 'next/image';
 import { User } from 'lucide-react';
+import PixelBlast from "@/components/pixel-blast";
+import './PixelBlast.css';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -18,11 +20,32 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-badge-background">
-      <main className="flex-grow flex items-center justify-center p-4">
+    <div className="min-h-screen flex flex-col bg-white">
+      <div style={{ width: '100%', height: '100vh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
+        <PixelBlast
+          variant="circle"
+          pixelSize={6}
+          color="#FFFFFF"
+          patternScale={3}
+          patternDensity={1.2}
+          pixelSizeJitter={0.5}
+          enableRipples
+          rippleSpeed={0.4}
+          rippleThickness={0.12}
+          rippleIntensityScale={1.5}
+          liquid
+          liquidStrength={0.12}
+          liquidRadius={1.2}
+          liquidWobbleSpeed={5}
+          speed={0.6}
+          edgeFade={0.25}
+          transparent
+        />
+      </div>
+      <main className="flex-grow flex items-center justify-center p-4 z-10">
         <div className="relative mt-20">
           {/* Lanyard Strap */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-6 bg-primary-foreground/30 rounded-full z-10" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-12 bg-primary-foreground/30 rounded-full z-10" />
 
           {/* Badge */}
           <div className="w-full max-w-sm bg-white rounded-3xl shadow-lg border-4 border-gray-300 overflow-hidden relative">
@@ -72,7 +95,7 @@ export default function LoginPage() {
         </div>
       </main>
 
-      <footer className="text-white text-sm py-3 text-center">
+      <footer className="text-gray-600 text-sm py-3 text-center z-10">
         <p>&copy; 2025 Tecnologia da Informação Unimed - Pindamonhangaba |{' '}
           <a href="#" className="hover:underline">Política de Privacidade</a>
         </p>

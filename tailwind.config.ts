@@ -15,7 +15,7 @@ export default {
         code: ['monospace'],
       },
       colors: {
-        'badge-background': '#6abd45',
+        'badge-background': '#FFFFFF',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
