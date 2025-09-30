@@ -113,9 +113,11 @@ function Header() {
                 <KeyRound className="mr-2 h-4 w-4" />
                 <span>Alterar Senha</span>
               </DropdownMenuItem>
-               <DropdownMenuItem>
-                <UserPlus className="mr-2 h-4 w-4" />
-                <span>Criar usuário</span>
+               <DropdownMenuItem asChild>
+                 <Link href="/dashboard/create-user">
+                  <UserPlus className="mr-2 h-4 w-4" />
+                  <span>Criar usuário</span>
+                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/dashboard/user-settings">
