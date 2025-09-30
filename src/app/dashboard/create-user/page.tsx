@@ -54,17 +54,17 @@ export default function CreateUserPage() {
         </CardHeader>
         <CardContent>
           <form>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-2">
                 <Label htmlFor="nome">Nome</Label>
                 <Input id="nome" name="nome" required />
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="sobrenome">Sobrenome</Label>
                 <Input id="sobrenome" name="sobrenome" required />
               </div>
 
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="setor">Setor</Label>
                 <Select name="setor" required>
                   <SelectTrigger id="setor">
@@ -83,7 +83,7 @@ export default function CreateUserPage() {
                 </Select>
               </div>
 
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="tipo">Tipo</Label>
                 <Select name="tipo" required>
                   <SelectTrigger id="tipo">
@@ -97,18 +97,18 @@ export default function CreateUserPage() {
                 </Select>
               </div>
 
-              <div className="sm:col-span-2 flex items-center space-x-8">
+              <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center sm:space-x-8 space-y-4 sm:space-y-0">
                  <div className="flex items-center gap-3">
                     <Checkbox
                         id="isMedico"
                         checked={isMedico}
                         onCheckedChange={handleCheckboxChange}
                     />
-                    <Label htmlFor="isMedico" className="font-medium text-gray-700">
-                        Médico?
+                    <Label htmlFor="isMedico" className="font-medium text-gray-700 whitespace-nowrap">
+                        É Médico?
                     </Label>
                  </div>
-                 <div className="w-full">
+                 <div className="w-full space-y-2">
                     <Label htmlFor="crm">CRM</Label>
                     <Input
                         id="crm"
@@ -121,32 +121,32 @@ export default function CreateUserPage() {
                  </div>
               </div>
 
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="tel1">Telefone 1</Label>
                 <Input id="tel1" name="tel1" required />
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="tel2">Telefone 2</Label>
                 <Input id="tel2" name="tel2" />
               </div>
-              <div>
+              <div className="space-y-2">
                 <Label htmlFor="tel3">Telefone Corporativo</Label>
                 <Input id="tel3" name="tel3" />
               </div>
-               <div>
+               <div className="space-y-2">
                 <Label htmlFor="tel4">Ramal 1</Label>
                 <Input id="tel4" name="tel4" />
               </div>
-               <div>
+               <div className="space-y-2">
                 <Label htmlFor="tel5">Ramal 2</Label>
                 <Input id="tel5" name="tel5" />
               </div>
 
-              <div className="flex items-end gap-4">
+              <div className="flex items-end gap-4 flex-wrap">
                  <Button type="button" variant="secondary" onClick={handleGerarSenha}>
                     Gerar Senha
                  </Button>
-                <div>
+                <div className="flex-1 min-w-[150px] space-y-2">
                     <Label htmlFor="senha">Senha</Label>
                     <Input
                         id="senha"
@@ -157,7 +157,7 @@ export default function CreateUserPage() {
                 </div>
               </div>
 
-              <div className="sm:col-span-2">
+              <div className="md:col-span-2 space-y-2">
                 <Label htmlFor="observacao">Observação</Label>
                 <Textarea id="observacao" name="observacao" rows={4} />
               </div>
