@@ -1,17 +1,100 @@
 
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "next/image";
-import Link from "next/link";
+import { MapPin } from "lucide-react";
 
 const units = [
-  { id: 'sede', name: "SEDE | Shopping Pátio Pinda", address: "Rua Alcides Ramos Nogueira, 650 Mombaça", href: "#", imgSrc: "/sede.png" },
-  { id: 'lab_centro', name: "LABORATÓRIO | Unidade Centro", address: "Rua Dr. Gregorio Costa, 75 - Centro", href: "#", imgSrc: "/lab_centro.png" },
-  { id: 'lab_hospital', name: "LABORATÓRIO | Hospital 10 de Julho", address: "Av. Aristides Joaquim de Oliveira, 115 - Socorro", href: "#", imgSrc: "/lab_hosp.png" },
-  { id: 'hospital', name: "HOSPITAL 10 DE JULHO | Unimed", address: "Av. Aristides Joaquim de Oliveira, 115 - Socorro", href: "#", imgSrc: "/hosp.png" },
-  { id: 'cem', name: "CEM | Centro de Especialidades Médicas", address: "R. Bulgária, 767 - Res. Pasin", href: "#", imgSrc: "/100.png" },
-  { id: 'sou', name: "SOU | Saúde Ocupacional Unimed", address: "R. Major José dos Santos Moreira, 749 - São Benedito", href: "#", imgSrc: "/sou.png" },
-  { id: 'farmacia', name: "FARMÁCIA | Unimed", address: "Av. Nossa Sra. do Bom Sucesso, 914 - São Benedito", href: "#", imgSrc: "/farma.png" },
-  { id: 'outras', name: "OUTRAS UNIDADES", address: "Outros Ramais", href: "#", imgSrc: "/3.png" },
+  { 
+    id: 'sede', 
+    name: "SEDE | Shopping Pátio Pinda", 
+    address: "Rua Alcides Ramos Nogueira, 650",
+    neighborhood: "Mombaça",
+    city: "Pindamonhangaba - SP",
+    cep: "12420-010",
+    href: "#", 
+    imgSrc: "/sede.png",
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.721477759955!2d-45.45524278857416!3d-22.92348577914757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc60161a5a8a4b%3A0x2f64389d4d5a764d!2sShopping%20P%C3%A1tio%20Pinda!5e0!3m2!1spt-BR!2sbr!4v1700684126992!5m2!1spt-BR!2sbr"
+  },
+  { 
+    id: 'lab_centro', 
+    name: "LABORATÓRIO | Unidade Centro", 
+    address: "Rua Dr. Gregório Costa, 75",
+    neighborhood: "Centro",
+    city: "Pindamonhangaba - SP",
+    cep: "12400-430",
+    href: "#", 
+    imgSrc: "/lab_centro.png",
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.921382495642!2d-45.45942208857434!3d-22.91632767915336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61c8f0293151%3A0xb8d9e2e6f4a56b6b!2sR.%20Dr.%20Greg%C3%B3rio%20Costa%2C%2075%20-%20Centro%2C%20Pindamonhangaba%20-%20SP%2C%2012400-430!5e0!3m2!1spt-BR!2sbr!4v1700684242686!5m2!1spt-BR!2sbr"
+  },
+  { 
+    id: 'lab_hospital', 
+    name: "LABORATÓRIO | Hospital 10 de Julho", 
+    address: "Av. Aristides Joaquim de Oliveira, 115",
+    neighborhood: "Socorro",
+    city: "Pindamonhangaba - SP",
+    cep: "12421-760",
+    href: "#", 
+    imgSrc: "/lab_hosp.png",
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.3013233306206!2d-45.44122158857375!3d-22.93902347913506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61d9a2a7a977%3A0xc61842a2789d2d0c!2sHospital%2010%20de%20Julho!5e0!3m2!1spt-BR!2sbr!4v1700684300342!5m2!1spt-BR!2sbr"
+  },
+  { 
+    id: 'hospital', 
+    name: "HOSPITAL 10 DE JULHO | Unimed", 
+    address: "Av. Aristides Joaquim de Oliveira, 115",
+    neighborhood: "Socorro",
+    city: "Pindamonhangaba - SP",
+    cep: "12421-760",
+    href: "#", 
+    imgSrc: "/hosp.png",
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.3013233306206!2d-45.44122158857375!3d-22.93902347913506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61d9a2a7a977%3A0xc61842a2789d2d0c!2sHospital%2010%20de%20Julho!5e0!3m2!1spt-BR!2sbr!4v1700684300342!5m2!1spt-BR!2sbr" 
+  },
+  { 
+    id: 'cem', 
+    name: "CEM | Centro de Especialidades Médicas", 
+    address: "R. Bulgária, 767",
+    neighborhood: "Res. Pasin",
+    city: "Pindamonhangaba - SP",
+    cep: "12444-240",
+    href: "#", 
+    imgSrc: "/100.png",
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.484251786523!2d-45.39401778857186!3d-23.00647897908552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc40465c024535%3A0x34d5a863d0b95764!2sR.%20Bulg%C3%A1ria%2C%20767%20-%20Res.%20Pasin%2C%20Pindamonhangaba%20-%20SP%2C%2012444-240!5e0!3m2!1spt-BR!2sbr!4v1700684443196!5m2!1spt-BR!2sbr"
+  },
+  { 
+    id: 'sou', 
+    name: "SOU | Saúde Ocupacional Unimed", 
+    address: "R. Major José dos Santos Moreira, 749",
+    neighborhood: "São Benedito",
+    city: "Pindamonhangaba - SP",
+    cep: "12402-020",
+    href: "#", 
+    imgSrc: "/sou.png",
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.872477312384!2d-45.46197178857434!3d-22.9181150791518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61de9380922f%3A0x5a1f81f1b2067a9d!2sR.%20Maj.%20Jos%C3%A9%20dos%20Santos%20Moreira%2C%20749%20-%20S%C3%A3o%20Benedito%2C%20Pindamonhangaba%20-%20SP%2C%2012402-020!5e0!3m2!1spt-BR!2sbr!4v1700684501258!5m2!1spt-BR!2sbr"
+  },
+  { 
+    id: 'farmacia', 
+    name: "FARMÁCIA | Unimed", 
+    address: "Av. Nossa Sra. do Bom Sucesso, 914",
+    neighborhood: "São Benedito",
+    city: "Pindamonhangaba - SP",
+    cep: "12420-010",
+    href: "#", 
+    imgSrc: "/farma.png",
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.62137976936!2d-45.45100068857404!3d-22.927237079145025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61c565153289%3A0x6b19a9e3381a8047!2sAv.%20Nossa%20Sra.%20do%20Bom%20Sucesso%2C%20914%20-%20S%C3%A3o%20Benedito%2C%20Pindamonhangaba%20-%20SP%2C%2012420-010!5e0!3m2!1spt-BR!2sbr!4v1700684542289!5m2!1spt-BR!2sbr"
+  },
+  { 
+    id: 'outras', 
+    name: "OUTRAS UNIDADES", 
+    address: "Outros Ramais",
+    neighborhood: "",
+    city: "",
+    cep: "",
+    href: "#", 
+    imgSrc: "/3.png",
+    mapSrc: ""
+  },
 ];
 
 export default function DashboardPage() {
@@ -25,28 +108,76 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {units.map((unit) => {
-          return (
-            <Card key={unit.id} className="bg-primary text-primary-foreground overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
-              <Link href={unit.href} className="flex flex-col h-full">
-                  <CardContent className="p-4 flex-shrink-0">
-                    <div className="aspect-video relative w-full">
-                       <Image 
-                        src={unit.imgSrc} 
-                        alt={unit.name} 
-                        fill
-                        className="rounded-lg object-cover"
-                      />
+        {units.map((unit) => (
+          <Dialog key={unit.id}>
+            <Card className="bg-primary text-primary-foreground overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
+              <CardContent className="p-4 flex-shrink-0">
+                <div className="aspect-video relative w-full">
+                  <Image
+                    src={unit.imgSrc}
+                    alt={unit.name}
+                    fill
+                    className="rounded-lg object-cover"
+                  />
+                </div>
+                <p className="mt-4 font-semibold">{unit.name}</p>
+              </CardContent>
+              <DialogTrigger asChild>
+                <div className="bg-primary/80 mt-auto py-3 px-4 text-center text-sm w-full cursor-pointer hover:bg-primary/90 transition-colors">
+                  {unit.mapSrc ? (
+                    <div className="flex items-center justify-center gap-2">
+                      <MapPin className="h-4 w-4" />
+                      <span>Ver no Mapa</span>
                     </div>
-                    <p className="mt-4 font-semibold">{unit.name}</p>
-                  </CardContent>
-                <CardFooter className="bg-primary/80 mt-auto py-3 px-4 text-center text-sm w-full">
-                  {unit.address}
-                </CardFooter>
-              </Link>
+                  ) : (
+                     <span className="opacity-50">{unit.address}</span>
+                  )}
+                </div>
+              </DialogTrigger>
             </Card>
-          )
-        })}
+
+            {unit.mapSrc && (
+              <DialogContent className="max-w-4xl p-0">
+                <DialogHeader className="p-6 pb-0">
+                  <DialogTitle>{unit.name}</DialogTitle>
+                </DialogHeader>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+                  <div className="space-y-4">
+                    <div>
+                      <h3 className="font-semibold">Endereço</h3>
+                      <p className="text-muted-foreground">
+                        {unit.address}, {unit.neighborhood}<br/>
+                        {unit.city} - {unit.cep}
+                      </p>
+                    </div>
+                    <div>
+                       <h3 className="font-semibold mb-2">Localização</h3>
+                       <div className="aspect-video w-full rounded-lg overflow-hidden border">
+                          <iframe
+                            src={unit.mapSrc}
+                            width="100%"
+                            height="100%"
+                            style={{ border: 0 }}
+                            allowFullScreen={false}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                          ></iframe>
+                       </div>
+                    </div>
+                  </div>
+                   <div className="aspect-video relative w-full h-full rounded-lg overflow-hidden">
+                      <Image
+                        src={unit.imgSrc}
+                        alt={unit.name}
+                        fill
+                        className="object-cover"
+                      />
+                   </div>
+                </div>
+              </DialogContent>
+            )}
+          </Dialog>
+        ))}
       </div>
     </div>
   );
