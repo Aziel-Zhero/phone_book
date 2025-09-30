@@ -52,12 +52,12 @@ function Sidebar() {
         </div>
         <ul className="space-y-2">
           {menuItems.map((item) => (
-            <li key={item.href}>
+            <li key={`${item.href}-${item.label}`}>
               <Link
                 href={item.href}
                 className={cn(
                   'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                  isActive(item.href)
+                  isActive(item.href) && item.href !== '#'
                     ? 'bg-accent/20 text-white'
                     : 'hover:bg-accent/10 hover:text-white/90'
                 )}
