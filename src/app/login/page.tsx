@@ -24,11 +24,11 @@ export default function LoginPage() {
       <div style={{ width: '100%', height: '100vh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
         <PixelBlast
           variant="circle"
-          pixelSize={6}
+          pixelSize={4}
           color="#FFFFFF"
-          patternScale={3}
+          patternScale={2.75}
           patternDensity={1.2}
-          pixelSizeJitter={0.5}
+          pixelSizeJitter={0}
           enableRipples
           rippleSpeed={0.4}
           rippleThickness={0.12}
@@ -37,7 +37,7 @@ export default function LoginPage() {
           liquidStrength={0.12}
           liquidRadius={1.2}
           liquidWobbleSpeed={5}
-          speed={0.6}
+          speed={0.9}
           edgeFade={0.25}
           transparent
         />
