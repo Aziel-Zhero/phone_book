@@ -8,6 +8,7 @@ import Image from 'next/image';
 import {
   AlertDialog,
   AlertDialogAction,
+  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
@@ -96,8 +97,9 @@ export default function Home() {
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
+                   <AlertDialogCancel>Fechar</AlertDialogCancel>
                    <AlertDialogAction asChild>
-                    <a href="https://glpi.example.com" target="_blank" rel="noopener noreferrer">
+                    <a href="https://glpi.unimedpinda.com.br" target="_blank" rel="noopener noreferrer">
                       Ir para o GLPI
                     </a>
                   </AlertDialogAction>
@@ -129,7 +131,7 @@ export default function Home() {
             <Background />
           </ReactFlow>
         </div>
-        <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+        <div className="absolute inset-0 flex items-center justify-center z-10">
           <div className="text-center flex flex-col items-center gap-4">
              <div className="flex items-center gap-4 text-primary/30 opacity-80">
                 <TreeDeciduous className="h-16 w-16" />
