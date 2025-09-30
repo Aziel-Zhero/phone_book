@@ -22,12 +22,27 @@ import {
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-const ROWS_PER_PAGE = 10;
+const getRowsPerPage = () => {
+  if (typeof window === 'undefined') return 10;
+  if (window.innerHeight > 1080) return 15;
+  if (window.innerHeight > 768) return 10;
+  return 8;
+};
 
 export default function TiPage() {
   const [filter, setFilter] = React.useState('');
   const [currentPage, setCurrentPage] = React.useState(1);
+  const [rowsPerPage, setRowsPerPage] = React.useState(getRowsPerPage());
   const [filteredContacts, setFilteredContacts] = React.useState<Contact[]>(contacts);
+
+  React.useEffect(() => {
+    const handleResize = () => {
+      setRowsPerPage(getRowsPerPage());
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   React.useEffect(() => {
     const lowercasedFilter = filter.toLowerCase();
@@ -42,11 +57,11 @@ export default function TiPage() {
     setCurrentPage(1);
   }, [filter]);
 
-  const totalPages = Math.ceil(filteredContacts.length / ROWS_PER_PAGE);
+  const totalPages = Math.ceil(filteredContacts.length / rowsPerPage);
 
   const paginatedContacts = filteredContacts.slice(
-    (currentPage - 1) * ROWS_PER_PAGE,
-    currentPage * ROWS_PER_PAGE
+    (currentPage - 1) * rowsPerPage,
+    currentPage * rowsPerPage
   );
 
   const handleFirstPage = () => setCurrentPage(1);
