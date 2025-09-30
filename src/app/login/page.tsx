@@ -24,12 +24,10 @@ export default function LoginPage() {
           {/* Lanyard Strap */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-12px)] w-24 h-12 bg-primary-foreground/20 rounded-t-full" />
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-24px)] w-4 h-8 bg-primary-foreground/30 z-10" />
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-4 bg-primary-foreground/30 rounded-full z-10" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-6 bg-primary-foreground/30 rounded-full z-10" />
 
           {/* Badge */}
           <div className="w-full max-w-sm bg-white rounded-3xl shadow-lg border-4 border-gray-300 overflow-hidden relative">
-            <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-primary rotate-45"></div>
-
             <div className="bg-primary p-6 relative h-64 flex flex-col justify-between">
               <div className="flex justify-start">
                  <Image src="/detail.png" alt="Detalhe" width={32} height={16} />
