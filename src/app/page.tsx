@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import ReactFlow, { Background } from 'reactflow';
 import 'reactflow/dist/style.css';
 import Image from 'next/image';
@@ -130,10 +130,11 @@ export default function Home() {
             <Background />
           </ReactFlow>
         </div>
-        <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+        <div className="absolute inset-0 flex items-center justify-center z-10">
           <div className="text-center flex flex-col items-center gap-4">
-             <div className="flex items-center gap-4 text-primary/30 opacity-80">
-                <Image src="/logo.png" alt="Logo" width={100} height={100} className="opacity-50" />
+             <div className="flex items-center gap-4 text-primary/80">
+                <TreeDeciduous className="h-16 w-16" />
+                <span className="font-bold text-4xl">AGENDA<br/>TELEFONICA</span>
              </div>
           </div>
         </div>
