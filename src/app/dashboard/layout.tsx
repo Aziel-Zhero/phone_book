@@ -4,10 +4,11 @@
 import * as React from 'react';
 import {
   LogOut,
-  List,
   ChevronDown,
   User,
   KeyRound,
+  UserPlus,
+  Settings,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -31,24 +32,23 @@ function Sidebar() {
   const menuItems = [
     { href: '/dashboard', label: 'Início' },
     { href: '/dashboard/ti', label: 'Tecnologia da Informação' },
-    { href: '/dashboard/hospital', label: 'Hospital' },
-    { href: '/dashboard/sede', label: 'Sede' },
-    { href: '/dashboard/unimeds', label: 'Unimeds' },
-    { href: '/dashboard/corporativo', label: 'Corporativos' },
-    { href: '/dashboard/outros-setores', label: 'Outros Setores' },
-    { href: '/dashboard/medicos-cooperados', label: 'Médicos Cooperados' },
-    { href: '/dashboard/outros-medicos', label: 'Outros Médicos' },
-    { href: '/dashboard/funcionarios', label: 'Funcionários' },
-    { href: '/dashboard/ex-funcionarios', label: 'Ex-funcionários' },
-    { href: '/dashboard/personalizado', label: 'Personalizado' },
+    { href: '#', label: 'Hospital' },
+    { href: '#', label: 'Sede' },
+    { href: '#', label: 'Unimeds' },
+    { href: '#', label: 'Corporativos' },
+    { href: '#', label: 'Outros Setores' },
+    { href: '#', label: 'Médicos Cooperados' },
+    { href: '#', label: 'Outros Médicos' },
+    { href: '#', label: 'Funcionários' },
+    { href: '#', label: 'Ex-funcionários' },
+    { href: '#', label: 'Personalizado' },
   ];
 
   return (
     <nav className="w-64 flex-shrink-0 bg-primary text-primary-foreground">
       <div className="p-4">
-        <div className="flex items-center gap-2 mb-4">
-          <List className="h-8 w-8" />
-          <h2 className="text-xl font-bold">Lista Telefônica</h2>
+         <div className="flex items-center gap-2 mb-4">
+          {/* Title removed as requested */}
         </div>
         <ul className="space-y-2">
           {menuItems.map((item) => (
@@ -111,6 +111,14 @@ function Header() {
               <DropdownMenuItem>
                 <KeyRound className="mr-2 h-4 w-4" />
                 <span>Alterar Senha</span>
+              </DropdownMenuItem>
+               <DropdownMenuItem>
+                <UserPlus className="mr-2 h-4 w-4" />
+                <span>Criar usuário</span>
+              </DropdownMenuItem>
+               <DropdownMenuItem>
+                <Settings className="mr-2 h-4 w-4" />
+                <span>Configurações</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={handleLogout}>
