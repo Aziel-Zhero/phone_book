@@ -145,7 +145,7 @@ export default function DashboardLayout({
       <Header />
       <div className="flex flex-1">
         <Sidebar />
-        <main className="flex-1 overflow-auto p-4 lg:p-6 bg-muted/30">
+        <main className="flex-1 overflow-y-auto p-4 lg:p-6 bg-muted/30">
           {children}
         </main>
       </div>

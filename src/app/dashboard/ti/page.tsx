@@ -32,9 +32,10 @@ export default function TiPage() {
     const lowercasedFilter = filter.toLowerCase();
     const filtered = contacts.filter(contact =>
       contact.nome.toLowerCase().includes(lowercasedFilter) ||
-      contact.cargo.toLowerCase().includes(lowercasedFilter) ||
+      contact.setor.toLowerCase().includes(lowercasedFilter) ||
       contact.ramal.toLowerCase().includes(lowercasedFilter) ||
-      contact.celular.toLowerCase().includes(lowercasedFilter)
+      contact.celular.toLowerCase().includes(lowercasedFilter) ||
+      contact.observacoes.toLowerCase().includes(lowercasedFilter)
     );
     setFilteredContacts(filtered);
     setCurrentPage(1); 
@@ -54,12 +55,12 @@ export default function TiPage() {
   
   return (
     <div className="flex flex-1 flex-col h-full">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div className="flex items-center gap-2">
           <Laptop className="h-6 w-6 text-primary" />
           <h1 className="text-2xl font-bold text-primary">Tecnologia da Informação</h1>
         </div>
-        <div className="relative w-full max-w-md">
+        <div className="relative w-full sm:w-auto sm:min-w-80">
            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
            <Input
             type="text"
@@ -76,9 +77,10 @@ export default function TiPage() {
           <TableHeader>
             <TableRow>
               <TableHead>Nome</TableHead>
-              <TableHead>Cargo</TableHead>
+              <TableHead>Setor</TableHead>
               <TableHead>Ramal</TableHead>
               <TableHead>Celular</TableHead>
+              <TableHead>Observações</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -86,14 +88,15 @@ export default function TiPage() {
               paginatedContacts.map((contact) => (
                 <TableRow key={contact.id}>
                   <TableCell className="font-medium">{contact.nome}</TableCell>
-                  <TableCell>{contact.cargo}</TableCell>
+                  <TableCell>{contact.setor}</TableCell>
                   <TableCell>{contact.ramal}</TableCell>
                   <TableCell>{contact.celular}</TableCell>
+                  <TableCell>{contact.observacoes}</TableCell>
                 </TableRow>
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={4} className="h-24 text-center">
+                <TableCell colSpan={5} className="h-24 text-center">
                   Nenhum resultado encontrado.
                 </TableCell>
               </TableRow>
