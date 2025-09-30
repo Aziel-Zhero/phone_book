@@ -93,7 +93,7 @@ function Header() {
         <div className="flex items-center gap-4">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center gap-2 focus-visible:ring-0 focus-visible:ring-offset-0">
+              <Button variant="ghost" className="flex items-center gap-2 focus-visible:ring-0 focus-visible:ring-offset-0 hover:bg-primary">
                 <Avatar className="h-9 w-9">
                   <AvatarImage src="/man.png" />
                   <AvatarFallback>U</AvatarFallback>
