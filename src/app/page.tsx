@@ -1,16 +1,66 @@
 
+'use client';
+
+import React, { useMemo } from 'react';
+import ReactFlow, { Background, Controls, MiniMap } from 'reactflow';
+import 'reactflow/dist/style.css';
+
+import { contacts } from '@/lib/contacts-data';
+import type { Contact } from '@/lib/contacts-data';
+import ContactNode from '@/components/contact-node';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
 
+const nodeTypes = {
+  contact: ContactNode,
+};
+
+const CIRCLE_RADIUS = 800;
+const NODE_WIDTH = 320;
+const NODE_HEIGHT = 190;
+
 export default function Home() {
+  const { initialNodes, initialEdges } = useMemo(() => {
+    const nodes: any[] = [];
+    const edges: any[] = [];
+    const numNodes = contacts.length;
+    const centerX = 0;
+    const centerY = 0;
+
+    contacts.forEach((contact: Contact, i: number) => {
+      const angle = (i / numNodes) * 2 * Math.PI;
+      const x = centerX + CIRCLE_RADIUS * Math.cos(angle) - NODE_WIDTH / 2;
+      const y = centerY + CIRCLE_RADIUS * Math.sin(angle) - NODE_HEIGHT / 2;
+
+      nodes.push({
+        id: contact.id.toString(),
+        type: 'contact',
+        position: { x, y },
+        data: contact,
+      });
+
+      // Create circular edges
+      const nextNodeId = contacts[(i + 1) % numNodes].id.toString();
+      edges.push({
+        id: `e${contact.id}-${nextNodeId}`,
+        source: contact.id.toString(),
+        target: nextNodeId,
+        animated: true,
+        style: { stroke: 'hsl(var(--primary))', strokeWidth: 2 },
+      });
+    });
+
+    return { initialNodes: nodes, initialEdges: edges };
+  }, []);
+
   return (
-    <div className="bg-background text-foreground">
+    <div className="bg-background text-foreground h-screen flex flex-col">
       <header className="sticky top-0 z-10 w-full border-b bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
-           <Link href="/dashboard">
-             <Image src="/logocoop.png" alt="Unimed Logo" width={150} height={40} />
-           </Link>
+          <Link href="/dashboard">
+            <Image src="/logocoop.png" alt="Unimed Logo" width={150} height={40} />
+          </Link>
           <nav className="flex items-center gap-2">
             <Button variant="ghost" asChild>
               <Link href="/login">Login</Link>
@@ -21,9 +71,26 @@ export default function Home() {
           </nav>
         </div>
       </header>
-      <main className="container mx-auto p-4">
-        <div className="relative h-[calc(100vh-6rem)] w-full overflow-hidden rounded-xl border-2 border-primary/10 shadow-lg flex items-center justify-center">
+      <main className="flex-1 relative">
+        <div className="absolute inset-0 z-0">
+          <ReactFlow
+            nodes={initialNodes}
+            edges={initialEdges}
+            nodeTypes={nodeTypes}
+            fitView
+            className="bg-background"
+            proOptions={{ hideAttribution: true }}
+          >
+            <Background />
+            <Controls />
+            <MiniMap nodeStrokeWidth={3} zoomable pannable />
+          </ReactFlow>
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+          <div className="text-center flex flex-col items-center gap-4">
             <h2 className="text-2xl font-bold text-primary">Bem-vindo ao Unimed Contacts</h2>
+            <Image src="/logocoop.png" alt="Unimed Logo" width={300} height={80} className="opacity-80"/>
+          </div>
         </div>
       </main>
     </div>
