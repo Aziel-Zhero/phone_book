@@ -15,10 +15,6 @@ const nodeTypes = {
   contact: ContactNode,
 };
 
-const CIRCLE_RADIUS = 400;
-const NODE_WIDTH = 320;
-const NODE_HEIGHT = 190;
-
 function Logo() {
   return (
     <div className="flex items-center gap-2">
@@ -30,33 +26,46 @@ function Logo() {
   )
 }
 
+const nodePositions: { [key: number]: { x: number; y: number } } = {
+  1: { x: 350, y: -200 },   // Joao
+  2: { x: -50, y: -200 },  // Maria
+  3: { x: -350, y: -100 }, // Carlos
+  4: { x: -400, y: 100 },   // Ana
+  5: { x: -350, y: 300 },   // Pedro
+  6: { x: -50, y: 400 },    // Juliana
+  7: { x: 350, y: 400 },    // Lucas
+  8: { x: 650, y: 300 },    // Beatriz
+  9: { x: 700, y: 100 },   // Fernando
+  10: { x: 650, y: -100 },  // Camila
+  11: { x: 0, y: 0 },    // Ricardo - near center
+  12: { x: 300, y: 150 }    // Fernanda - near center
+};
+
+
 export default function Home() {
   const { initialNodes, initialEdges } = useMemo(() => {
     const nodes: any[] = [];
     const edges: any[] = [];
-    const numNodes = contacts.length;
-    const centerX = 0;
-    const centerY = 150; 
+    
+    const nodeIds = contacts.map(c => c.id.toString());
 
     contacts.forEach((contact: Contact, i: number) => {
-      const angle = (i / numNodes) * 2 * Math.PI;
-      const x = centerX + CIRCLE_RADIUS * Math.cos(angle) - NODE_WIDTH / 2;
-      const y = centerY + CIRCLE_RADIUS * Math.sin(angle) - NODE_HEIGHT / 2;
-
+      const position = nodePositions[contact.id] || { x: 0, y: 0 };
       nodes.push({
         id: contact.id.toString(),
         type: 'contact',
-        position: { x, y },
+        position: position,
         data: contact,
       });
 
-      const nextNodeId = contacts[(i + 1) % numNodes].id.toString();
+      // Connect to the next node in the list to form a loop
+      const nextNodeId = nodeIds[(i + 1) % nodeIds.length];
       edges.push({
         id: `e${contact.id}-${nextNodeId}`,
         source: contact.id.toString(),
         target: nextNodeId,
         animated: true,
-        style: { stroke: 'hsl(var(--primary))', strokeWidth: 2 },
+        style: { stroke: 'hsl(var(--primary))', strokeWidth: 2, opacity: 0.5 },
       });
     });
 
@@ -92,6 +101,9 @@ export default function Home() {
             zoomOnScroll={false}
             panOnDrag={false}
             preventScrolling={false}
+            nodesDraggable={false}
+            nodesConnectable={false}
+            elementsSelectable={false}
           >
             <Background />
           </ReactFlow>

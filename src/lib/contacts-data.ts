@@ -8,6 +8,7 @@ export type Contact = {
   email: string;
   observacoes: string;
   cargo: string;
+  celular?: string;
 };
 
 export const contacts: Contact[] = [
@@ -132,6 +133,3 @@ export const contacts: Contact[] = [
         "cargo": "Recrutadora"
     }
 ];
-
-
-
