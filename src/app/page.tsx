@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useMemo } from 'react';
@@ -10,7 +9,7 @@ import type { Contact } from '@/lib/contacts-data';
 import ContactNode from '@/components/contact-node';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Image from 'next/image';
+import { TreeDeciduous } from 'lucide-react';
 
 const nodeTypes = {
   contact: ContactNode,
@@ -20,13 +19,24 @@ const CIRCLE_RADIUS = 800;
 const NODE_WIDTH = 320;
 const NODE_HEIGHT = 190;
 
+function Logo() {
+  return (
+    <div className="flex items-center gap-2">
+      <div className="bg-primary rounded-full p-2">
+        <TreeDeciduous className="h-6 w-6 text-primary-foreground" />
+      </div>
+      <span className="font-bold text-xl text-primary hidden sm:inline">AGENDA</span>
+    </div>
+  )
+}
+
 export default function Home() {
   const { initialNodes, initialEdges } = useMemo(() => {
     const nodes: any[] = [];
     const edges: any[] = [];
     const numNodes = contacts.length;
     const centerX = 0;
-    const centerY = 50; // Pushed down to avoid header overlap
+    const centerY = 50; 
 
     contacts.forEach((contact: Contact, i: number) => {
       const angle = (i / numNodes) * 2 * Math.PI;
@@ -40,7 +50,6 @@ export default function Home() {
         data: contact,
       });
 
-      // Create circular edges
       const nextNodeId = contacts[(i + 1) % numNodes].id.toString();
       edges.push({
         id: `e${contact.id}-${nextNodeId}`,
@@ -59,7 +68,7 @@ export default function Home() {
       <header className="sticky top-0 z-10 w-full border-b bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Link href="/dashboard">
-            <Image src="/logocoop.png" alt="Unimed Logo" width={150} height={40} />
+            <Logo />
           </Link>
           <nav className="flex items-center gap-2">
             <Button variant="ghost" asChild>
@@ -90,7 +99,10 @@ export default function Home() {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
           <div className="text-center flex flex-col items-center gap-4">
             <h2 className="text-2xl font-bold text-primary">Bem-vindo a Agenda Telefonica</h2>
-            <Image src="/logocoop.png" alt="Unimed Logo" width={240} height={64} className="opacity-80"/>
+             <div className="flex items-center gap-4 text-primary/30 opacity-80">
+                <TreeDeciduous className="h-16 w-16" />
+                <span className="font-bold text-4xl">AGENDA<br/>TELEFONICA</span>
+             </div>
           </div>
         </div>
       </main>
