@@ -34,8 +34,7 @@ export default function TiPage() {
       contact.nome.toLowerCase().includes(lowercasedFilter) ||
       contact.cargo.toLowerCase().includes(lowercasedFilter) ||
       contact.ramal.toLowerCase().includes(lowercasedFilter) ||
-      contact.celular.toLowerCase().includes(lowercasedFilter) ||
-      contact.email.toLowerCase().includes(lowercasedFilter)
+      contact.celular.toLowerCase().includes(lowercasedFilter)
     );
     setFilteredContacts(filtered);
     setCurrentPage(1); 
@@ -78,7 +77,6 @@ export default function TiPage() {
             <TableRow>
               <TableHead>Nome</TableHead>
               <TableHead>Cargo</TableHead>
-              <TableHead>Email</TableHead>
               <TableHead>Ramal</TableHead>
               <TableHead>Celular</TableHead>
             </TableRow>
@@ -89,14 +87,13 @@ export default function TiPage() {
                 <TableRow key={contact.id}>
                   <TableCell className="font-medium">{contact.nome}</TableCell>
                   <TableCell>{contact.cargo}</TableCell>
-                  <TableCell>{contact.email}</TableCell>
                   <TableCell>{contact.ramal}</TableCell>
                   <TableCell>{contact.celular}</TableCell>
                 </TableRow>
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={5} className="h-24 text-center">
+                <TableCell colSpan={4} className="h-24 text-center">
                   Nenhum resultado encontrado.
                 </TableCell>
               </TableRow>
