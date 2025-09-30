@@ -14,6 +14,7 @@ const units = [
     neighborhood: "Mombaça",
     city: "Pindamonhangaba - SP",
     cep: "12420-010",
+    description: "Nossa Sede administrativa, localizada no coração do Shopping Pátio Pinda, oferece um ambiente moderno e acessível para todos os nossos cooperados e clientes.",
     href: "#", 
     imgSrc: "/sede.png",
     mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.721477759955!2d-45.45524278857416!3d-22.92348577914757!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc60161a5a8a4b%3A0x2f64389d4d5a764d!2sShopping%20P%C3%A1tio%20Pinda!5e0!3m2!1spt-BR!2sbr!4v1700684126992!5m2!1spt-BR!2sbr"
@@ -25,6 +26,7 @@ const units = [
     neighborhood: "Centro",
     city: "Pindamonhangaba - SP",
     cep: "12400-430",
+    description: "Localizado no centro da cidade, nosso laboratório oferece uma vasta gama de exames com a mais alta tecnologia e uma equipe especializada para um atendimento rápido e preciso.",
     href: "#", 
     imgSrc: "/lab_centro.png",
     mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.921382495642!2d-45.45942208857434!3d-22.91632767915336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61c8f0293151%3A0xb8d9e2e6f4a56b6b!2sR.%20Dr.%20Greg%C3%B3rio%20Costa%2C%2075%20-%20Centro%2C%20Pindamonhangaba%20-%20SP%2C%2012400-430!5e0!3m2!1spt-BR!2sbr!4v1700684242686!5m2!1spt-BR!2sbr"
@@ -36,6 +38,7 @@ const units = [
     neighborhood: "Socorro",
     city: "Pindamonhangaba - SP",
     cep: "12421-760",
+    description: "Anexo ao Hospital 10 de Julho, este laboratório oferece suporte completo a pacientes internados e ao público externo, com a agilidade que um ambiente hospitalar exige.",
     href: "#", 
     imgSrc: "/lab_hosp.png",
     mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.3013233306206!2d-45.44122158857375!3d-22.93902347913506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61d9a2a7a977%3A0xc61842a2789d2d0c!2sHospital%2010%20de%20Julho!5e0!3m2!1spt-BR!2sbr!4v1700684300342!5m2!1spt-BR!2sbr"
@@ -47,6 +50,7 @@ const units = [
     neighborhood: "Socorro",
     city: "Pindamonhangaba - SP",
     cep: "12421-760",
+    description: "Referência em saúde na região, o Hospital 10 de Julho conta com infraestrutura completa, corpo clínico renomado e atendimento humanizado em diversas especialidades.",
     href: "#", 
     imgSrc: "/hosp.png",
     mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.3013233306206!2d-45.44122158857375!3d-22.93902347913506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61d9a2a7a977%3A0xc61842a2789d2d0c!2sHospital%2010%20de%20Julho!5e0!3m2!1spt-BR!2sbr!4v1700684300342!5m2!1spt-BR!2sbr" 
@@ -58,6 +62,7 @@ const units = [
     neighborhood: "Res. Pasin",
     city: "Pindamonhangaba - SP",
     cep: "12444-240",
+    description: "O Centro de Especialidades Médicas reúne consultórios modernos para oferecer um atendimento integrado e especializado em diversas áreas da medicina.",
     href: "#", 
     imgSrc: "/100.png",
     mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.484251786523!2d-45.39401778857186!3d-23.00647897908552!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc40465c024535%3A0x34d5a863d0b95764!2sR.%20Bulg%C3%A1ria%2C%20767%20-%20Res.%20Pasin%2C%20Pindamonhangaba%20-%20SP%2C%2012444-240!5e0!3m2!1spt-BR!2sbr!4v1700684443196!5m2!1spt-BR!2sbr"
@@ -69,9 +74,10 @@ const units = [
     neighborhood: "São Benedito",
     city: "Pindamonhangaba - SP",
     cep: "12402-020",
+    description: "Focada na saúde do trabalhador, a SOU oferece um portfólio completo de serviços em medicina e segurança do trabalho para empresas da região.",
     href: "#", 
     imgSrc: "/sou.png",
-    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.872477312384!2d-45.46197178857434!3d-22.9181150791518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61de9380922f%3A0x5a1f81f1b2067a9d!2sR.%20Maj.%20Jos%C3%A9%20dos%20Santos%20Moreira%2C%20749%20-%20S%C3%A3o%20Benedito%2C%20Pindamonhangaba%20-%20SP%2C%2012402-020!5e0!3m2!1spt-BR!2sbr!4v1700684501258!5m2!1spt-BR!2sbr"
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.872477312384!2d-45.46197178857434!3d-22.9181150791518!2m3!1f0!2f0!3f0!3m2!1i1024!i768!4f13.1!3m3!1m2!1s0x94cc61de9380922f%3A0x5a1f81f1b2067a9d!2sR.%20Maj.%20Jos%C3%A9%20dos%20Santos%20Moreira%2C%20749%20-%20S%C3%A3o%20Benedito%2C%20Pindamonhangaba%20-%20SP%2C%2012402-020!5e0!3m2!1spt-BR!2sbr!4v1700684501258!5m2!1spt-BR!2sbr"
   },
   { 
     id: 'farmacia', 
@@ -80,6 +86,7 @@ const units = [
     neighborhood: "São Benedito",
     city: "Pindamonhangaba - SP",
     cep: "12420-010",
+    description: "Nossa farmácia oferece medicamentos e produtos de perfumaria com preços competitivos e o padrão de qualidade Unimed, com descontos especiais para cooperados.",
     href: "#", 
     imgSrc: "/farma.png",
     mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.62137976936!2d-45.45100068857404!3d-22.927237079145025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61c565153289%3A0x6b19a9e3381a8047!2sAv.%20Nossa%20Sra.%20do%20Bom%20Sucesso%2C%20914%20-%20S%C3%A3o%20Benedito%2C%20Pindamonhangaba%20-%20SP%2C%2012420-010!5e0!3m2!1spt-BR!2sbr!4v1700684542289!5m2!1spt-BR!2sbr"
@@ -91,6 +98,7 @@ const units = [
     neighborhood: "",
     city: "",
     cep: "",
+    description: "Explore outros ramais e unidades da nossa rede de atendimento, garantindo acesso facilitado a todos os nossos serviços.",
     href: "#", 
     imgSrc: "/3.png",
     mapSrc: ""
@@ -142,13 +150,19 @@ export default function DashboardPage() {
                   <DialogTitle>{unit.name}</DialogTitle>
                 </DialogHeader>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
-                   <div className="aspect-video relative w-full h-full rounded-lg overflow-hidden">
-                      <Image
-                        src={unit.imgSrc}
-                        alt={unit.name}
-                        fill
-                        className="object-cover"
-                      />
+                   <div className="flex flex-col gap-4">
+                      <div className="relative w-full h-64 rounded-lg overflow-hidden">
+                         <Image
+                           src={unit.imgSrc}
+                           alt={unit.name}
+                           fill
+                           className="object-cover"
+                         />
+                      </div>
+                      <div>
+                         <h3 className="font-semibold mb-2">Sobre o Local</h3>
+                         <p className="text-sm text-muted-foreground">{unit.description}</p>
+                      </div>
                    </div>
                   <div className="space-y-4">
                     <div>
