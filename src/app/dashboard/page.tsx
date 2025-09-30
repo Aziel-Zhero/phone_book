@@ -116,82 +116,88 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {units.map((unit) => (
-          <Dialog key={unit.id}>
-            <Card className="bg-primary text-primary-foreground overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
-              <CardContent className="p-3 flex-shrink-0">
-                <div className="aspect-video relative w-full">
-                  <Image
-                    src={unit.imgSrc}
-                    alt={unit.name}
-                    fill
-                    className="rounded-lg object-cover"
-                  />
-                </div>
-                <p className="mt-3 font-semibold text-sm">{unit.name}</p>
-              </CardContent>
-              <DialogTrigger asChild>
-                <div className="bg-primary/80 mt-auto py-3 px-4 text-center text-sm w-full cursor-pointer hover:bg-primary/90 transition-colors">
-                  {unit.mapSrc ? (
-                    <div className="flex items-center justify-center gap-2">
-                      <MapPin className="h-4 w-4" />
-                      <span>Ver no Mapa</span>
-                    </div>
-                  ) : (
-                     <span className="opacity-50">{unit.address}</span>
-                  )}
-                </div>
-              </DialogTrigger>
-            </Card>
+        {units.map((unit) => {
+          const nameParts = unit.name.split(' | ');
+          return (
+            <Dialog key={unit.id}>
+              <Card className="bg-primary text-primary-foreground overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                <CardContent className="p-2 flex-shrink-0">
+                  <div className="aspect-video relative w-full">
+                    <Image
+                      src={unit.imgSrc}
+                      alt={unit.name}
+                      fill
+                      className="rounded-lg object-cover"
+                    />
+                  </div>
+                   <div className="mt-2 px-1 pb-1">
+                    <p className="font-semibold text-sm leading-tight">{nameParts[0]}</p>
+                    {nameParts[1] && <p className="text-xs font-normal text-primary-foreground/80 leading-tight">{nameParts[1]}</p>}
+                  </div>
+                </CardContent>
+                <DialogTrigger asChild>
+                  <div className="bg-primary/80 mt-auto py-3 px-4 text-center text-sm w-full cursor-pointer hover:bg-primary/90 transition-colors">
+                    {unit.mapSrc ? (
+                      <div className="flex items-center justify-center gap-2">
+                        <MapPin className="h-4 w-4" />
+                        <span>Ver no Mapa</span>
+                      </div>
+                    ) : (
+                      <span className="opacity-50">{unit.address}</span>
+                    )}
+                  </div>
+                </DialogTrigger>
+              </Card>
 
-            {unit.mapSrc && (
-              <DialogContent className="max-w-4xl p-0">
-                <DialogHeader className="p-6 pb-0">
-                  <DialogTitle>{unit.name}</DialogTitle>
-                </DialogHeader>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
-                   <div className="flex flex-col gap-4">
-                      <div className="relative w-full h-64 rounded-lg overflow-hidden">
-                         <Image
-                           src={unit.imgSrc}
-                           alt={unit.name}
-                           fill
-                           className="object-cover"
-                         />
+              {unit.mapSrc && (
+                <DialogContent className="max-w-4xl p-0">
+                  <DialogHeader className="p-6 pb-0">
+                    <DialogTitle>{unit.name}</DialogTitle>
+                  </DialogHeader>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+                    <div className="flex flex-col gap-4">
+                        <div className="relative w-full h-56 rounded-lg overflow-hidden">
+                          <Image
+                            src={unit.imgSrc}
+                            alt={unit.name}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold mb-2">Sobre o Local</h3>
+                          <p className="text-sm text-muted-foreground">{unit.description}</p>
+                        </div>
+                    </div>
+                    <div className="space-y-4">
+                      <div>
+                        <h3 className="font-semibold">Endereço</h3>
+                        <p className="text-muted-foreground">
+                          {unit.address}, {unit.neighborhood}<br/>
+                          {unit.city} - {unit.cep}
+                        </p>
                       </div>
                       <div>
-                         <h3 className="font-semibold mb-2">Sobre o Local</h3>
-                         <p className="text-sm text-muted-foreground">{unit.description}</p>
+                        <h3 className="font-semibold mb-2">Localização</h3>
+                        <div className="aspect-video w-full rounded-lg overflow-hidden border">
+                            <iframe
+                              src={unit.mapSrc}
+                              width="100%"
+                              height="100%"
+                              style={{ border: 0 }}
+                              allowFullScreen={false}
+                              loading="lazy"
+                              referrerPolicy="no-referrer-when-downgrade"
+                            ></iframe>
+                        </div>
                       </div>
-                   </div>
-                  <div className="space-y-4">
-                    <div>
-                      <h3 className="font-semibold">Endereço</h3>
-                      <p className="text-muted-foreground">
-                        {unit.address}, {unit.neighborhood}<br/>
-                        {unit.city} - {unit.cep}
-                      </p>
-                    </div>
-                    <div>
-                       <h3 className="font-semibold mb-2">Localização</h3>
-                       <div className="aspect-video w-full rounded-lg overflow-hidden border">
-                          <iframe
-                            src={unit.mapSrc}
-                            width="100%"
-                            height="100%"
-                            style={{ border: 0 }}
-                            allowFullScreen={false}
-                            loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
-                          ></iframe>
-                       </div>
                     </div>
                   </div>
-                </div>
-              </DialogContent>
-            )}
-          </Dialog>
-        ))}
+                </DialogContent>
+              )}
+            </Dialog>
+          );
+        })}
       </div>
     </div>
   );
