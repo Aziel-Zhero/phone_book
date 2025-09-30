@@ -9,6 +9,7 @@ import {
   KeyRound,
   UserPlus,
   Settings,
+  Wrench,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -51,8 +52,8 @@ function Sidebar() {
           {/* Title removed as requested */}
         </div>
         <ul className="space-y-2">
-          {menuItems.map((item) => (
-            <li key={`${item.href}-${item.label}`}>
+          {menuItems.map((item, index) => (
+            <li key={`${item.href}-${item.label}-${index}`}>
               <Link
                 href={item.href}
                 className={cn(
@@ -115,6 +116,12 @@ function Header() {
                <DropdownMenuItem>
                 <UserPlus className="mr-2 h-4 w-4" />
                 <span>Criar usuário</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/dashboard/user-settings">
+                  <Wrench className="mr-2 h-4 w-4" />
+                  <span>Alterar Setor / Usuário</span>
+                </Link>
               </DropdownMenuItem>
                <DropdownMenuItem>
                 <Settings className="mr-2 h-4 w-4" />
