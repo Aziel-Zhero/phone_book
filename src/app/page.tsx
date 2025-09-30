@@ -1,9 +1,19 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import ReactFlow, { Background } from 'reactflow';
 import 'reactflow/dist/style.css';
 import Image from 'next/image';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 import { contacts } from '@/lib/contacts-data';
 import type { Contact } from '@/lib/contacts-data';
@@ -64,17 +74,39 @@ export default function Home() {
 
   return (
     <div className="bg-background text-foreground h-screen flex flex-col">
-      <header className="sticky top-0 z-10 w-full border-b bg-background/80 backdrop-blur-sm">
+       <header className="sticky top-0 z-10 w-full border-b bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Link href="/dashboard">
             <Image src="/logo.png" alt="Logo" width={150} height={40} />
           </Link>
           <nav className="flex items-center gap-2">
+             <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button variant="ghost">Relatar Problema</Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Como Relatar um Problema</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    <p className="py-4">
+                      Para relatar um problema, erro ou sugerir uma melhoria, por favor, utilize o nosso sistema de chamados GLPI.
+                    </p>
+                    <p>
+                      Clique no botão abaixo para ser redirecionado e abrir um novo chamado. Descreva o problema com o máximo de detalhes possível.
+                    </p>
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                   <AlertDialogAction asChild>
+                    <a href="https://glpi.example.com" target="_blank" rel="noopener noreferrer">
+                      Ir para o GLPI
+                    </a>
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
             <Button variant="ghost" asChild>
               <Link href="/login">Login</Link>
-            </Button>
-            <Button asChild>
-              <Link href="/register">Registrar</Link>
             </Button>
           </nav>
         </div>
@@ -98,12 +130,10 @@ export default function Home() {
             <Background />
           </ReactFlow>
         </div>
-        <div className="absolute inset-0 flex items-center justify-center z-10">
+        <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
           <div className="text-center flex flex-col items-center gap-4">
-            <h2 className="text-2xl font-bold text-primary">Bem-vindo a Agenda Telefonica</h2>
              <div className="flex items-center gap-4 text-primary/30 opacity-80">
-                <TreeDeciduous className="h-16 w-16" />
-                <span className="font-bold text-4xl">AGENDA<br/>TELEFONICA</span>
+                <Image src="/logo.png" alt="Logo" width={100} height={100} className="opacity-50" />
              </div>
           </div>
         </div>
