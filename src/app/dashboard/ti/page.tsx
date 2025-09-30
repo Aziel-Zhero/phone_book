@@ -20,6 +20,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const ROWS_PER_PAGE = 10;
 
@@ -33,12 +34,12 @@ export default function TiPage() {
     const filtered = contacts.filter(contact =>
       contact.nome.toLowerCase().includes(lowercasedFilter) ||
       contact.setor.toLowerCase().includes(lowercasedFilter) ||
-      contact.ramal.toLowerCase().includes(lowercasedFilter) ||
-      contact.telefone.toLowerCase().includes(lowercasedFilter) ||
-      contact.observacoes.toLowerCase().includes(lowercasedFilter)
+      (contact.ramal && contact.ramal.toLowerCase().includes(lowercasedFilter)) ||
+      (contact.telefone && contact.telefone.toLowerCase().includes(lowercasedFilter)) ||
+      (contact.observacoes && contact.observacoes.toLowerCase().includes(lowercasedFilter))
     );
     setFilteredContacts(filtered);
-    setCurrentPage(1); 
+    setCurrentPage(1);
   }, [filter]);
 
   const totalPages = Math.ceil(filteredContacts.length / ROWS_PER_PAGE);
@@ -52,7 +53,7 @@ export default function TiPage() {
   const handlePreviousPage = () => setCurrentPage(prev => Math.max(prev - 1, 1));
   const handleNextPage = () => setCurrentPage(prev => Math.min(prev + 1, totalPages));
   const handleLastPage = () => setCurrentPage(totalPages);
-  
+
   return (
     <div className="flex flex-1 flex-col h-full">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
@@ -72,7 +73,8 @@ export default function TiPage() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto rounded-lg border bg-card shadow-sm">
+      {/* Table for larger screens */}
+      <div className="flex-1 overflow-auto rounded-lg border bg-card shadow-sm hidden md:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -103,6 +105,29 @@ export default function TiPage() {
             )}
           </TableBody>
         </Table>
+      </div>
+
+      {/* Cards for smaller screens */}
+      <div className="grid grid-cols-1 gap-4 md:hidden">
+        {paginatedContacts.length > 0 ? (
+          paginatedContacts.map((contact) => (
+            <Card key={contact.id} className="bg-card">
+              <CardHeader className="p-4">
+                <CardTitle className="text-base">{contact.nome}</CardTitle>
+              </CardHeader>
+              <CardContent className="p-4 pt-0 text-sm space-y-1">
+                <p><strong>Setor:</strong> {contact.setor}</p>
+                <p><strong>Ramal:</strong> {contact.ramal || 'N/A'}</p>
+                <p><strong>Telefone:</strong> {contact.telefone || 'N/A'}</p>
+                <p><strong>Observações:</strong> {contact.observacoes || 'N/A'}</p>
+              </CardContent>
+            </Card>
+          ))
+        ) : (
+           <div className="text-center py-10 col-span-1">
+            Nenhum resultado encontrado.
+          </div>
+        )}
       </div>
 
       {totalPages > 1 && (
