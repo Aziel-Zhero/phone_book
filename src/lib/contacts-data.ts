@@ -111,25 +111,5 @@ export const contacts: Contact[] = [
         "email": "camila.martins@unimed.com.br",
         "observacoes": "Especialista em SEO",
         "cargo": "Especialista em SEO"
-    },
-    {
-        "id": 11,
-        "nome": "Ricardo Souza",
-        "setor": "Desenvolvimento",
-        "ramal": "1248",
-        "telefone": "",
-        "email": "ricardo.souza@unimed.com.br",
-        "observacoes": "Desenvolvedor Backend",
-        "cargo": "Desenvolvedor Backend"
-    },
-    {
-        "id": 12,
-        "nome": "Fernanda Costa",
-        "setor": "Recursos Humanos",
-        "ramal": "1249",
-        "telefone": "",
-        "email": "fernanda.costa@unimed.com.br",
-        "observacoes": "Analista de Recrutamento",
-        "cargo": "Recrutadora"
     }
 ];
