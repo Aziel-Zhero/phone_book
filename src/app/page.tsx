@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import ReactFlow, { Background, Controls } from 'reactflow';
+import ReactFlow, { Background } from 'reactflow';
 import 'reactflow/dist/style.css';
 
 import { contacts } from '@/lib/contacts-data';
@@ -26,7 +26,7 @@ export default function Home() {
     const edges: any[] = [];
     const numNodes = contacts.length;
     const centerX = 0;
-    const centerY = 0;
+    const centerY = 50; // Pushed down to avoid header overlap
 
     contacts.forEach((contact: Contact, i: number) => {
       const angle = (i / numNodes) * 2 * Math.PI;
@@ -80,9 +80,11 @@ export default function Home() {
             fitView
             className="bg-background"
             proOptions={{ hideAttribution: true }}
+            zoomOnScroll={false}
+            panOnDrag={false}
+            preventScrolling={false}
           >
             <Background />
-            <Controls />
           </ReactFlow>
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
