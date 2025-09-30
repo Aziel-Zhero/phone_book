@@ -119,7 +119,7 @@ export default function DashboardPage() {
         {units.map((unit) => (
           <Dialog key={unit.id}>
             <Card className="bg-primary text-primary-foreground overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
-              <CardContent className="p-4 flex-shrink-0">
+              <CardContent className="p-3 flex-shrink-0">
                 <div className="aspect-video relative w-full">
                   <Image
                     src={unit.imgSrc}
@@ -128,7 +128,7 @@ export default function DashboardPage() {
                     className="rounded-lg object-cover"
                   />
                 </div>
-                <p className="mt-4 font-semibold">{unit.name}</p>
+                <p className="mt-3 font-semibold text-sm">{unit.name}</p>
               </CardContent>
               <DialogTrigger asChild>
                 <div className="bg-primary/80 mt-auto py-3 px-4 text-center text-sm w-full cursor-pointer hover:bg-primary/90 transition-colors">
