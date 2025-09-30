@@ -22,24 +22,26 @@ import {
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-const getRowsPerPage = () => {
-  if (typeof window === 'undefined') return 10;
-  if (window.innerHeight > 1080) return 15;
-  if (window.innerHeight > 768) return 10;
+const getRowsPerPage = (height: number) => {
+  if (height > 1080) return 15;
+  if (height > 768) return 10;
   return 8;
 };
 
 export default function TiPage() {
   const [filter, setFilter] = React.useState('');
   const [currentPage, setCurrentPage] = React.useState(1);
-  const [rowsPerPage, setRowsPerPage] = React.useState(getRowsPerPage());
+  // Initialize with a default, then update on client
+  const [rowsPerPage, setRowsPerPage] = React.useState(10); 
   const [filteredContacts, setFilteredContacts] = React.useState<Contact[]>(contacts);
 
   React.useEffect(() => {
+    // This effect runs only on the client
     const handleResize = () => {
-      setRowsPerPage(getRowsPerPage());
+      setRowsPerPage(getRowsPerPage(window.innerHeight));
     };
 
+    handleResize(); // Set initial value on client
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
@@ -49,8 +51,8 @@ export default function TiPage() {
     const filtered = contacts.filter(contact =>
       contact.nome.toLowerCase().includes(lowercasedFilter) ||
       contact.setor.toLowerCase().includes(lowercasedFilter) ||
-      (contact.ramal && contact.ramal.toLowerCase().includes(lowercasedFilter)) ||
-      (contact.telefone && contact.telefone.toLowerCase().includes(lowercasedFilter)) ||
+      (contact.ramal && contact.ramal.toString().toLowerCase().includes(lowercasedFilter)) ||
+      (contact.telefone && contact.telefone.toString().toLowerCase().includes(lowercasedFilter)) ||
       (contact.observacoes && contact.observacoes.toLowerCase().includes(lowercasedFilter))
     );
     setFilteredContacts(filtered);
