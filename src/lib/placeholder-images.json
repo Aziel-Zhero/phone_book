@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "sede",
+      "description": "Image of the main office building",
+      "imageUrl": "https://images.unsplash.com/photo-1453230806017-56d81464b6c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8b2ZmaWNlJTIwYnVpbGRpbmd8ZW58MHx8fHwxNzU5MTQ1NTQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office building"
+    },
+    {
+      "id": "lab_centro",
+      "description": "Image of the downtown laboratory unit",
+      "imageUrl": "https://images.unsplash.com/photo-1512567100135-223e140cd167?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsYWJvcmF0b3J5JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzU5MjI5NjgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "laboratory interior"
+    },
+    {
+      "id": "lab_hospital",
+      "description": "Image of the hospital laboratory",
+      "imageUrl": "https://images.unsplash.com/photo-1655210913810-33acfa96d1e6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3NwaXRhbCUyMGxhYm9yYXRvcnl8ZW58MHx8fHwxNzU5MjI5NjgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hospital laboratory"
+    },
+    {
+      "id": "hospital",
+      "description": "Image of the main hospital building",
+      "imageUrl": "https://images.unsplash.com/photo-1588733061282-cc3c4dc7de2c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxob3NwaXRhbCUyMGV4dGVyaW9yfGVufDB8fHx8MTc1OTEyNjI1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hospital exterior"
+    },
+    {
+      "id": "cem",
+      "description": "Image of the medical specialties center",
+      "imageUrl": "https://images.unsplash.com/photo-1453847668862-487637052f8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWRpY2FsJTIwY2xpbmljfGVufDB8fHx8MTc1OTIxMTA2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "medical clinic"
+    },
+    {
+      "id": "sou",
+      "description": "Image of the occupational health unit",
+      "imageUrl": "https://images.unsplash.com/photo-1669355106052-b7456721510c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb3Jwb3JhdGUlMjBoZWFsdGh8ZW58MHx8fHwxNzU5MjI5NjgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corporate health"
+    },
+    {
+      "id": "farmacia",
+      "description": "Image of the Unimed pharmacy",
+      "imageUrl": "https://images.unsplash.com/photo-1582146804102-b4a01b0a51ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwaGFybWFjeSUyMGludGVyaW9yfGVufDB8fHx8MTc1OTIyOTY4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pharmacy interior"
+    },
+    {
+      "id": "outras",
+      "description": "Image representing other units",
+      "imageUrl": "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJ1aWxkaW5nfGVufDB8fHx8MTc1OTE1MTk0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract building"
+    }
+  ]
 }
