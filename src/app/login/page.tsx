@@ -42,14 +42,13 @@ export default function LoginPage() {
           transparent
         />
       </div>
-      <main className="flex-grow flex items-center justify-center p-4 z-10">
+      <main className="flex items-center justify-center p-4 z-10 flex-1">
         <div className="relative">
-          {/* Lanyard Strap */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-16 bg-primary-foreground/30 rounded-full z-10" />
+          
 
           {/* Badge */}
           <div className="w-full max-w-sm bg-white rounded-3xl shadow-lg border-4 border-gray-300 overflow-hidden relative">
-            <div className="bg-primary p-6 relative h-80 flex flex-col justify-between">
+            <div className="bg-primary p-6 relative h-[22rem] flex flex-col justify-between">
               <div className="flex justify-start">
                  <Image src="/detail.png" alt="Detalhe" width={32} height={16} />
               </div>
