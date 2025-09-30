@@ -47,13 +47,13 @@ export default function LoginPage() {
                 <div className="flex items-center gap-2">
                   <Label htmlFor="inputEmail" className="text-gray-700 whitespace-nowrap text-sm">Usuário</Label>
                   <Input type="text" id="inputEmail" name="login" autoComplete="username"
-                    className="flex-grow p-2 focus:outline-none text-xs bg-transparent border-b-2 border-r-2 border-primary/50 rounded-br-3xl" placeholder="Digite seu usuário" required autoFocus />
+                    className="flex-grow p-2 text-xs bg-transparent border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite seu usuário" required autoFocus />
                 </div>
 
                 <div className="flex items-center gap-2">
                   <Label htmlFor="inputPassword" className="text-gray-700 whitespace-nowrap text-sm">Senha</Label>
                   <Input type="password" id="inputPassword" name="senha" autoComplete="current-password"
-                    className="flex-grow p-2 focus:outline-none text-xs bg-transparent border-b-2 border-r-2 border-primary/50 rounded-br-3xl" placeholder="Digite sua senha" required />
+                    className="flex-grow p-2 text-xs bg-transparent border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite sua senha" required />
                 </div>
 
                 <Button type="submit"
