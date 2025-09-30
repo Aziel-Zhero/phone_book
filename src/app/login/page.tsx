@@ -24,9 +24,9 @@ export default function LoginPage() {
       <div style={{ width: '100%', height: '100vh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
         <PixelBlast
           variant="circle"
-          pixelSize={4}
+          pixelSize={5}
           color="#0E7104"
-          patternScale={2.75}
+          patternScale={8}
           patternDensity={1.2}
           pixelSizeJitter={0}
           enableRipples
@@ -96,7 +96,7 @@ export default function LoginPage() {
       </main>
 
       <footer className="text-gray-600 text-sm py-3 text-center z-10">
-        <p>&copy; 2025 Tecnologia da Informação Unimed - Pindamonhangaba |{' '}
+        <p className="font-bold">&copy; 2025 Tecnologia da Informação Unimed - Pindamonhangaba |{' '}
           <a href="#" className="hover:underline">Política de Privacidade</a>
         </p>
       </footer>
