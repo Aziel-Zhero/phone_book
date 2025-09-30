@@ -45,14 +45,14 @@ export default function LoginPage() {
             <div className="bg-white p-8 pt-10">
               <form method="POST" action="" onSubmit={handleLogin} className="flex flex-col gap-6">
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-                  <Label htmlFor="inputEmail" className="text-gray-700 whitespace-nowrap text-sm text-right">Usuário</Label>
+                  <Label htmlFor="inputEmail" className="w-20 text-gray-700 whitespace-nowrap text-sm text-right">Usuário</Label>
                   <Input type="text" id="inputEmail" name="login" autoComplete="username"
                     className="p-2 text-xs bg-transparent border-t-0 border-l-0 border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0"
                     placeholder="Digite seu usuário" required autoFocus />
                 </div>
 
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-                  <Label htmlFor="inputPassword" className="text-gray-700 whitespace-nowrap text-sm text-right">Senha</Label>
+                  <Label htmlFor="inputPassword" className="w-20 text-gray-700 whitespace-nowrap text-sm text-right">Senha</Label>
                   <Input type="password" id="inputPassword" name="senha" autoComplete="current-password"
                     className="p-2 text-xs bg-transparent border-t-0 border-l-0 border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite sua senha" required />
                 </div>
