@@ -43,13 +43,13 @@ export default function LoginPage() {
         />
       </div>
       <main className="flex-grow flex items-center justify-center p-4 z-10">
-        <div className="relative mt-20">
+        <div className="relative">
           {/* Lanyard Strap */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-12 bg-primary-foreground/30 rounded-full z-10" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-16 bg-primary-foreground/30 rounded-full z-10" />
 
           {/* Badge */}
           <div className="w-full max-w-sm bg-white rounded-3xl shadow-lg border-4 border-gray-300 overflow-hidden relative">
-            <div className="bg-primary p-6 relative h-72 flex flex-col justify-between">
+            <div className="bg-primary p-6 relative h-80 flex flex-col justify-between">
               <div className="flex justify-start">
                  <Image src="/detail.png" alt="Detalhe" width={32} height={16} />
               </div>
@@ -95,7 +95,7 @@ export default function LoginPage() {
         </div>
       </main>
 
-      <footer className="text-gray-600 text-sm py-3 text-center z-10">
+      <footer className="text-black text-sm py-3 text-center z-10">
         <p className="font-bold">&copy; 2025 Tecnologia da Informação Unimed - Pindamonhangaba |{' '}
           <a href="#" className="hover:underline">Política de Privacidade</a>
         </p>
