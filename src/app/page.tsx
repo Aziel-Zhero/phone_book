@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useMemo } from 'react';
@@ -37,8 +38,6 @@ const nodePositions: { [key: number]: { x: number; y: number } } = {
   8: { x: 650, y: 300 },    // Beatriz
   9: { x: 700, y: 100 },   // Fernando
   10: { x: 650, y: -100 },  // Camila
-  11: { x: 0, y: 0 },    // Ricardo - near center
-  12: { x: 300, y: 150 }    // Fernanda - near center
 };
 
 
@@ -88,12 +87,12 @@ export default function Home() {
                 <AlertDialogHeader>
                   <AlertDialogTitle>Como Relatar um Problema</AlertDialogTitle>
                   <AlertDialogDescription>
-                    <p className="py-4">
+                    <div className="py-4">
                       Para relatar um problema, erro ou sugerir uma melhoria, por favor, utilize o nosso sistema de chamados GLPI.
-                    </p>
-                    <p>
+                    </div>
+                    <div>
                       Clique no botão abaixo para ser redirecionado e abrir um novo chamado. Descreva o problema com o máximo de detalhes possível.
-                    </p>
+                    </div>
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
@@ -130,9 +129,9 @@ export default function Home() {
             <Background />
           </ReactFlow>
         </div>
-        <div className="absolute inset-0 flex items-center justify-center z-10">
+        <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
           <div className="text-center flex flex-col items-center gap-4">
-             <div className="flex items-center gap-4 text-primary/80">
+             <div className="flex items-center gap-4 text-primary/30 opacity-80">
                 <TreeDeciduous className="h-16 w-16" />
                 <span className="font-bold text-4xl">AGENDA<br/>TELEFONICA</span>
              </div>
