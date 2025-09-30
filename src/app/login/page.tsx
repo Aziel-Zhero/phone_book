@@ -32,17 +32,19 @@ export default function LoginPage() {
 
             <div className="bg-primary p-6 relative h-64 flex flex-col justify-between">
               <div className="flex justify-start">
-                 <div className="w-8 h-4 bg-white/20 rounded-full" />
+                 <Image src="/detail.png" alt="Detalhe" width={32} height={16} />
               </div>
-              <div className="flex justify-center">
-                <Image src="/logocoop.png" alt="Logo Unimed" width={120} height={31} />
+              <div className="flex flex-col items-center gap-4">
+                <Image src="/logo_unimed_min.png" alt="Logo Unimed" width={120} height={31} />
+                <div className="w-20 h-20 bg-primary/80 border-2 border-green-300 rounded-full flex items-center justify-center z-10">
+                  <User className="w-10 h-10 text-white" />
+                </div>
               </div>
-              <div className="w-20 h-20 mx-auto bg-primary/80 border-2 border-green-300 rounded-full flex items-center justify-center -mb-16 relative z-10">
-                <User className="w-10 h-10 text-white" />
-              </div>
+               {/* Empty div for spacing */}
+               <div></div>
             </div>
 
-            <div className="bg-white p-8 pt-20">
+            <div className="bg-white p-8 pt-10">
               <form method="POST" action="" onSubmit={handleLogin} className="flex flex-col gap-6">
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
                   <Label htmlFor="inputEmail" className="text-gray-700 whitespace-nowrap text-sm text-right">Usuário</Label>
