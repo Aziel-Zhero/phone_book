@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { cn } from "@/lib/utils";
 
 import { Button } from '@/components/ui/button';
 import {
@@ -52,14 +53,16 @@ function Sidebar() {
         <ul className="space-y-2">
           {menuItems.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} passHref legacyBehavior>
-                <a className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                    isActive(item.href)
-                      ? 'bg-accent/20 text-white'
-                      : 'hover:bg-accent/10 hover:text-white/90'
-                  }`}>
-                  <span>{item.label}</span>
-                </a>
+              <Link
+                href={item.href}
+                className={cn(
+                  'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                  isActive(item.href)
+                    ? 'bg-accent/20 text-white'
+                    : 'hover:bg-accent/10 hover:text-white/90'
+                )}
+              >
+                <span>{item.label}</span>
               </Link>
             </li>
           ))}
