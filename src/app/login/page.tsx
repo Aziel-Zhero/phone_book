@@ -22,13 +22,11 @@ export default function LoginPage() {
       <main className="flex-grow flex items-center justify-center p-4">
         <div className="relative mt-20">
           {/* Lanyard Strap */}
-         
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-24px)] w-4 h-56 bg-primary-foreground/30 z-10" />
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-6 bg-primary-foreground/30 rounded-full z-10" />
 
           {/* Badge */}
           <div className="w-full max-w-sm bg-white rounded-3xl shadow-lg border-4 border-gray-300 overflow-hidden relative">
-            <div className="bg-primary p-6 relative h-64 flex flex-col justify-between">
+            <div className="bg-primary p-6 relative h-72 flex flex-col justify-between">
               <div className="flex justify-start">
                  <Image src="/detail.png" alt="Detalhe" width={32} height={16} />
               </div>
@@ -43,7 +41,7 @@ export default function LoginPage() {
             </div>
 
             <div className="bg-white p-8 pt-10">
-              <form method="POST" action="" onSubmit={handleLogin} className="flex flex-col gap-6">
+              <form method="POST" onSubmit={handleLogin} className="flex flex-col gap-6">
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
                   <Label htmlFor="inputEmail" className="w-20 text-gray-700 whitespace-nowrap text-sm text-right">Usuário</Label>
                   <Input type="text" id="inputEmail" name="login" autoComplete="username"
