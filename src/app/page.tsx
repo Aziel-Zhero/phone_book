@@ -87,12 +87,14 @@ export default function Home() {
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>Como Relatar um Problema</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    <div className="py-4">
-                      Para relatar um problema, erro ou sugerir uma melhoria, por favor, utilize o nosso sistema de chamados GLPI.
-                    </div>
+                  <AlertDialogDescription asChild>
                     <div>
-                      Clique no botão abaixo para ser redirecionado e abrir um novo chamado. Descreva o problema com o máximo de detalhes possível.
+                      <div className="py-4">
+                        Para relatar um problema, erro ou sugerir uma melhoria, por favor, utilize o nosso sistema de chamados GLPI.
+                      </div>
+                      <div>
+                        Clique no botão abaixo para ser redirecionado e abrir um novo chamado. Descreva o problema com o máximo de detalhes possível.
+                      </div>
                     </div>
                   </AlertDialogDescription>
                 </AlertDialogHeader>
