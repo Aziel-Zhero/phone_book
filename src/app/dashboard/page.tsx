@@ -142,6 +142,14 @@ export default function DashboardPage() {
                   <DialogTitle>{unit.name}</DialogTitle>
                 </DialogHeader>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
+                   <div className="aspect-video relative w-full h-full rounded-lg overflow-hidden">
+                      <Image
+                        src={unit.imgSrc}
+                        alt={unit.name}
+                        fill
+                        className="object-cover"
+                      />
+                   </div>
                   <div className="space-y-4">
                     <div>
                       <h3 className="font-semibold">Endereço</h3>
@@ -165,14 +173,6 @@ export default function DashboardPage() {
                        </div>
                     </div>
                   </div>
-                   <div className="aspect-video relative w-full h-full rounded-lg overflow-hidden">
-                      <Image
-                        src={unit.imgSrc}
-                        alt={unit.name}
-                        fill
-                        className="object-cover"
-                      />
-                   </div>
                 </div>
               </DialogContent>
             )}
