@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import ReactFlow, { Background, Controls, MiniMap } from 'reactflow';
+import ReactFlow, { Background, Controls } from 'reactflow';
 import 'reactflow/dist/style.css';
 
 import { contacts } from '@/lib/contacts-data';
@@ -83,13 +83,12 @@ export default function Home() {
           >
             <Background />
             <Controls />
-            <MiniMap nodeStrokeWidth={3} zoomable pannable />
           </ReactFlow>
         </div>
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
           <div className="text-center flex flex-col items-center gap-4">
-            <h2 className="text-2xl font-bold text-primary">Bem-vindo ao Unimed Contacts</h2>
-            <Image src="/logocoop.png" alt="Unimed Logo" width={300} height={80} className="opacity-80"/>
+            <h2 className="text-2xl font-bold text-primary">Bem-vindo a Agenda Telefonica</h2>
+            <Image src="/logocoop.png" alt="Unimed Logo" width={240} height={64} className="opacity-80"/>
           </div>
         </div>
       </main>
