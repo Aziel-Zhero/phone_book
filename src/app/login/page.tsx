@@ -27,7 +27,7 @@ export default function LoginPage() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-[calc(100%-32px)] w-20 h-4 bg-primary-foreground/30 rounded-full z-10" />
 
           {/* Badge */}
-          <div className="w-full max-w-[24rem] bg-white rounded-3xl shadow-lg border-4 border-gray-300 overflow-hidden relative py-6">
+          <div className="w-full max-w-[24rem] bg-white rounded-3xl shadow-lg border-4 border-gray-300 overflow-hidden relative">
             <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-primary rotate-45"></div>
 
             <div className="bg-primary p-3 relative">
