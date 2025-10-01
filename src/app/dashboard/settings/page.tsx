@@ -96,18 +96,6 @@ export default function SettingsPage() {
                 <h3 className="font-medium text-lg">Informações da Conexão</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="host">Host</Label>
-                    <Input id="host" defaultValue="localhost" readOnly />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="port">Porta</Label>
-                    <Input id="port" defaultValue="5432" readOnly />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="user">Usuário</Label>
-                    <Input id="user" defaultValue="admin" readOnly />
-                  </div>
-                  <div className="space-y-2">
                     <Label htmlFor="db">Banco de Dados</Label>
                     <Input id="db" defaultValue="unimed_agenda" readOnly />
                   </div>
