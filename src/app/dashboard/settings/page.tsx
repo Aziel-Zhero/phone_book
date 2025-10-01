@@ -114,10 +114,6 @@ export default function SettingsPage() {
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="border-t pt-6 flex justify-end gap-2">
-              <Button variant="outline">Testar Conexão</Button>
-              <Button>Salvar Alterações</Button>
-            </CardFooter>
           </Card>
         </TabsContent>
 
