@@ -1,8 +1,8 @@
 
 'use client';
-import { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
-type Theme =
+export type Theme =
   | 'anonovo'
   | 'carnaval'
   | 'pascoa'
@@ -18,6 +18,8 @@ type Theme =
 interface ThemeContextType {
   theme: Theme;
   themeName: string;
+  applyTempTheme: (tempTheme: Theme) => void;
+  resetTheme: () => void;
 }
 
 const themeDisplayNames: Record<Theme, string> = {
@@ -34,15 +36,7 @@ const themeDisplayNames: Record<Theme, string> = {
   verao: 'Verão',
 };
 
-const ThemeContext = createContext<ThemeContextType>({
-  theme: 'default',
-  themeName: 'Padrão',
-});
-
-export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>('default');
-
-  useEffect(() => {
+const getAutomaticTheme = (): Theme => {
     const today = new Date();
     const month = today.getMonth() + 1;
     const day = today.getDate();
@@ -60,17 +54,56 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     // Estações (só primeiros 5 dias do mês da estação)
     if (month === 3 && day <= 5) currentTheme = 'outono';
     if (month === 6 && day <= 5) currentTheme = 'inverno';
+    // Em Setembro, primavera tem prioridade nos primeiros 5 dias
     if (month === 9 && day <= 5) currentTheme = 'primavera';
+    // Em Dezembro, verão tem prioridade nos primeiros 5 dias
     if (month === 12 && day <= 5) currentTheme = 'verao';
+    
+    return currentTheme;
+}
 
-    setTheme(currentTheme);
+const ThemeContext = createContext<ThemeContextType>({
+  theme: 'default',
+  themeName: 'Padrão',
+  applyTempTheme: () => {},
+  resetTheme: () => {},
+});
+
+export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
+  const [theme, setTheme] = useState<Theme>('default');
+  const [tempTheme, setTempTheme] = useState<Theme | null>(null);
+
+  useEffect(() => {
+    const autoTheme = getAutomaticTheme();
+    setTheme(autoTheme);
+  }, []);
+
+  const applyTempTheme = (tempTheme: Theme) => {
+    setTempTheme(tempTheme);
+  };
+
+  const resetTheme = useCallback(() => {
+    setTempTheme(null);
+    setTheme(getAutomaticTheme());
   }, []);
   
-  const themeName = themeDisplayNames[theme];
+  const activeTheme = tempTheme || theme;
+  const themeName = themeDisplayNames[activeTheme];
+
+  useEffect(() => {
+    document.body.className = `font-body antialiased theme-${activeTheme}`;
+    // Cleanup function to remove class when component unmounts or theme changes
+    return () => {
+        // This is tricky because another theme might be applied.
+        // We will remove the specific class.
+        document.body.classList.remove(`theme-${activeTheme}`);
+    }
+  }, [activeTheme]);
+
 
   return (
-    <ThemeContext.Provider value={{ theme, themeName }}>
-      <div className={`theme-${theme}`}>{children}</div>
+    <ThemeContext.Provider value={{ theme: activeTheme, themeName, applyTempTheme, resetTheme }}>
+      {children}
     </ThemeContext.Provider>
   );
 };
