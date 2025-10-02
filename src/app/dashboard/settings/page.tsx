@@ -156,9 +156,8 @@ export default function SettingsPage() {
                       </div>
                 </div>
               </CardHeader>
-              <CardContent className="space-y-6">
-                 <div className="flex flex-wrap items-center gap-4 rounded-lg border bg-card p-4">
-                  <span className="font-medium">Trocar Tema Manualmente:</span>
+              <CardContent className="space-y-6 p-6">
+                 <div className="p-4 rounded-lg border bg-card">
                   <ThemeSwitcher />
                 </div>
               </CardContent>
