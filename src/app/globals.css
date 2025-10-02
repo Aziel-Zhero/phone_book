@@ -45,12 +45,16 @@
   }
 
   body.theme-halloween {
-    --primary: 30 90% 50%;    /* laranja */
-    --secondary: 280 80% 40%; /* roxo */
-    --primary-foreground: 0 0% 0%;
+    --background: 20 14% 5%;
+    --foreground: 40 90% 90%;
+    --primary: 30 90% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 280 70% 45%;
     --secondary-foreground: 0 0% 100%;
-    --background: 20 5% 10%;
-    --foreground: 30 90% 80%;
+    --accent: 30 90% 50%;
+    --accent-foreground: 0 0% 100%;
+    --card: 24 10% 10%;
+    --card-foreground: 40 90% 90%;
   }
 
   body.theme-verao {
