@@ -43,7 +43,6 @@ const getAutomaticTheme = (): Theme => {
 
     let currentTheme: Theme = 'default';
 
-    // Datas comemorativas (mês todo)
     if (month === 1) currentTheme = 'anonovo';
     else if (month === 2) currentTheme = 'carnaval';
     else if (month === 4) currentTheme = 'pascoa';
@@ -51,27 +50,15 @@ const getAutomaticTheme = (): Theme => {
     else if (month === 10) currentTheme = 'halloween';
     else if (month === 12) currentTheme = 'natal';
 
-    // Estações (só primeiros 5 dias do mês da estação)
     if (month === 3 && day <= 5) currentTheme = 'outono';
     if (month === 6 && day <= 5) currentTheme = 'inverno';
-    // Em Setembro, primavera tem prioridade nos primeiros 5 dias
     if (month === 9 && day <= 5) currentTheme = 'primavera';
-    // Em Dezembro, verão tem prioridade nos primeiros 5 dias
     if (month === 12 && day <= 5) currentTheme = 'verao';
     
     return currentTheme;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-const updateBodyClass = (theme: Theme) => {
-  document.body.classList.forEach(cls => {
-    if (cls.startsWith('theme-')) {
-      document.body.classList.remove(cls);
-    }
-  });
-  document.body.classList.add(`theme-${theme}`);
-};
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeTheme, setActiveTheme] = useState<Theme>('default');
@@ -81,24 +68,21 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     setIsClient(true);
     const autoTheme = getAutomaticTheme();
     setActiveTheme(autoTheme);
-    updateBodyClass(autoTheme);
   }, []);
 
   const applyTempTheme = (tempTheme: Theme) => {
     setActiveTheme(tempTheme);
-    updateBodyClass(tempTheme);
   };
 
   const resetTheme = useCallback(() => {
     const autoTheme = getAutomaticTheme();
     setActiveTheme(autoTheme);
-    updateBodyClass(autoTheme);
   }, []);
   
   const themeName = themeDisplayNames[activeTheme];
 
   const value = { 
-    theme: isClient ? activeTheme : 'default', 
+    theme: activeTheme, 
     themeName: isClient ? themeName : 'Padrão',
     applyTempTheme, 
     resetTheme, 
