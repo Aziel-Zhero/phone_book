@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import * as React from 'react';
@@ -37,6 +38,29 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 import type { Theme } from '@/contexts/ThemeContext';
 
+import ReactFlow, { Background } from 'reactflow';
+import 'reactflow/dist/style.css';
+import { contacts } from '@/lib/contacts-data';
+import type { Contact } from '@/lib/contacts-data';
+import ContactNode from '@/components/contact-node';
+
+const nodeTypes = {
+  contact: ContactNode,
+};
+
+const nodePositions: { [key: number]: { x: number; y: number } } = {
+  1: { x: 350, y: -200 },
+  2: { x: -50, y: -200 },
+  3: { x: -350, y: -100 },
+  4: { x: -400, y: 100 },
+  5: { x: -350, y: 300 },
+  6: { x: -50, y: 400 },
+  7: { x: 350, y: 400 },
+  8: { x: 650, y: 300 },
+  9: { x: 700, y: 100 },
+  10: { x: 650, y: -100 },
+};
+
 const seasonalThemes: { name: string; icon: React.ReactNode; rule: string, theme: Theme }[] = [
     { name: "Ano Novo", icon: "🎆", rule: "Janeiro (1 a 31)", theme: "anonovo" },
     { name: "Carnaval", icon: "🎭", rule: "Fevereiro (1 a 28/29)", theme: "carnaval" },
@@ -58,6 +82,34 @@ export default function SettingsPage() {
   const [isConnected, setIsConnected] = React.useState(true); // Mock status
   const { themeName, applyTempTheme, resetTheme } = useTheme();
 
+   const { initialNodes, initialEdges } = React.useMemo(() => {
+    const nodes: any[] = [];
+    const edges: any[] = [];
+    
+    const nodeIds = contacts.map(c => c.id.toString());
+
+    contacts.forEach((contact: Contact, i: number) => {
+      const position = nodePositions[contact.id] || { x: Math.random() * 400 - 200, y: Math.random() * 400 - 200 };
+      nodes.push({
+        id: contact.id.toString(),
+        type: 'contact',
+        position: position,
+        data: contact,
+      });
+
+      const nextNodeId = nodeIds[(i + 1) % nodeIds.length];
+      edges.push({
+        id: `e${contact.id}-${nextNodeId}`,
+        source: contact.id.toString(),
+        target: nextNodeId,
+        animated: true,
+        style: { stroke: 'hsl(var(--primary))', strokeWidth: 2, opacity: 0.5 },
+      });
+    });
+
+    return { initialNodes: nodes, initialEdges: edges };
+  }, []);
+
   return (
     <div className="flex-1">
       <div className="flex items-center gap-2 mb-6">
@@ -65,7 +117,7 @@ export default function SettingsPage() {
         <h1 className="text-2xl font-bold text-primary">Configurações</h1>
       </div>
 
-      <Tabs defaultValue="theme">
+      <Tabs defaultValue="adjustments">
         <TabsList className="mb-6 grid w-full grid-cols-3 max-w-md">
           <TabsTrigger value="db">
             <Database className="mr-2 h-4 w-4" />
@@ -240,8 +292,23 @@ export default function SettingsPage() {
               </div>
               <div className="mt-6 border-t pt-6">
                 <h3 className="text-lg font-medium mb-4">Editor de Fluxo</h3>
-                <div className="p-4 border rounded-md min-h-[300px] flex items-center justify-center bg-muted/20">
-                  <p className="text-muted-foreground">Em breve: Um editor de fluxos (React Flow) será adicionado aqui para configurar as permissões.</p>
+                <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative">
+                  <ReactFlow
+                    nodes={initialNodes}
+                    edges={initialEdges}
+                    nodeTypes={nodeTypes}
+                    fitView
+                    className="bg-background"
+                    proOptions={{ hideAttribution: true }}
+                    zoomOnScroll={true}
+                    panOnDrag={true}
+                    preventScrolling={false}
+                    nodesDraggable={true}
+                    nodesConnectable={false}
+                    elementsSelectable={true}
+                  >
+                    <Background />
+                  </ReactFlow>
                 </div>
               </div>
             </CardContent>
