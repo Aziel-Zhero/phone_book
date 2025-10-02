@@ -20,7 +20,6 @@ interface ThemeContextType {
   themeName: string;
   applyTempTheme: (tempTheme: Theme) => void;
   resetTheme: () => void;
-  getAutomaticTheme: () => Theme;
 }
 
 export const themeDisplayNames: Record<Theme, string> = {
@@ -37,14 +36,14 @@ export const themeDisplayNames: Record<Theme, string> = {
   verao: 'Verão',
 };
 
-const getAutomaticThemeInternal = (): Theme => {
+const getAutomaticTheme = (): Theme => {
     const today = new Date();
     const month = today.getMonth() + 1;
     const day = today.getDate();
 
     let currentTheme: Theme = 'default';
 
-    // Meses comemorativos (mês todo)
+    // Datas comemorativas (mês todo)
     if (month === 1) currentTheme = 'anonovo';
     else if (month === 2) currentTheme = 'carnaval';
     else if (month === 4) currentTheme = 'pascoa';
@@ -63,40 +62,32 @@ const getAutomaticThemeInternal = (): Theme => {
     return currentTheme;
 }
 
-const ThemeContext = createContext<ThemeContextType>({
-  theme: 'default',
-  themeName: 'Padrão',
-  applyTempTheme: () => {},
-  resetTheme: () => {},
-  getAutomaticTheme: getAutomaticThemeInternal,
-});
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [automaticTheme, setAutomaticTheme] = useState<Theme>('default');
-  const [tempTheme, setTempTheme] = useState<Theme | null>(null);
+  const [activeTheme, setActiveTheme] = useState<Theme>('default');
+  const [isClient, setIsClient] = useState(false);
 
-  // This should only run on the client
   useEffect(() => {
-    setAutomaticTheme(getAutomaticThemeInternal());
+    setIsClient(true);
+    setActiveTheme(getAutomaticTheme());
   }, []);
 
   const applyTempTheme = (tempTheme: Theme) => {
-    setTempTheme(tempTheme);
+    setActiveTheme(tempTheme);
   };
 
   const resetTheme = useCallback(() => {
-    setTempTheme(null);
+    setActiveTheme(getAutomaticTheme());
   }, []);
   
-  const activeTheme = tempTheme || automaticTheme;
   const themeName = themeDisplayNames[activeTheme];
 
   const value = { 
-    theme: activeTheme, 
-    themeName, 
+    theme: isClient ? activeTheme : 'default', 
+    themeName: isClient ? themeName : 'Padrão',
     applyTempTheme, 
     resetTheme, 
-    getAutomaticTheme: getAutomaticThemeInternal 
   };
   
   return (
@@ -106,4 +97,10 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-export const useTheme = () => useContext(ThemeContext);
+export const useTheme = () => {
+    const context = useContext(ThemeContext);
+    if (context === undefined) {
+        throw new Error('useTheme must be used within a ThemeProvider');
+    }
+    return context;
+};

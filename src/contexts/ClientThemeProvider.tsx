@@ -9,11 +9,11 @@ function ThemeEffect() {
 
   useEffect(() => {
     const body = document.body;
-    // Remove all theme classes before adding the new one
+    // Remove any existing theme classes
     Object.keys(themeDisplayNames).forEach(themeKey => {
       body.classList.remove(`theme-${themeKey}`);
     });
-    // Add the active theme class
+    // Add the new active theme class
     body.classList.add(`theme-${theme}`);
   }, [theme]);
 
