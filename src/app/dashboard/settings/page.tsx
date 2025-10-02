@@ -76,7 +76,7 @@ export default function SettingsPage() {
       </div>
 
       {isClient && (
-        <Tabs defaultValue="flow">
+        <Tabs defaultValue="theme">
           <TabsList className="mb-6 grid w-full grid-cols-3 max-w-md">
             <TabsTrigger value="db">
               <Database className="mr-2 h-4 w-4" />
@@ -157,9 +157,7 @@ export default function SettingsPage() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-6 p-6">
-                 <div className="p-4 rounded-lg border bg-card">
                   <ThemeSwitcher />
-                </div>
               </CardContent>
             </Card>
           </TabsContent>

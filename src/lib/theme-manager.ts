@@ -1,18 +1,45 @@
+'use client';
+
+import {
+  type LucideIcon,
+  Sun,
+  Moon,
+  Sprout,
+  Leaf,
+  Snowflake,
+  PartyPopper,
+  Ghost,
+  Landmark,
+  FerrisWheel,
+  Egg,
+  Sparkles,
+  Palmtree,
+  Calendar,
+} from 'lucide-react';
 import { type Theme } from "@/hooks/useTheme";
 
-export const themeDisplayNames: Record<Theme, string> = {
-  default: "Padrão",
-  natal: "Natal",
-  halloween: "Halloween",
-  verao: "Verão",
-  anonovo: "Ano Novo",
-  carnaval: "Carnaval",
-  pascoa: "Páscoa",
-  independencia: "Independência",
-  outono: "Outono",
-  inverno: "Inverno",
-  primavera: "Primavera",
+
+export type ThemeInfo = {
+  name: string;
+  icon: LucideIcon;
+  category: 'Padrão' | 'Datas Comemorativas' | 'Estações do Ano';
+  period: string;
 };
+
+export const themeDisplayNames: Record<Theme, ThemeInfo> = {
+  default: { name: 'Padrão', icon: Palmtree, category: 'Padrão', period: 'Padrão do sistema' },
+  natal: { name: 'Natal', icon: Snowflake, category: 'Datas Comemorativas', period: 'Dezembro' },
+  halloween: { name: 'Halloween', icon: Ghost, category: 'Datas Comemorativas', period: 'Outubro' },
+  anonovo: { name: 'Ano Novo', icon: Sparkles, category: 'Datas Comemorativas', period: 'Janeiro' },
+  carnaval: { name: 'Carnaval', icon: FerrisWheel, category: 'Datas Comemorativas', period: 'Fevereiro' },
+  pascoa: { name: 'Páscoa', icon: Egg, category: 'Datas Comemorativas', period: 'Abril' },
+  independencia: { name: 'Independência', icon: Landmark, category: 'Datas Comemorativas', period: 'Setembro' },
+  verao: { name: 'Verão', icon: Sun, category: 'Estações do Ano', period: 'Início de Dezembro' },
+  outono: { name: 'Outono', icon: Leaf, category: 'Estações do Ano', period: 'Início de Março' },
+  inverno: { name: 'Inverno', icon: Snowflake, category: 'Estações do Ano', period: 'Início de Junho' },
+  primavera: { name: 'Primavera', icon: Sprout, category: 'Estações do Ano', period: 'Início de Setembro' },
+};
+
 
 export function getAutomaticTheme(): Theme {
   const now = new Date();
@@ -57,11 +84,11 @@ export function getAutomaticTheme(): Theme {
         newTheme = "inverno";
         break;
       case 9: // Setembro
-        // A independência (mês todo) já tem prioridade
+        // A independência (mês todo) já tem prioridade, então isso só se aplica se a outra regra falhar
         newTheme = "primavera";
         break;
       case 12: // Dezembro
-        // O natal (mês todo) já tem prioridade
+        // O natal (mês todo) já tem prioridade, então isso só se aplica se a outra regra falhar
         newTheme = "verao";
         break;
     }
