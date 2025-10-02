@@ -29,6 +29,9 @@ import {
   Sparkles,
   Swords,
   Undo2,
+  Users,
+  Group,
+  MenuSquare,
 } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Badge } from '@/components/ui/badge';
@@ -195,8 +198,52 @@ export default function SettingsPage() {
                 Gerencie grupos de usuários, permissões e o acesso aos menus de telefone através de um fluxograma interativo.
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <p>Em breve: Um editor de fluxos (React Flow) será adicionado aqui para configurar as permissões.</p>
+            <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-base"><Users className="h-5 w-5" /> Tipos de Usuário</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">TI</div>
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Telefonista</div>
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Médicos</div>
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Usuários/Setores</div>
+                  </CardContent>
+                </Card>
+                
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-base"><Group className="h-5 w-5" /> Grupos</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                     <div className="border p-2 rounded-md bg-muted/50 text-sm">Grupo A</div>
+                     <div className="border p-2 rounded-md bg-muted/50 text-sm">Grupo B</div>
+                     <div className="border p-2 rounded-md bg-muted/50 text-sm">Grupo C</div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-base"><MenuSquare className="h-5 w-5" /> Permissões de Menu</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Início</div>
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Tecnologia da Informação</div>
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Hospital</div>
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Sede</div>
+                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Outros</div>
+                  </CardContent>
+                </Card>
+
+              </div>
+              <div className="mt-6 border-t pt-6">
+                <h3 className="text-lg font-medium mb-4">Editor de Fluxo</h3>
+                <div className="p-4 border rounded-md min-h-[300px] flex items-center justify-center bg-muted/20">
+                  <p className="text-muted-foreground">Em breve: Um editor de fluxos (React Flow) será adicionado aqui para configurar as permissões.</p>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </TabsContent>
