@@ -81,7 +81,7 @@ const nodeTypes = {
 };
 
 const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
-  return <div className="w-full h-[500px] p-4 border rounded-md bg-muted/20 relative">{children}</div>;
+  return <div className="w-full h-[450px] p-4 bg-muted/20 relative">{children}</div>;
 };
 
 export default function SettingsPage() {
@@ -228,21 +228,20 @@ export default function SettingsPage() {
 
           <TabsContent value="flow">
             <Card>
-              <CardHeader className="space-y-1">
+              <CardHeader className="space-y-1 border-b pb-4">
                 <CardTitle>Fluxo de Dados</CardTitle>
                 <CardDescription>
                   Visualização de como os tipos de usuário, grupos e permissões se conectam.
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="mt-6 border-t pt-6">
+              <CardContent className="p-0">
                  {isClient && (
                     <ReactFlowWrapper>
                         <ReactFlow
                           nodes={initialNodes}
                           edges={initialEdges}
                           nodeTypes={nodeTypes}
-                          defaultViewport={{ x: 850, y: 250, zoom: 0.7 }}
+                          defaultViewport={{ x: 850, y: 200, zoom: 0.7 }}
                           className="bg-background"
                           proOptions={{ hideAttribution: true }}
                           nodesDraggable={true}
@@ -253,7 +252,6 @@ export default function SettingsPage() {
                         </ReactFlow>
                     </ReactFlowWrapper>
                   )}
-                </div>
               </CardContent>
             </Card>
           </TabsContent>
