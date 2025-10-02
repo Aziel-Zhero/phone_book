@@ -24,7 +24,7 @@ import {
   CheckCircle,
   AlertCircle,
   Palette,
-  SlidersHorizontal,
+  Wrench,
   CalendarDays,
   Sparkles,
   Swords,
@@ -73,8 +73,8 @@ export default function SettingsPage() {
             Tema
           </TabsTrigger>
           <TabsTrigger value="adjustments">
-            <SlidersHorizontal className="mr-2 h-4 w-4" />
-            Ajustes
+            <Wrench className="mr-2 h-4 w-4" />
+            Ajuste de Fluxo
           </TabsTrigger>
         </TabsList>
 
@@ -190,13 +190,13 @@ export default function SettingsPage() {
         <TabsContent value="adjustments">
           <Card>
             <CardHeader>
-              <CardTitle>Ajustes Gerais</CardTitle>
+              <CardTitle>Ajuste de Fluxo</CardTitle>
               <CardDescription>
-                Outras configurações do sistema.
+                Gerencie grupos de usuários, permissões e o acesso aos menus de telefone através de um fluxograma interativo.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p>Em breve...</p>
+              <p>Em breve: Um editor de fluxos (React Flow) será adicionado aqui para configurar as permissões.</p>
             </CardContent>
           </Card>
         </TabsContent>
