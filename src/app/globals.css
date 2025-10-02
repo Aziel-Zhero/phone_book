@@ -60,17 +60,17 @@
   .theme-halloween {
     --background: 20 14% 5%;
     --foreground: 40 90% 90%;
-    --card: 0 0% 8%;              /* Card preto */
-    --card-foreground: 30 90% 65%; /* Texto laranja */
+    --card: 0 0% 8%;
+    --card-foreground: 30 90% 65%;
     --popover: 24 10% 10%;
     --popover-foreground: 40 90% 90%;
-    --primary: 151 100% 24%; /* Verde do sistema para o header */
+    --primary: 151 100% 24%;
     --primary-foreground: 151 25% 95%;
-    --secondary: 280 70% 45%; /* roxo */
+    --secondary: 280 70% 45%;
     --secondary-foreground: 0 0% 100%;
     --muted: 20 20% 15%;
     --muted-foreground: 20 20% 70%;
-    --accent: 30 90% 55%; /* Laranja para detalhes */
+    --accent: 30 90% 55%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 80% 50%;
     --destructive-foreground: 0 0% 100%;
@@ -108,9 +108,9 @@
     --card-foreground: 240 5% 20%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 5% 20%;
-    --primary: 151 100% 24%; /* Verde do sistema para o header */
+    --primary: 151 100% 24%;
     --primary-foreground: 151 25% 95%;
-    --secondary: 45 90% 55%;  /* Dourado */
+    --secondary: 45 90% 55%;
     --secondary-foreground: 45 100% 10%;
     --muted: 240 5% 92%;
     --muted-foreground: 240 5% 40%;
@@ -168,24 +168,24 @@
   }
   
   .theme-independencia {
-    --background: 120 60% 15%;
-    --foreground: 60 80% 90%;
-    --card: 120 60% 20%;
-    --card-foreground: 60 80% 90%;
-    --popover: 120 60% 20%;
-    --popover-foreground: 60 80% 90%;
+    --background: 60 100% 96%;
+    --foreground: 120 100% 15%;
+    --card: 60 100% 99%;
+    --card-foreground: 120 100% 15%;
+    --popover: 60 100% 99%;
+    --popover-foreground: 120 100% 15%;
     --primary: 120 100% 25%;   /* verde bandeira */
     --primary-foreground: 0 0% 100%;
     --secondary: 60 100% 50%;  /* amarelo */
     --secondary-foreground: 120 100% 10%;
-    --muted: 120 50% 25%;
-    --muted-foreground: 120 30% 70%;
+    --muted: 60 50% 90%;
+    --muted-foreground: 60 30% 40%;
     --accent: 240 60% 50%;     /* azul */
     --accent-foreground: 0 0% 100%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 120 50% 30%;
-    --input: 120 50% 35%;
+    --border: 60 50% 85%;
+    --input: 60 50% 90%;
     --ring: 60 100% 50%;
   }
   
