@@ -7,8 +7,12 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  CardDescription,
 } from '@/components/ui/card';
-import { Users, Phone, Building2 } from 'lucide-react';
+import { Users, Phone, Building2, TrendingUp } from 'lucide-react';
+import { Area, AreaChart, CartesianGrid, XAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+
 
 const stats = [
   {
@@ -30,6 +34,22 @@ const stats = [
     description: 'Acessos no último mês',
   },
 ];
+
+const chartData = [
+  { month: "Jan '24", accesses: 1890 },
+  { month: "Fev '24", accesses: 2150 },
+  { month: "Mar '24", accesses: 2050 },
+  { month: "Abr '24", accesses: 2780 },
+  { month: "Mai '24", accesses: 2500 },
+  { month: "Jun '24", accesses: 3120 },
+]
+
+const chartConfig = {
+  accesses: {
+    label: "Acessos",
+    color: "hsl(var(--primary))",
+  },
+}
 
 export default function StatsPage() {
   return (
@@ -60,6 +80,68 @@ export default function StatsPage() {
           </Card>
         ))}
       </div>
+      
+      <div className="mt-8">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TrendingUp className="h-5 w-5" />
+              Acessos ao Sistema
+            </CardTitle>
+            <CardDescription>
+              Total de acessos dos últimos 6 meses.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="h-80 w-full">
+            <ChartContainer config={chartConfig} className="w-full h-full">
+              <AreaChart
+                data={chartData}
+                margin={{
+                  left: 12,
+                  right: 12,
+                  top: 5,
+                  bottom: 5,
+                }}
+              >
+                <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                <XAxis
+                  dataKey="month"
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                  tickFormatter={(value) => value.slice(0, 3)}
+                />
+                 <Tooltip
+                  cursor={false}
+                  content={<ChartTooltipContent indicator="dot" />}
+                />
+                <defs>
+                  <linearGradient id="fillAccesses" x1="0" y1="0" x2="0" y2="1">
+                    <stop
+                      offset="5%"
+                      stopColor="var(--color-accesses)"
+                      stopOpacity={0.8}
+                    />
+                    <stop
+                      offset="95%"
+                      stopColor="var(--color-accesses)"
+                      stopOpacity={0.1}
+                    />
+                  </linearGradient>
+                </defs>
+                <Area
+                  dataKey="accesses"
+                  type="natural"
+                  fill="url(#fillAccesses)"
+                  stroke="var(--color-accesses)"
+                  stackId="a"
+                />
+              </AreaChart>
+            </ChartContainer>
+          </CardContent>
+        </Card>
+      </div>
+
     </div>
   );
 }
