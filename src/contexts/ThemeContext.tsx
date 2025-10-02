@@ -36,9 +36,6 @@ export const themeDisplayNames: Record<Theme, string> = {
   verao: "Verão",
 };
 
-// =========================
-// 🔹 Lógica automática
-// =========================
 const getAutomaticTheme = (): Theme => {
   const today = new Date();
   const month = today.getMonth() + 1;
@@ -46,7 +43,6 @@ const getAutomaticTheme = (): Theme => {
 
   let currentTheme: Theme = "default";
 
-  // 🎆 Datas comemorativas (mês inteiro)
   if (month === 1) currentTheme = "anonovo";
   else if (month === 2) currentTheme = "carnaval";
   else if (month === 4) currentTheme = "pascoa";
@@ -54,7 +50,6 @@ const getAutomaticTheme = (): Theme => {
   else if (month === 10) currentTheme = "halloween";
   else if (month === 12) currentTheme = "natal";
 
-  // 🍂 Estações (só primeiros 5 dias do mês da estação)
   if (month === 3 && day <= 5) currentTheme = "outono";
   if (month === 6 && day <= 5) currentTheme = "inverno";
   if (month === 9 && day <= 5) currentTheme = "primavera";
@@ -63,15 +58,11 @@ const getAutomaticTheme = (): Theme => {
   return currentTheme;
 };
 
-// =========================
-// 🔹 Contexto
-// =========================
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeTheme, setActiveTheme] = useState<Theme>("default");
 
-  // Função para aplicar a classe no body
   const setBodyThemeClass = (theme: Theme) => {
     document.body.classList.forEach(cls => {
       if (cls.startsWith("theme-")) {
@@ -98,7 +89,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     setBodyThemeClass(autoTheme);
   }, []);
 
-  const themeName = themeDisplayNames[activeTheme];
+  const themeName = themeDisplayNames[activeTheme] || "Padrão";
 
   return (
     <ThemeContext.Provider value={{ theme: activeTheme, themeName, applyTempTheme, resetTheme }}>

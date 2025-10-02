@@ -53,18 +53,7 @@ const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: 
 
 export default function SettingsPage() {
   const [isConnected, setIsConnected] = React.useState(true); // Mock status
-  const [isClient, setIsClient] = React.useState(false);
   const { themeName, applyTempTheme, resetTheme } = useTheme();
-
-  React.useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-
-  if (!isClient) {
-    return null; // or a loading spinner
-  }
-
 
   return (
     <div className="flex-1">
