@@ -83,6 +83,8 @@ const CustomNode = ({ data }: { data: { label: string } }) => {
 
 const nodeTypes = {
   default: CustomNode,
+  input: CustomNode,
+  output: CustomNode,
 };
 
 export default function SettingsPage() {
@@ -260,5 +262,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
-    
