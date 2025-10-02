@@ -18,7 +18,7 @@ export default function ProfilePage() {
   // Mock data - replace with actual user data
   const userData = {
     name: 'Nome do Usuário',
-    avatar: '/man.png',
+    avatar: 'https://picsum.photos/seed/avatar/100/100',
     initials: 'NU',
     group: 'Administradores',
     sector: 'Tecnologia da Informação',

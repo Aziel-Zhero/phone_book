@@ -101,7 +101,7 @@ function Header() {
               <DropdownMenuTrigger asChild>
                  <Button variant="ghost" className="flex items-center gap-2 focus-visible:ring-0 focus-visible:ring-offset-0 hover:bg-primary/80">
                   <Avatar className="h-9 w-9">
-                    <AvatarImage src="/man.png" alt="Avatar do usuário" />
+                    <AvatarImage src="https://picsum.photos/seed/avatar/100/100" alt="Avatar do usuário" />
                     <AvatarFallback>U</AvatarFallback>
                   </Avatar>
                   <span className="hidden sm:inline">Nome do Usuário</span>

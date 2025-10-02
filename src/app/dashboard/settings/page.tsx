@@ -24,28 +24,18 @@ import {
   CheckCircle,
   AlertCircle,
   Palette,
-  Wrench,
   CalendarDays,
   Sparkles,
   Swords,
   Undo2,
-  Users,
-  Group,
-  MenuSquare,
+  Share2,
 } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 import type { Theme } from '@/contexts/ThemeContext';
-
-import ReactFlow, { Background, useNodesState, useEdgesState, addEdge, MiniMap, Controls, Node, Edge, Connection } from 'reactflow';
+import ReactFlow, { Background, Controls, MiniMap, Node, Edge } from 'reactflow';
 import 'reactflow/dist/style.css';
-import DndProvider from '@/components/dnd-provider';
-import DraggableItem from '@/components/draggable-item';
 
-
-const nodeTypes = {
-  // custom nodes here
-};
 
 const seasonalThemes: { name: string; icon: React.ReactNode; rule: string, theme: Theme }[] = [
     { name: "Ano Novo", icon: "🎆", rule: "Janeiro (1 a 31)", theme: "anonovo" },
@@ -63,12 +53,33 @@ const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: 
     { name: "Verão", icon: "☀️", rule: "Dezembro (1 a 5)", theme: "verao" },
 ];
 
-let id = 0;
-const getId = () => `dndnode_${id++}`;
+const nodeTypes = {
+  // custom nodes here if needed
+};
 
-const userTypes = ["TI", "Telefonista", "Médicos", "Usuários/Setores"];
-const userGroups = ["Grupo A", "Grupo B", "Grupo C"];
-const menuPermissions = ["Início", "Tecnologia da Informação", "Hospital", "Sede", "Outros"];
+const initialNodes: Node[] = [
+  { id: 'users', type: 'input', data: { label: 'Tipos de Usuário' }, position: { x: 50, y: 50 }, style: { background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', borderColor: 'hsl(var(--primary))' } },
+  { id: 'ti', data: { label: 'TI' }, position: { x: -100, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
+  { id: 'medicos', data: { label: 'Médicos' }, position: { x: 50, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
+  { id: 'setores', data: { label: 'Usuários/Setores' }, position: { x: 200, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
+  { id: 'groups', data: { label: 'Grupos' }, position: { x: 400, y: 50 }, style: { background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', borderColor: 'hsl(var(--primary))' } },
+  { id: 'groupA', data: { label: 'Grupo A' }, position: { x: 400, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
+  { id: 'permissions', type: 'output', data: { label: 'Permissões de Menu' }, position: { x: 750, y: 50 }, style: { background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', borderColor: 'hsl(var(--primary))' } },
+  { id: 'menuInicio', data: { label: 'Início' }, position: { x: 750, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
+  { id: 'menuTI', data: { label: 'Tecnologia da Informação' }, position: { x: 750, y: 250 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
+];
+
+const initialEdges: Edge[] = [
+  { id: 'e-users-ti', source: 'users', target: 'ti', animated: true },
+  { id: 'e-users-medicos', source: 'users', target: 'medicos', animated: true },
+  { id: 'e-users-setores', source: 'users', target: 'setores', animated: true },
+  { id: 'e-ti-groupA', source: 'ti', target: 'groupA', animated: true },
+  { id: 'e-groups-groupA', source: 'groups', target: 'groupA', animated: true },
+  { id: 'e-groupA-permissions', source: 'groupA', target: 'permissions', animated: true },
+  { id: 'e-permissions-menuInicio', source: 'permissions', target: 'menuInicio', animated: true },
+  { id: 'e-permissions-menuTI', source: 'permissions', target: 'menuTI', animated: true },
+];
+
 
 export default function SettingsPage() {
   const [isConnected, setIsConnected] = React.useState(true); // Mock status
@@ -79,57 +90,6 @@ export default function SettingsPage() {
     setIsClient(true);
   }, []);
 
-  const reactFlowWrapper = React.useRef<HTMLDivElement>(null);
-  const [nodes, setNodes, onNodesChange] = useNodesState([]);
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
-  
-  const onConnect = React.useCallback((params: Edge | Connection) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
-
-  const onDragOver = React.useCallback((event: React.DragEvent) => {
-    event.preventDefault();
-    event.dataTransfer.dropEffect = 'move';
-  }, []);
-
-  const onDrop = React.useCallback(
-    (event: React.DragEvent) => {
-      event.preventDefault();
-
-      if (!reactFlowWrapper.current) {
-        return;
-      }
-      
-      const reactFlowBounds = reactFlowWrapper.current.getBoundingClientRect();
-      const type = event.dataTransfer.getData('application/reactflow');
-      const label = event.dataTransfer.getData('application/label');
-
-      // check if the dropped element is valid
-      if (typeof type === 'undefined' || !type) {
-        return;
-      }
-      
-      const position = {
-        x: event.clientX - reactFlowBounds.left,
-        y: event.clientY - reactFlowBounds.top,
-      };
-
-      const newNode: Node = {
-        id: getId(),
-        type: 'default',
-        position,
-        data: { label: `${label}` },
-        style: { 
-            background: 'hsl(var(--primary))', 
-            color: 'hsl(var(--primary-foreground))',
-            border: '1px solid hsl(var(--border))'
-        }
-      };
-
-      setNodes((nds) => nds.concat(newNode));
-    },
-    [setNodes]
-  );
-
-
   return (
     <div className="flex-1">
       <div className="flex items-center gap-2 mb-6">
@@ -138,7 +98,7 @@ export default function SettingsPage() {
       </div>
 
       {isClient && (
-        <Tabs defaultValue="adjustments">
+        <Tabs defaultValue="flow">
           <TabsList className="mb-6 grid w-full grid-cols-3 max-w-md">
             <TabsTrigger value="db">
               <Database className="mr-2 h-4 w-4" />
@@ -148,9 +108,9 @@ export default function SettingsPage() {
               <Palette className="mr-2 h-4 w-4" />
               Tema
             </TabsTrigger>
-            <TabsTrigger value="adjustments">
-              <Wrench className="mr-2 h-4 w-4" />
-              Ajuste de Fluxo
+            <TabsTrigger value="flow">
+              <Share2 className="mr-2 h-4 w-4" />
+              Fluxo de Dados
             </TabsTrigger>
           </TabsList>
 
@@ -263,71 +223,33 @@ export default function SettingsPage() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="adjustments">
-            <DndProvider>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Ajuste de Fluxo</CardTitle>
-                  <CardDescription>
-                    Arraste os itens para o editor de fluxo para montar as permissões de acesso.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-base"><Users className="h-5 w-5" /> Tipos de Usuário</CardTitle>
-                      </CardHeader>
-                      <CardContent className="space-y-2">
-                         {userTypes.map(type => <DraggableItem key={type} label={type} type='userType' />)}
-                      </CardContent>
-                    </Card>
-                    
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-base"><Group className="h-5 w-5" /> Grupos</CardTitle>
-                      </CardHeader>
-                      <CardContent className="space-y-2">
-                          {userGroups.map(group => <DraggableItem key={group} label={group} type='userGroup' />)}
-                      </CardContent>
-                    </Card>
-
-                    <Card>
-                      <CardHeader>
-                        <CardTitle className="flex items-center gap-2 text-base"><MenuSquare className="h-5 w-5" /> Permissões de Menu</CardTitle>
-                      </CardHeader>
-                      <CardContent className="space-y-2">
-                         {menuPermissions.map(permission => <DraggableItem key={permission} label={permission} type='menuPermission' />)}
-                      </CardContent>
-                    </Card>
-
+          <TabsContent value="flow">
+            <Card>
+              <CardHeader>
+                <CardTitle>Fluxo de Dados</CardTitle>
+                <CardDescription>
+                  Visualização de como os tipos de usuário, grupos e permissões se conectam.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="mt-6 border-t pt-6">
+                  <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative">
+                    <ReactFlow
+                      defaultNodes={initialNodes}
+                      defaultEdges={initialEdges}
+                      nodeTypes={nodeTypes}
+                      fitView
+                      className="bg-background"
+                      proOptions={{ hideAttribution: true }}
+                    >
+                      <Background />
+                      <Controls />
+                      <MiniMap />
+                    </ReactFlow>
                   </div>
-                  <div className="mt-6 border-t pt-6">
-                    <h3 className="text-lg font-medium mb-4">Editor de Fluxo</h3>
-                    <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative" ref={reactFlowWrapper}>
-                      <ReactFlow
-                        nodes={nodes}
-                        edges={edges}
-                        onNodesChange={onNodesChange}
-                        onEdgesChange={onEdgesChange}
-                        onConnect={onConnect}
-                        onDragOver={onDragOver}
-                        onDrop={onDrop}
-                        nodeTypes={nodeTypes}
-                        fitView
-                        className="bg-background"
-                        proOptions={{ hideAttribution: true }}
-                      >
-                        <Background />
-                        <Controls />
-                        <MiniMap />
-                      </ReactFlow>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </DndProvider>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
         </Tabs>
       )}
