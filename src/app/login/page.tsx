@@ -47,7 +47,7 @@ export default function LoginPage() {
           
 
           {/* Badge */}
-          <div className="w-full max-w-sm bg-white rounded-3xl shadow-lg border-4 border-gray-300 overflow-hidden relative">
+          <div className="w-full max-w-sm bg-background rounded-3xl shadow-lg border-4 border-border overflow-hidden relative">
             <div className="bg-primary p-6 relative h-[22rem] flex flex-col justify-between">
               <div className="flex justify-start">
                  <Image src="/detail.png" alt="Detalhe" width={32} height={16} />
@@ -55,30 +55,30 @@ export default function LoginPage() {
               <div className="flex flex-col items-center gap-4">
                 <Image src="/logo_unimed_min.png" alt="Logo Unimed" width={120} height={31} />
                 <div className="w-20 h-20 bg-primary/80 border-2 border-green-300 rounded-full flex items-center justify-center z-10">
-                  <User className="w-10 h-10 text-white" />
+                  <User className="w-10 h-10 text-primary-foreground" />
                 </div>
               </div>
                {/* Empty div for spacing */}
                <div></div>
             </div>
 
-            <div className="bg-white p-8 pt-10">
+            <div className="bg-card p-8 pt-10">
               <form method="POST" onSubmit={handleLogin} className="flex flex-col gap-6">
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-                  <Label htmlFor="inputEmail" className="w-20 text-gray-700 whitespace-nowrap text-sm text-right">Usuário</Label>
+                  <Label htmlFor="inputEmail" className="w-20 text-muted-foreground whitespace-nowrap text-sm text-right">Usuário</Label>
                   <Input type="text" id="inputEmail" name="login" autoComplete="username"
                     className="p-2 text-xs bg-transparent border-t-0 border-l-0 border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0"
                     placeholder="Digite seu usuário" required autoFocus />
                 </div>
 
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-                  <Label htmlFor="inputPassword" className="w-20 text-gray-700 whitespace-nowrap text-sm text-right">Senha</Label>
+                  <Label htmlFor="inputPassword" className="w-20 text-muted-foreground whitespace-nowrap text-sm text-right">Senha</Label>
                   <Input type="password" id="inputPassword" name="senha" autoComplete="current-password"
                     className="p-2 text-xs bg-transparent border-t-0 border-l-0 border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite sua senha" required />
                 </div>
 
                 <Button type="submit"
-                  className="w-3/4 mx-auto bg-primary text-white font-semibold py-2 rounded-3xl hover:bg-primary/90 focus:ring-2 focus:ring-primary/50 text-base h-auto">
+                  className="w-3/4 mx-auto bg-primary text-primary-foreground font-semibold py-2 rounded-3xl hover:bg-primary/90 focus:ring-2 focus:ring-primary/50 text-base h-auto">
                   Acessar
                 </Button>
               </form>
@@ -94,7 +94,7 @@ export default function LoginPage() {
         </div>
       </main>
 
-      <footer className="text-black text-sm py-3 text-center z-10">
+      <footer className="text-foreground text-sm py-3 text-center z-10">
         <p className="font-bold">&copy; 2025 Tecnologia da Informação Unimed - Pindamonhangaba |{' '}
           <a href="#" className="hover:underline">Política de Privacidade</a>
         </p>

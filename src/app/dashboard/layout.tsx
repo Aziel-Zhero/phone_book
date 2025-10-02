@@ -60,8 +60,8 @@ function Sidebar() {
                 className={cn(
                   'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
                   isActive(item.href) && item.href !== '#'
-                    ? 'bg-accent/20 text-white'
-                    : 'hover:bg-accent/10 hover:text-white/90'
+                    ? 'bg-accent/20 text-primary-foreground'
+                    : 'hover:bg-accent/10 hover:text-primary-foreground/90'
                 )}
               >
                 <span>{item.label}</span>

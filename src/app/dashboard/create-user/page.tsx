@@ -104,7 +104,7 @@ export default function CreateUserPage() {
                         checked={isMedico}
                         onCheckedChange={handleCheckboxChange}
                     />
-                    <Label htmlFor="isMedico" className="font-medium text-gray-700 whitespace-nowrap">
+                    <Label htmlFor="isMedico" className="font-medium text-muted-foreground whitespace-nowrap">
                         É Médico?
                     </Label>
                  </div>
