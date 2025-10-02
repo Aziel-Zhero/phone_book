@@ -64,21 +64,35 @@ const getAutomaticTheme = (): Theme => {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const updateBodyClass = (theme: Theme) => {
+  document.body.classList.forEach(cls => {
+    if (cls.startsWith('theme-')) {
+      document.body.classList.remove(cls);
+    }
+  });
+  document.body.classList.add(`theme-${theme}`);
+};
+
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeTheme, setActiveTheme] = useState<Theme>('default');
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
-    setActiveTheme(getAutomaticTheme());
+    const autoTheme = getAutomaticTheme();
+    setActiveTheme(autoTheme);
+    updateBodyClass(autoTheme);
   }, []);
 
   const applyTempTheme = (tempTheme: Theme) => {
     setActiveTheme(tempTheme);
+    updateBodyClass(tempTheme);
   };
 
   const resetTheme = useCallback(() => {
-    setActiveTheme(getAutomaticTheme());
+    const autoTheme = getAutomaticTheme();
+    setActiveTheme(autoTheme);
+    updateBodyClass(autoTheme);
   }, []);
   
   const themeName = themeDisplayNames[activeTheme];
