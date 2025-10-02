@@ -81,7 +81,7 @@ const nodeTypes = {
 };
 
 const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
-  return <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative">{children}</div>;
+  return <div className="h-[600px] w-full p-4 border rounded-md bg-muted/20 relative">{children}</div>;
 };
 
 export default function SettingsPage() {

@@ -41,21 +41,21 @@ const getAutomaticTheme = (): Theme => {
   const month = today.getMonth() + 1;
   const day = today.getDate();
 
-  let currentTheme: Theme = "default";
+  // Comemorativas (mês inteiro)
+  if (month === 1) return "anonovo";
+  if (month === 2) return "carnaval";
+  if (month === 4) return "pascoa";
+  if (month === 9) return "independencia";
+  if (month === 10) return "halloween";
+  if (month === 12) return "natal";
 
-  if (month === 1) currentTheme = "anonovo";
-  else if (month === 2) currentTheme = "carnaval";
-  else if (month === 4) currentTheme = "pascoa";
-  else if (month === 9) currentTheme = "independencia";
-  else if (month === 10) currentTheme = "halloween";
-  else if (month === 12) currentTheme = "natal";
+  // Estações (primeiros 5 dias)
+  if (month === 3 && day <= 5) return "outono";
+  if (month === 6 && day <= 5) return "inverno";
+  if (month === 9 && day <= 5) return "primavera";
+  if (month === 12 && day <= 5) return "verao";
 
-  if (month === 3 && day <= 5) currentTheme = "outono";
-  if (month === 6 && day <= 5) currentTheme = "inverno";
-  if (month === 9 && day <= 5) currentTheme = "primavera";
-  if (month === 12 && day <= 5) currentTheme = "verao";
-
-  return currentTheme;
+  return "default";
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -63,31 +63,32 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeTheme, setActiveTheme] = useState<Theme>("default");
 
-  const setBodyThemeClass = (theme: Theme) => {
-    document.body.classList.forEach(cls => {
-      if (cls.startsWith("theme-")) {
+  const setBodyThemeClass = useCallback((theme: Theme) => {
+    // Remove all theme- classes
+    document.body.className.split(' ').forEach(cls => {
+      if (cls.startsWith('theme-')) {
         document.body.classList.remove(cls);
       }
     });
+    // Add the new theme class
     document.body.classList.add(`theme-${theme}`);
-  };
-
-  useEffect(() => {
-    const autoTheme = getAutomaticTheme();
-    setActiveTheme(autoTheme);
-    setBodyThemeClass(autoTheme);
+    setActiveTheme(theme);
   }, []);
 
+  useEffect(() => {
+    // Set the initial theme on mount
+    const autoTheme = getAutomaticTheme();
+    setBodyThemeClass(autoTheme);
+  }, [setBodyThemeClass]);
+
   const applyTempTheme = (tempTheme: Theme) => {
-    setActiveTheme(tempTheme);
     setBodyThemeClass(tempTheme);
   };
 
   const resetTheme = useCallback(() => {
     const autoTheme = getAutomaticTheme();
-    setActiveTheme(autoTheme);
     setBodyThemeClass(autoTheme);
-  }, []);
+  }, [setBodyThemeClass]);
 
   const themeName = themeDisplayNames[activeTheme] || "Padrão";
 
