@@ -1,0 +1,96 @@
+
+'use client';
+
+import * as React from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Info, Milestone } from 'lucide-react';
+import Image from 'next/image';
+
+const timelineData = [
+  {
+    year: '2010-2018',
+    title: 'A Primeira Lista',
+    description: 'A era das planilhas. Uma solução funcional, porém limitada, que serviu como a base inicial para a organização de contatos.',
+    image: 'https://picsum.photos/seed/sheet/600/400',
+    hint: 'spreadsheet document',
+  },
+  {
+    year: '2019-2024',
+    title: 'A Segunda Lista',
+    description: 'A transição para um sistema dedicado, que centralizou os dados mas ainda apresentava desafios de usabilidade e performance.',
+    image: 'https://picsum.photos/seed/oldsystem/600/400',
+    hint: 'old software',
+  },
+  {
+    year: '2025',
+    title: 'A Agenda Atual',
+    description: 'Uma interface moderna, rápida e intuitiva, com temas sazonais e foco total na experiência do usuário.',
+    image: 'https://picsum.photos/seed/newsystem/600/400',
+    hint: 'modern interface',
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <div className="flex-1">
+      <div className="flex items-center gap-2 mb-6">
+        <Info className="h-6 w-6 text-primary" />
+        <h1 className="text-2xl font-bold text-primary">Sobre a Nova Agenda</h1>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Uma Nova Experiência em Comunicação</CardTitle>
+          <CardDescription>
+            Bem-vindo à mais recente evolução da nossa agenda de contatos.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4 text-muted-foreground">
+          <p>
+            Entendemos que uma comunicação ágil e eficiente é a base para um bom trabalho. Por isso, repensamos completamente a nossa antiga lista de ramais, transformando-a em uma ferramenta moderna, rápida e, por que não, divertida.
+          </p>
+          <p>
+            A nova interface foi desenhada para ser intuitiva, permitindo que você encontre o que precisa em segundos. Mas não paramos por aí! Introduzimos os <strong className="text-primary/90">temas sazonais</strong>, que mudam a aparência do sistema para celebrar datas especiais e campanhas importantes, tornando a rotina de trabalho um pouco mais leve e engajadora.
+          </p>
+        </CardContent>
+      </Card>
+
+      <div className="mt-8">
+        <h2 className="text-xl font-bold text-primary mb-6 flex items-center gap-2">
+          <Milestone />
+          Nossa Linha do Tempo
+        </h2>
+
+        <div className="relative">
+          {/* Timeline Line */}
+          <div className="absolute left-1/2 top-8 bottom-8 w-0.5 bg-border -translate-x-1/2 hidden md:block"></div>
+
+          <div className="flex flex-col md:flex-row justify-between gap-12 md:gap-0">
+            {timelineData.map((item, index) => (
+              <div key={index} className="flex-1">
+                 <Card className="overflow-hidden text-center hover:shadow-lg transition-shadow">
+                    <CardHeader className="pb-2">
+                       <p className="text-sm font-semibold text-primary">{item.year}</p>
+                       <CardTitle className="text-lg">{item.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex flex-col items-center gap-4">
+                       <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
+                         <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          className="object-cover"
+                          data-ai-hint={item.hint}
+                        />
+                       </div>
+                       <p className="text-sm text-muted-foreground px-2">{item.description}</p>
+                    </CardContent>
+                 </Card>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
