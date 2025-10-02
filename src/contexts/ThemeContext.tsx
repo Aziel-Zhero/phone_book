@@ -74,6 +74,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [tempTheme, setTempTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
+    // Set initial theme based on date
     const autoTheme = getAutomaticTheme();
     setTheme(autoTheme);
   }, []);
@@ -91,12 +92,17 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const themeName = themeDisplayNames[activeTheme];
 
   useEffect(() => {
-    document.body.className = `font-body antialiased theme-${activeTheme}`;
-    // Cleanup function to remove class when component unmounts or theme changes
+    const body = document.body;
+    // Remove all theme classes
+    for (const key in themeDisplayNames) {
+      body.classList.remove(`theme-${key}`);
+    }
+    // Add the active theme class
+    body.classList.add(`theme-${activeTheme}`);
+
+    // Cleanup function to remove the class when the component unmounts
     return () => {
-        // This is tricky because another theme might be applied.
-        // We will remove the specific class.
-        document.body.classList.remove(`theme-${activeTheme}`);
+      body.classList.remove(`theme-${activeTheme}`);
     }
   }, [activeTheme]);
 
