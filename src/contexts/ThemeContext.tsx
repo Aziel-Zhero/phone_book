@@ -51,27 +51,16 @@ const getAutomaticTheme = (): Theme => {
     case 9: selectedTheme = "independencia"; break;
     case 10: selectedTheme = "halloween"; break;
     case 12: selectedTheme = "natal"; break;
-    default: selectedTheme = "default";
   }
 
   // Regras de estação (prioridade maior, sobrescrevem se aplicável)
+  // Independência e Natal têm prioridade sobre as estações.
   if (day <= 5) {
     if (month === 3) selectedTheme = "outono";
-    if (month === 6) selectedTheme = "inverno";
-    if (month === 9) {
-      // Independência tem prioridade sobre primavera no mesmo período
-      if (selectedTheme !== "independencia") {
-          selectedTheme = "primavera";
-      }
-    }
-    if (month === 12) {
-       // Natal tem prioridade sobre verão no mesmo período
-       if (selectedTheme !== "natal") {
-          selectedTheme = "verao";
-       }
-    }
+    else if (month === 6) selectedTheme = "inverno";
+    else if (month === 9 && selectedTheme !== "independencia") selectedTheme = "primavera";
+    else if (month === 12 && selectedTheme !== "natal") selectedTheme = "verao";
   }
-
 
   return selectedTheme;
 };
@@ -82,15 +71,19 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeTheme, setActiveTheme] = useState<Theme>("default");
   
   const setBodyThemeClass = useCallback((theme: Theme) => {
-    // Otimização: não fazer nada se o tema já estiver ativo
-    if (theme === activeTheme && document.body.classList.contains(`theme-${theme}`)) return;
-    
-    Object.keys(themeDisplayNames).forEach(t => {
-      document.body.classList.remove(`theme-${t}`);
+    setActiveTheme(prevTheme => {
+      // Otimização: não fazer nada se o tema já estiver ativo
+      if (prevTheme === theme && document.body.classList.contains(`theme-${theme}`)) {
+        return prevTheme;
+      }
+
+      Object.keys(themeDisplayNames).forEach(t => {
+        document.body.classList.remove(`theme-${t}`);
+      });
+      document.body.classList.add(`theme-${theme}`);
+      return theme;
     });
-    document.body.classList.add(`theme-${theme}`);
-    setActiveTheme(theme);
-  }, [activeTheme]);
+  }, []);
   
   useEffect(() => {
     // Define o tema automático inicial quando o componente é montado no cliente.
