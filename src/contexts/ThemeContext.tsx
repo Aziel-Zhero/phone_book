@@ -41,26 +41,39 @@ const getAutomaticTheme = (): Theme => {
   const month = today.getMonth() + 1;
   const day = today.getDate();
 
-  // Regra especial: Estações têm prioridade nos primeiros 5 dias
-  // de certos meses, exceto em datas comemorativas de mês inteiro.
-  if (day <= 5) {
-    if (month === 3) return "outono";
-    if (month === 6) return "inverno";
-    if (month === 9) return "primavera";
-    if (month === 12) return "verao";
-  }
-  
-  // Datas comemorativas (mês inteiro)
+  let selectedTheme: Theme = "default";
+
+  // Regras de mês inteiro (prioridade menor)
   switch (month) {
-    case 1: return "anonovo";
-    case 2: return "carnaval";
-    case 4: return "pascoa";
-    case 9: return "independencia";
-    case 10: return "halloween";
-    case 12: return "natal";
+    case 1: selectedTheme = "anonovo"; break;
+    case 2: selectedTheme = "carnaval"; break;
+    case 4: selectedTheme = "pascoa"; break;
+    case 9: selectedTheme = "independencia"; break;
+    case 10: selectedTheme = "halloween"; break;
+    case 12: selectedTheme = "natal"; break;
+    default: selectedTheme = "default";
   }
 
-  return "default";
+  // Regras de estação (prioridade maior, sobrescrevem se aplicável)
+  if (day <= 5) {
+    if (month === 3) selectedTheme = "outono";
+    if (month === 6) selectedTheme = "inverno";
+    if (month === 9) {
+      // Independência tem prioridade sobre primavera no mesmo período
+      if (selectedTheme !== "independencia") {
+          selectedTheme = "primavera";
+      }
+    }
+    if (month === 12) {
+       // Natal tem prioridade sobre verão no mesmo período
+       if (selectedTheme !== "natal") {
+          selectedTheme = "verao";
+       }
+    }
+  }
+
+
+  return selectedTheme;
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -69,12 +82,15 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeTheme, setActiveTheme] = useState<Theme>("default");
   
   const setBodyThemeClass = useCallback((theme: Theme) => {
+    // Otimização: não fazer nada se o tema já estiver ativo
+    if (theme === activeTheme && document.body.classList.contains(`theme-${theme}`)) return;
+    
     Object.keys(themeDisplayNames).forEach(t => {
       document.body.classList.remove(`theme-${t}`);
     });
     document.body.classList.add(`theme-${theme}`);
     setActiveTheme(theme);
-  }, []);
+  }, [activeTheme]);
   
   useEffect(() => {
     // Define o tema automático inicial quando o componente é montado no cliente.
