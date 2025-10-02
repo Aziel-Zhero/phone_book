@@ -54,7 +54,7 @@ const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: 
 ];
 
 const nodeTypes = {
-  // custom nodes here if needed
+  default: Node,
 };
 
 const initialNodes: Node[] = [
