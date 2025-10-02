@@ -55,14 +55,14 @@ const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: 
 
 const initialNodes: Node[] = [
   { id: 'users', type: 'flow', data: { label: 'Tipos de Usuário', description: 'Categorias de acesso' }, position: { x: 300, y: 50 } },
-  { id: 'ti', type: 'flow', data: { label: 'TI', description: 'Acesso total' }, position: { x: 50, y: 250 } },
+  { id: 'ti', type: 'flow', data: { label: 'TI', description: 'Acesso total' }, position: { x: 0, y: 250 } },
   { id: 'medicos', type: 'flow', data: { label: 'Médicos', description: 'Acesso a prontuários' }, position: { x: 300, y: 450 } },
-  { id: 'setores', type: 'flow', data: { label: 'Usuários/Setores', description: 'Acesso limitado' }, position: { x: 550, y: 250 } },
-  { id: 'groups', type: 'flow', data: { label: 'Grupos', description: 'Conjunto de permissões' }, position: { x: 900, y: 50 } },
-  { id: 'groupA', type: 'flow', data: { label: 'Grupo A', description: 'Administradores' }, position: { x: 900, y: 250 } },
-  { id: 'permissions', type: 'flow', data: { label: 'Permissões de Menu', description: 'Telas acessíveis' }, position: { x: 1500, y: 50 } },
-  { id: 'menuInicio', type: 'flow', data: { label: 'Início', description: 'Tela principal' }, position: { x: 1500, y: 250 } },
-  { id: 'menuTI', type: 'flow', data: { label: 'Tecnologia da Informação', description: 'Acesso à TI' }, position: { x: 1500, y: 450 } },
+  { id: 'setores', type: 'flow', data: { label: 'Usuários/Setores', description: 'Acesso limitado' }, position: { x: 600, y: 250 } },
+  { id: 'groups', type: 'flow', data: { label: 'Grupos', description: 'Conjunto de permissões' }, position: { x: 1100, y: 50 } },
+  { id: 'groupA', type: 'flow', data: { label: 'Grupo A', description: 'Administradores' }, position: { x: 1100, y: 250 } },
+  { id: 'permissions', type: 'flow', data: { label: 'Permissões de Menu', description: 'Telas acessíveis' }, position: { x: 1700, y: 50 } },
+  { id: 'menuInicio', type: 'flow', data: { label: 'Início', description: 'Tela principal' }, position: { x: 1700, y: 250 } },
+  { id: 'menuTI', type: 'flow', data: { label: 'Tecnologia da Informação', description: 'Acesso à TI' }, position: { x: 1700, y: 450 } },
 ];
 
 const initialEdges: Edge[] = [
@@ -81,7 +81,7 @@ const nodeTypes = {
 };
 
 const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
-  return <div className="h-[600px] w-full p-4 border rounded-md bg-muted/20 relative">{children}</div>;
+  return <div className="w-full aspect-video p-4 border rounded-md bg-muted/20 relative">{children}</div>;
 };
 
 export default function SettingsPage() {
