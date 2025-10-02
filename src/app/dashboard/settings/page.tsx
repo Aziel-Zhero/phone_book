@@ -36,6 +36,7 @@ import type { Theme } from '@/contexts/ThemeContext';
 import ReactFlow, { Background, Controls, MiniMap } from 'reactflow';
 import type { Node, Edge } from 'reactflow';
 import 'reactflow/dist/style.css';
+import FlowNode from '@/components/flow-node';
 
 
 const seasonalThemes: { name: string; icon: React.ReactNode; rule: string, theme: Theme }[] = [
@@ -55,36 +56,30 @@ const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: 
 ];
 
 const initialNodes: Node[] = [
-  { id: 'users', type: 'input', data: { label: 'Tipos de Usuário' }, position: { x: 50, y: 50 }, style: { background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', borderColor: 'hsl(var(--primary))' } },
-  { id: 'ti', data: { label: 'TI' }, position: { x: -100, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
-  { id: 'medicos', data: { label: 'Médicos' }, position: { x: 50, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
-  { id: 'setores', data: { label: 'Usuários/Setores' }, position: { x: 200, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
-  { id: 'groups', data: { label: 'Grupos' }, position: { x: 400, y: 50 }, style: { background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', borderColor: 'hsl(var(--primary))' } },
-  { id: 'groupA', data: { label: 'Grupo A' }, position: { x: 400, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
-  { id: 'permissions', type: 'output', data: { label: 'Permissões de Menu' }, position: { x: 750, y: 50 }, style: { background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', borderColor: 'hsl(var(--primary))' } },
-  { id: 'menuInicio', data: { label: 'Início' }, position: { x: 750, y: 150 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
-  { id: 'menuTI', data: { label: 'Tecnologia da Informação' }, position: { x: 750, y: 250 }, style: { background: 'hsl(var(--secondary))', color: 'hsl(var(--secondary-foreground))' } },
+  { id: 'users', type: 'flow', data: { label: 'Tipos de Usuário', description: 'Categorias de acesso' }, position: { x: 50, y: 50 } },
+  { id: 'ti', type: 'flow', data: { label: 'TI', description: 'Acesso total' }, position: { x: -100, y: 200 } },
+  { id: 'medicos', type: 'flow', data: { label: 'Médicos', description: 'Acesso a prontuários' }, position: { x: 50, y: 350 } },
+  { id: 'setores', type: 'flow', data: { label: 'Usuários/Setores', description: 'Acesso limitado' }, position: { x: 200, y: 200 } },
+  { id: 'groups', type: 'flow', data: { label: 'Grupos', description: 'Conjunto de permissões' }, position: { x: 450, y: 50 } },
+  { id: 'groupA', type: 'flow', data: { label: 'Grupo A', description: 'Administradores' }, position: { x: 450, y: 200 } },
+  { id: 'permissions', type: 'flow', data: { label: 'Permissões de Menu', description: 'Telas acessíveis' }, position: { x: 850, y: 50 } },
+  { id: 'menuInicio', type: 'flow', data: { label: 'Início', description: 'Tela principal' }, position: { x: 850, y: 200 } },
+  { id: 'menuTI', type: 'flow', data: { label: 'Tecnologia da Informação', description: 'Acesso à TI' }, position: { x: 850, y: 350 } },
 ];
 
 const initialEdges: Edge[] = [
-  { id: 'e-users-ti', source: 'users', target: 'ti', animated: true },
-  { id: 'e-users-medicos', source: 'users', target: 'medicos', animated: true },
-  { id: 'e-users-setores', source: 'users', target: 'setores', animated: true },
-  { id: 'e-ti-groupA', source: 'ti', target: 'groupA', animated: true },
-  { id: 'e-groups-groupA', source: 'groups', target: 'groupA', animated: true },
-  { id: 'e-groupA-permissions', source: 'groupA', target: 'permissions', animated: true },
-  { id: 'e-permissions-menuInicio', source: 'permissions', target: 'menuInicio', animated: true },
-  { id: 'e-permissions-menuTI', source: 'permissions', target: 'menuTI', animated: true },
+  { id: 'e-users-ti', source: 'users', target: 'ti', animated: true, style: { strokeWidth: 2, stroke: 'hsl(var(--primary))' } },
+  { id: 'e-users-medicos', source: 'users', target: 'medicos', animated: true, style: { strokeWidth: 2, stroke: 'hsl(var(--primary))' } },
+  { id: 'e-users-setores', source: 'users', target: 'setores', animated: true, style: { strokeWidth: 2, stroke: 'hsl(var(--primary))' } },
+  { id: 'e-ti-groupA', source: 'ti', target: 'groupA', animated: true, style: { strokeWidth: 2, stroke: 'hsl(var(--secondary))' } },
+  { id: 'e-groups-groupA', source: 'groups', target: 'groupA', animated: true, style: { strokeWidth: 2, stroke: 'hsl(var(--primary))' } },
+  { id: 'e-groupA-permissions', source: 'groupA', target: 'permissions', animated: true, style: { strokeWidth: 2, stroke: 'hsl(var(--secondary))' } },
+  { id: 'e-permissions-menuInicio', source: 'permissions', target: 'menuInicio', animated: true, style: { strokeWidth: 2, stroke: 'hsl(var(--primary))' } },
+  { id: 'e-permissions-menuTI', source: 'permissions', target: 'menuTI', animated: true, style: { strokeWidth: 2, stroke: 'hsl(var(--primary))' } },
 ];
 
-const CustomNode = ({ data }: { data: { label: string } }) => {
-  return <div>{data.label}</div>;
-};
-
 const nodeTypes = {
-  default: CustomNode,
-  input: CustomNode,
-  output: CustomNode,
+  flow: FlowNode,
 };
 
 export default function SettingsPage() {
@@ -241,8 +236,8 @@ export default function SettingsPage() {
                 <div className="mt-6 border-t pt-6">
                   <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative">
                     <ReactFlow
-                      defaultNodes={initialNodes}
-                      defaultEdges={initialEdges}
+                      nodes={initialNodes}
+                      edges={initialEdges}
                       nodeTypes={nodeTypes}
                       fitView
                       className="bg-background"
