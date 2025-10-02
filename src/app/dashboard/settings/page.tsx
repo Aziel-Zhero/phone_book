@@ -7,7 +7,6 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  CardFooter,
   CardDescription,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -26,10 +25,32 @@ import {
   AlertCircle,
   Palette,
   SlidersHorizontal,
+  CalendarDays,
+  Sparkles,
 } from 'lucide-react';
+import { useTheme } from '@/contexts/ThemeContext';
+import { Badge } from '@/components/ui/badge';
+
+const seasonalThemes = [
+    { name: "Ano Novo", icon: "🎆", rule: "Janeiro (1 a 31)" },
+    { name: "Carnaval", icon: "🎭", rule: "Fevereiro (1 a 28/29)" },
+    { name: "Páscoa", icon: "🐰", rule: "Abril (1 a 30)" },
+    { name: "Independência", icon: "🇧🇷", rule: "Setembro (1 a 30)" },
+    { name: "Halloween", icon: "🎃", rule: "Outubro (1 a 31)" },
+    { name: "Natal", icon: "🎄", rule: "Dezembro (1 a 31)" },
+];
+
+const seasonThemes = [
+    { name: "Outono", icon: "🍂", rule: "Março (1 a 5)" },
+    { name: "Inverno", icon: "❄️", rule: "Junho (1 a 5)" },
+    { name: "Primavera", icon: "🌸", rule: "Setembro (1 a 5)" },
+    { name: "Verão", icon: "☀️", rule: "Dezembro (1 a 5)" },
+]
+
 
 export default function SettingsPage() {
   const [isConnected, setIsConnected] = React.useState(true); // Mock status
+  const { theme, themeName } = useTheme();
 
   return (
     <div className="flex-1">
@@ -38,7 +59,7 @@ export default function SettingsPage() {
         <h1 className="text-2xl font-bold text-primary">Configurações</h1>
       </div>
 
-      <Tabs defaultValue="db">
+      <Tabs defaultValue="theme">
         <TabsList className="mb-6 grid w-full grid-cols-3 max-w-md">
           <TabsTrigger value="db">
             <Database className="mr-2 h-4 w-4" />
@@ -108,13 +129,47 @@ export default function SettingsPage() {
         <TabsContent value="theme">
           <Card>
             <CardHeader>
-              <CardTitle>Configurações de Tema</CardTitle>
-              <CardDescription>
-                Personalize a aparência do sistema.
-              </CardDescription>
+                <div className="flex items-center gap-3">
+                    <Palette className="h-6 w-6 text-primary" />
+                    <div>
+                        <CardTitle className="text-xl">Temas Sazonais</CardTitle>
+                        <CardDescription>
+                         O sistema muda de aparência automaticamente em datas especiais.
+                        </CardDescription>
+                    </div>
+              </div>
             </CardHeader>
-            <CardContent>
-              <p>Em breve...</p>
+            <CardContent className="space-y-6">
+               <div className="flex items-center gap-4 rounded-lg border bg-card p-4">
+                <span className="font-medium">Tema Ativo:</span>
+                 <div className="flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                    <Badge variant="default" className="text-sm">{themeName}</Badge>
+                </div>
+              </div>
+
+               <div>
+                 <h3 className="text-lg font-medium mb-4 flex items-center gap-2"><CalendarDays className="h-5 w-5" /> Datas Comemorativas (mês inteiro)</h3>
+                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {seasonalThemes.map(item => (
+                        <div key={item.name} className="p-3 border rounded-md bg-muted/50">
+                            <p className="font-semibold">{item.icon} {item.name}</p>
+                            <p className="text-sm text-muted-foreground">{item.rule}</p>
+                        </div>
+                    ))}
+                 </div>
+               </div>
+                <div>
+                 <h3 className="text-lg font-medium mb-4 flex items-center gap-2"><CalendarDays className="h-5 w-5" /> Estações do Ano (primeiros 5 dias)</h3>
+                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {seasonThemes.map(item => (
+                        <div key={item.name} className="p-3 border rounded-md bg-muted/50">
+                            <p className="font-semibold">{item.icon} {item.name}</p>
+                            <p className="text-sm text-muted-foreground">{item.rule}</p>
+                        </div>
+                    ))}
+                 </div>
+               </div>
             </CardContent>
           </Card>
         </TabsContent>
