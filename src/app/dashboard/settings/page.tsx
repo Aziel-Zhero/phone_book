@@ -81,7 +81,7 @@ const nodeTypes = {
 };
 
 const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
-  return <div className="w-full h-[450px] p-4 bg-muted/20 relative">{children}</div>;
+  return <div className="w-full h-[400px] p-4 bg-muted/20 relative">{children}</div>;
 };
 
 export default function SettingsPage() {
@@ -241,7 +241,7 @@ export default function SettingsPage() {
                           nodes={initialNodes}
                           edges={initialEdges}
                           nodeTypes={nodeTypes}
-                          defaultViewport={{ x: 0, y: 200, zoom: 0.7 }}
+                          defaultViewport={{ x: 0, y: 100, zoom: 0.7 }}
                           className="bg-background"
                           proOptions={{ hideAttribution: true }}
                           nodesDraggable={true}
