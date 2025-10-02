@@ -77,8 +77,12 @@ const initialEdges: Edge[] = [
   { id: 'e-permissions-menuTI', source: 'permissions', target: 'menuTI', animated: true },
 ];
 
+const CustomNode = ({ data }: { data: { label: string } }) => {
+  return <div>{data.label}</div>;
+};
+
 const nodeTypes = {
-  default: (props: any) => <div {...props} />,
+  default: CustomNode,
 };
 
 export default function SettingsPage() {
