@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import * as React from 'react';
@@ -38,27 +37,14 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 import type { Theme } from '@/contexts/ThemeContext';
 
-import ReactFlow, { Background } from 'reactflow';
+import ReactFlow, { Background, useNodesState, useEdgesState, addEdge, MiniMap, Controls, Node, Edge, Connection } from 'reactflow';
 import 'reactflow/dist/style.css';
-import { contacts } from '@/lib/contacts-data';
-import type { Contact } from '@/lib/contacts-data';
-import ContactNode from '@/components/contact-node';
+import DndProvider from '@/components/dnd-provider';
+import DraggableItem from '@/components/draggable-item';
+
 
 const nodeTypes = {
-  contact: ContactNode,
-};
-
-const nodePositions: { [key: number]: { x: number; y: number } } = {
-  1: { x: 350, y: -200 },
-  2: { x: -50, y: -200 },
-  3: { x: -350, y: -100 },
-  4: { x: -400, y: 100 },
-  5: { x: -350, y: 300 },
-  6: { x: -50, y: 400 },
-  7: { x: 350, y: 400 },
-  8: { x: 650, y: 300 },
-  9: { x: 700, y: 100 },
-  10: { x: 650, y: -100 },
+  // custom nodes here
 };
 
 const seasonalThemes: { name: string; icon: React.ReactNode; rule: string, theme: Theme }[] = [
@@ -75,40 +61,69 @@ const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: 
     { name: "Inverno", icon: "❄️", rule: "Junho (1 a 5)", theme: "inverno" },
     { name: "Primavera", icon: "🌸", rule: "Setembro (1 a 5)", theme: "primavera" },
     { name: "Verão", icon: "☀️", rule: "Dezembro (1 a 5)", theme: "verao" },
-]
+];
 
+let id = 0;
+const getId = () => `dndnode_${id++}`;
+
+const userTypes = ["TI", "Telefonista", "Médicos", "Usuários/Setores"];
+const userGroups = ["Grupo A", "Grupo B", "Grupo C"];
+const menuPermissions = ["Início", "Tecnologia da Informação", "Hospital", "Sede", "Outros"];
 
 export default function SettingsPage() {
   const [isConnected, setIsConnected] = React.useState(true); // Mock status
   const { themeName, applyTempTheme, resetTheme } = useTheme();
 
-   const { initialNodes, initialEdges } = React.useMemo(() => {
-    const nodes: any[] = [];
-    const edges: any[] = [];
-    
-    const nodeIds = contacts.map(c => c.id.toString());
+  const reactFlowWrapper = React.useRef<HTMLDivElement>(null);
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  
+  const onConnect = React.useCallback((params: Edge | Connection) => setEdges((eds) => addEdge(params, eds)), [setEdges]);
 
-    contacts.forEach((contact: Contact, i: number) => {
-      const position = nodePositions[contact.id] || { x: Math.random() * 400 - 200, y: Math.random() * 400 - 200 };
-      nodes.push({
-        id: contact.id.toString(),
-        type: 'contact',
-        position: position,
-        data: contact,
-      });
-
-      const nextNodeId = nodeIds[(i + 1) % nodeIds.length];
-      edges.push({
-        id: `e${contact.id}-${nextNodeId}`,
-        source: contact.id.toString(),
-        target: nextNodeId,
-        animated: true,
-        style: { stroke: 'hsl(var(--primary))', strokeWidth: 2, opacity: 0.5 },
-      });
-    });
-
-    return { initialNodes: nodes, initialEdges: edges };
+  const onDragOver = React.useCallback((event: React.DragEvent) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
   }, []);
+
+  const onDrop = React.useCallback(
+    (event: React.DragEvent) => {
+      event.preventDefault();
+
+      if (!reactFlowWrapper.current) {
+        return;
+      }
+      
+      const reactFlowBounds = reactFlowWrapper.current.getBoundingClientRect();
+      const type = event.dataTransfer.getData('application/reactflow');
+      const label = event.dataTransfer.getData('application/label');
+
+      // check if the dropped element is valid
+      if (typeof type === 'undefined' || !type) {
+        return;
+      }
+      
+      const position = {
+        x: event.clientX - reactFlowBounds.left,
+        y: event.clientY - reactFlowBounds.top,
+      };
+
+      const newNode: Node = {
+        id: getId(),
+        type: 'default',
+        position,
+        data: { label: `${label}` },
+        style: { 
+            background: 'hsl(var(--primary))', 
+            color: 'hsl(var(--primary-foreground))',
+            border: '1px solid hsl(var(--border))'
+        }
+      };
+
+      setNodes((nds) => nds.concat(newNode));
+    },
+    [setNodes]
+  );
+
 
   return (
     <div className="flex-1">
@@ -243,76 +258,70 @@ export default function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="adjustments">
-          <Card>
-            <CardHeader>
-              <CardTitle>Ajuste de Fluxo</CardTitle>
-              <CardDescription>
-                Gerencie grupos de usuários, permissões e o acesso aos menus de telefone através de um fluxograma interativo.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base"><Users className="h-5 w-5" /> Tipos de Usuário</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">TI</div>
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Telefonista</div>
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Médicos</div>
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Usuários/Setores</div>
-                  </CardContent>
-                </Card>
-                
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base"><Group className="h-5 w-5" /> Grupos</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                     <div className="border p-2 rounded-md bg-muted/50 text-sm">Grupo A</div>
-                     <div className="border p-2 rounded-md bg-muted/50 text-sm">Grupo B</div>
-                     <div className="border p-2 rounded-md bg-muted/50 text-sm">Grupo C</div>
-                  </CardContent>
-                </Card>
+          <DndProvider>
+            <Card>
+              <CardHeader>
+                <CardTitle>Ajuste de Fluxo</CardTitle>
+                <CardDescription>
+                  Arraste os itens para o editor de fluxo para montar as permissões de acesso.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-base"><Users className="h-5 w-5" /> Tipos de Usuário</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                       {userTypes.map(type => <DraggableItem key={type} label={type} type='userType' />)}
+                    </CardContent>
+                  </Card>
+                  
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-base"><Group className="h-5 w-5" /> Grupos</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                        {userGroups.map(group => <DraggableItem key={group} label={group} type='userGroup' />)}
+                    </CardContent>
+                  </Card>
 
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2 text-base"><MenuSquare className="h-5 w-5" /> Permissões de Menu</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2">
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Início</div>
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Tecnologia da Informação</div>
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Hospital</div>
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Sede</div>
-                    <div className="border p-2 rounded-md bg-muted/50 text-sm">Outros</div>
-                  </CardContent>
-                </Card>
+                  <Card>
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-base"><MenuSquare className="h-5 w-5" /> Permissões de Menu</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                       {menuPermissions.map(permission => <DraggableItem key={permission} label={permission} type='menuPermission' />)}
+                    </CardContent>
+                  </Card>
 
-              </div>
-              <div className="mt-6 border-t pt-6">
-                <h3 className="text-lg font-medium mb-4">Editor de Fluxo</h3>
-                <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative">
-                  <ReactFlow
-                    nodes={initialNodes}
-                    edges={initialEdges}
-                    nodeTypes={nodeTypes}
-                    fitView
-                    className="bg-background"
-                    proOptions={{ hideAttribution: true }}
-                    zoomOnScroll={true}
-                    panOnDrag={true}
-                    preventScrolling={false}
-                    nodesDraggable={true}
-                    nodesConnectable={false}
-                    elementsSelectable={true}
-                  >
-                    <Background />
-                  </ReactFlow>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
+                <div className="mt-6 border-t pt-6">
+                  <h3 className="text-lg font-medium mb-4">Editor de Fluxo</h3>
+                  <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative" ref={reactFlowWrapper}>
+                    <ReactFlow
+                      nodes={nodes}
+                      edges={edges}
+                      onNodesChange={onNodesChange}
+                      onEdgesChange={onEdgesChange}
+                      onConnect={onConnect}
+                      onDragOver={onDragOver}
+                      onDrop={onDrop}
+                      nodeTypes={nodeTypes}
+                      fitView
+                      className="bg-background"
+                      proOptions={{ hideAttribution: true }}
+                    >
+                      <Background />
+                      <Controls />
+                      <MiniMap />
+                    </ReactFlow>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </DndProvider>
         </TabsContent>
       </Tabs>
     </div>
