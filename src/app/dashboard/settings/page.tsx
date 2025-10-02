@@ -241,7 +241,7 @@ export default function SettingsPage() {
                           nodes={initialNodes}
                           edges={initialEdges}
                           nodeTypes={nodeTypes}
-                          defaultViewport={{ x: 850, y: 200, zoom: 0.7 }}
+                          defaultViewport={{ x: 0, y: 200, zoom: 0.7 }}
                           className="bg-background"
                           proOptions={{ hideAttribution: true }}
                           nodesDraggable={true}
