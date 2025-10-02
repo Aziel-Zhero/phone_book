@@ -31,7 +31,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.classList.remove(
       'theme-default', 'theme-natal', 'theme-halloween', 'theme-verao',
       'theme-anonovo', 'theme-carnaval', 'theme-pascoa', 'theme-independencia',
-      'theme-outono', 'theme-inverno', 'theme-primavera'
+      'theme-outono', 'theme-inverno', 'theme-primavera', 'theme-novembroazul'
     )
     
     // Add the current theme class

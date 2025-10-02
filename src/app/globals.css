@@ -255,6 +255,28 @@
     --ring: 280 60% 60%;
   }
 
+  .theme-novembroazul {
+    --background: 210 100% 97%;
+    --foreground: 215 100% 15%;
+    --card: 210 100% 99%;
+    --card-foreground: 215 100% 15%;
+    --popover: 210 100% 99%;
+    --popover-foreground: 215 100% 15%;
+    --primary: 210 90% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 30% 85%;
+    --secondary-foreground: 215 100% 15%;
+    --muted: 210 40% 94%;
+    --muted-foreground: 210 20% 40%;
+    --accent: 210 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 30% 88%;
+    --input: 210 30% 90%;
+    --ring: 210 90% 50%;
+  }
+
   .dark {
     --background: 151 100% 10%;
     --foreground: 145 25% 90%;

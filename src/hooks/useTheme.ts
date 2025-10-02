@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export type Theme = 'default' | 'natal' | 'halloween' | 'verao' | 'anonovo' | 'carnaval' | 'pascoa' | 'independencia' | 'outono' | 'inverno' | 'primavera'
+export type Theme = 'default' | 'natal' | 'halloween' | 'verao' | 'anonovo' | 'carnaval' | 'pascoa' | 'independencia' | 'outono' | 'inverno' | 'primavera' | 'novembroazul'
 
 interface ThemeStore {
   theme: Theme

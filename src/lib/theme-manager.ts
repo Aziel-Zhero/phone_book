@@ -16,6 +16,7 @@ import {
   Sparkles,
   Palmtree,
   Calendar,
+  Shield,
 } from 'lucide-react';
 import { type Theme } from "@/hooks/useTheme";
 
@@ -23,7 +24,7 @@ import { type Theme } from "@/hooks/useTheme";
 export type ThemeInfo = {
   name: string;
   icon: LucideIcon;
-  category: 'Padrão' | 'Datas Comemorativas' | 'Estações do Ano';
+  category: 'Padrão' | 'Datas Comemorativas' | 'Estações do Ano' | 'Campanhas';
   period: string;
   phrase: string;
 };
@@ -36,6 +37,7 @@ export const themeDisplayNames: Record<Theme, ThemeInfo> = {
   carnaval: { name: 'Carnaval', icon: FerrisWheel, category: 'Datas Comemorativas', period: 'Fevereiro', phrase: '🎭 “Carnaval — caia na folia, não no pronto-socorro: previna-se e faça sua consulta.”' },
   pascoa: { name: 'Páscoa', icon: Egg, category: 'Datas Comemorativas', period: 'Abril', phrase: '🐇 “Páscoa — chocolate é bom, mas glicemia controlada é melhor: cuide-se nesta data.”' },
   independencia: { name: 'Independência', icon: Landmark, category: 'Datas Comemorativas', period: 'Setembro', phrase: '⚔️ “Independência — é ter saúde para viver bem: marque sua consulta e liberte-se das filas.”' },
+  novembroazul: { name: 'Novembro Azul', icon: Shield, category: 'Campanhas', period: 'Novembro', phrase: '🛡️ Novembro Azul — azul não é só cor de camisa, é lembrete de que prevenir o câncer de próstata salva vidas.'},
   verao: { name: 'Verão', icon: Sun, category: 'Estações do Ano', period: 'Início de Dezembro', phrase: '🏖️ “Verão — sol forte pede protetor solar, e sua saúde pede prevenção.”' },
   outono: { name: 'Outono', icon: Leaf, category: 'Estações do Ano', period: 'Início de Março', phrase: '🍃 “Outono — folhas caem, mas sua saúde não pode cair: aproveite e cuide-se.”' },
   inverno: { name: 'Inverno', icon: Snowflake, category: 'Estações do Ano', period: 'Início de Junho', phrase: '❄️ “Inverno — no frio, a gripe ronda: vacina e consulta são seu melhor cobertor.”' },
@@ -50,10 +52,7 @@ export function getAutomaticTheme(): Theme {
 
   let newTheme: Theme = "default";
 
-  // Regra de prioridade: Datas comemorativas têm preferência sobre estações.
-  // A ordem do switch/if importa.
-
-  // 1. Datas Comemorativas (mês inteiro)
+  // Regra de prioridade: Datas comemorativas/Campanhas têm preferência sobre estações.
   switch (month) {
     case 1: // Janeiro
       newTheme = "anonovo";
@@ -70,13 +69,15 @@ export function getAutomaticTheme(): Theme {
     case 10: // Outubro
       newTheme = "halloween";
       break;
+    case 11: // Novembro
+      newTheme = "novembroazul";
+      break;
     case 12: // Dezembro
       newTheme = "natal";
       break;
   }
 
-  // 2. Estações (apenas nos primeiros 5 dias do mês de início,
-  // e somente se não for uma data comemorativa).
+  // Se nenhuma data comemorativa foi encontrada, checa as estações.
   if (newTheme === "default" && day <= 5) {
     switch (month) {
       case 3: // Março
@@ -85,12 +86,10 @@ export function getAutomaticTheme(): Theme {
       case 6: // Junho
         newTheme = "inverno";
         break;
-      case 9: // Setembro
-        // A independência (mês todo) já tem prioridade, então isso só se aplica se a outra regra falhar
+      case 9: // Setembro - Independência tem prioridade, mas caso mude
         newTheme = "primavera";
         break;
-      case 12: // Dezembro
-        // O natal (mês todo) já tem prioridade, então isso só se aplica se a outra regra falhar
+      case 12: // Dezembro - Natal tem prioridade, mas caso mude
         newTheme = "verao";
         break;
     }
