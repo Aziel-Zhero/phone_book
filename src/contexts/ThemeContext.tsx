@@ -41,19 +41,24 @@ const getAutomaticTheme = (): Theme => {
   const month = today.getMonth() + 1;
   const day = today.getDate();
 
-  // Comemorativas (mês inteiro)
-  if (month === 1) return "anonovo";
-  if (month === 2) return "carnaval";
-  if (month === 4) return "pascoa";
-  if (month === 9) return "independencia";
-  if (month === 10) return "halloween";
-  if (month === 12) return "natal";
-
-  // Estações (primeiros 5 dias)
-  if (month === 3 && day <= 5) return "outono";
-  if (month === 6 && day <= 5) return "inverno";
-  if (month === 9 && day <= 5) return "primavera";
-  if (month === 12 && day <= 5) return "verao";
+  // Regra especial: Estações têm prioridade nos primeiros 5 dias
+  // de certos meses, exceto em datas comemorativas de mês inteiro.
+  if (day <= 5) {
+    if (month === 3) return "outono";
+    if (month === 6) return "inverno";
+    if (month === 9) return "primavera";
+    if (month === 12) return "verao";
+  }
+  
+  // Datas comemorativas (mês inteiro)
+  switch (month) {
+    case 1: return "anonovo";
+    case 2: return "carnaval";
+    case 4: return "pascoa";
+    case 9: return "independencia";
+    case 10: return "halloween";
+    case 12: return "natal";
+  }
 
   return "default";
 };
@@ -62,21 +67,17 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeTheme, setActiveTheme] = useState<Theme>("default");
-
+  
   const setBodyThemeClass = useCallback((theme: Theme) => {
-    // Remove all theme- classes
-    document.body.className.split(' ').forEach(cls => {
-      if (cls.startsWith('theme-')) {
-        document.body.classList.remove(cls);
-      }
+    Object.keys(themeDisplayNames).forEach(t => {
+      document.body.classList.remove(`theme-${t}`);
     });
-    // Add the new theme class
     document.body.classList.add(`theme-${theme}`);
     setActiveTheme(theme);
   }, []);
-
+  
   useEffect(() => {
-    // Set the initial theme on mount
+    // Define o tema automático inicial quando o componente é montado no cliente.
     const autoTheme = getAutomaticTheme();
     setBodyThemeClass(autoTheme);
   }, [setBodyThemeClass]);
