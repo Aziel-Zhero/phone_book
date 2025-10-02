@@ -81,7 +81,7 @@ const nodeTypes = {
 };
 
 const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
-  return <div className="w-full h-[500px] p-4 border rounded-md bg-muted/20 relative">{children}</div>;
+  return <div className="w-full aspect-video p-4 border rounded-md bg-muted/20 relative">{children}</div>;
 };
 
 export default function SettingsPage() {
@@ -228,7 +228,7 @@ export default function SettingsPage() {
 
           <TabsContent value="flow">
             <Card>
-              <CardHeader>
+              <CardHeader className="space-y-1">
                 <CardTitle>Fluxo de Dados</CardTitle>
                 <CardDescription>
                   Visualização de como os tipos de usuário, grupos e permissões se conectam.
