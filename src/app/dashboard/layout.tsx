@@ -10,6 +10,7 @@ import {
   UserPlus,
   Settings,
   Wrench,
+  LayoutDashboard,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -128,6 +129,12 @@ function Header() {
                    <Link href="/dashboard/profile">
                     <User className="mr-2 h-4 w-4" />
                     <span>Perfil</span>
+                   </Link>
+                </DropdownMenuItem>
+                 <DropdownMenuItem asChild>
+                   <Link href="/dashboard/stats">
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    <span>Dashboard</span>
                    </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
