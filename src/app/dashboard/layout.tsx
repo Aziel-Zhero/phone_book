@@ -26,6 +26,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useTheme } from '@/hooks/useTheme';
+import { themeDisplayNames } from '@/lib/theme-manager';
 
 function Sidebar() {
   const pathname = usePathname();
@@ -77,7 +79,11 @@ function Sidebar() {
 
 function Header() {
   const router = useRouter();
+  const { theme } = useTheme();
   const [isClient, setIsClient] = React.useState(false);
+
+  const currentThemeInfo = themeDisplayNames[theme];
+  const themePhrase = currentThemeInfo ? currentThemeInfo.phrase : '';
 
   React.useEffect(() => {
     setIsClient(true);
@@ -94,6 +100,13 @@ function Header() {
           <Link href="/dashboard">
             <Image src="/logocoop.png" alt="Unimed Logo" width={150} height={40} priority />
           </Link>
+        </div>
+        <div className="hidden md:flex flex-1 justify-center">
+            {isClient && themePhrase && (
+                <span className="text-sm font-medium text-primary-foreground/90">
+                {themePhrase}
+                </span>
+            )}
         </div>
         <div className="flex items-center gap-4">
           {isClient && (
