@@ -81,7 +81,7 @@ const nodeTypes = {
 };
 
 const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
-  return <div className="w-full h-[400px] p-4 bg-muted/20 relative">{children}</div>;
+  return <div className="w-full h-[350px] md:h-[400px] p-4 bg-muted/20 relative">{children}</div>;
 };
 
 export default function SettingsPage() {
@@ -260,3 +260,5 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+    
