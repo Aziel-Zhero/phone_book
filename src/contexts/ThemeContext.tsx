@@ -20,9 +20,10 @@ interface ThemeContextType {
   themeName: string;
   applyTempTheme: (tempTheme: Theme) => void;
   resetTheme: () => void;
+  getAutomaticTheme: () => Theme;
 }
 
-const themeDisplayNames: Record<Theme, string> = {
+export const themeDisplayNames: Record<Theme, string> = {
   default: 'Padrão',
   anonovo: 'Ano Novo',
   carnaval: 'Carnaval',
@@ -36,7 +37,7 @@ const themeDisplayNames: Record<Theme, string> = {
   verao: 'Verão',
 };
 
-const getAutomaticTheme = (): Theme => {
+const getAutomaticThemeInternal = (): Theme => {
     const today = new Date();
     const month = today.getMonth() + 1;
     const day = today.getDate();
@@ -67,16 +68,16 @@ const ThemeContext = createContext<ThemeContextType>({
   themeName: 'Padrão',
   applyTempTheme: () => {},
   resetTheme: () => {},
+  getAutomaticTheme: getAutomaticThemeInternal,
 });
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>('default');
+  const [automaticTheme, setAutomaticTheme] = useState<Theme>('default');
   const [tempTheme, setTempTheme] = useState<Theme | null>(null);
 
+  // This should only run on the client
   useEffect(() => {
-    // Set initial theme based on date
-    const autoTheme = getAutomaticTheme();
-    setTheme(autoTheme);
+    setAutomaticTheme(getAutomaticThemeInternal());
   }, []);
 
   const applyTempTheme = (tempTheme: Theme) => {
@@ -85,30 +86,21 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
 
   const resetTheme = useCallback(() => {
     setTempTheme(null);
-    setTheme(getAutomaticTheme());
   }, []);
   
-  const activeTheme = tempTheme || theme;
+  const activeTheme = tempTheme || automaticTheme;
   const themeName = themeDisplayNames[activeTheme];
 
-  useEffect(() => {
-    const body = document.body;
-    // Remove all theme classes
-    for (const key in themeDisplayNames) {
-      body.classList.remove(`theme-${key}`);
-    }
-    // Add the active theme class
-    body.classList.add(`theme-${activeTheme}`);
-
-    // Cleanup function to remove the class when the component unmounts
-    return () => {
-      body.classList.remove(`theme-${activeTheme}`);
-    }
-  }, [activeTheme]);
-
-
+  const value = { 
+    theme: activeTheme, 
+    themeName, 
+    applyTempTheme, 
+    resetTheme, 
+    getAutomaticTheme: getAutomaticThemeInternal 
+  };
+  
   return (
-    <ThemeContext.Provider value={{ theme: activeTheme, themeName, applyTempTheme, resetTheme }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );
