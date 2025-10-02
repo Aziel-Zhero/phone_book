@@ -36,96 +36,223 @@
   }
 
   body.theme-natal {
-    --primary: 120 70% 30%;   /* verde */
-    --secondary: 0 85% 45%;   /* vermelho */
-    --primary-foreground: 0 0% 100%;
-    --secondary-foreground: 0 0% 100%;
     --background: 10 10% 90%;
+    --foreground: 0 80% 20%;
+    --card: 10 10% 95%;
+    --card-foreground: 0 80% 20%;
+    --popover: 10 10% 95%;
+    --popover-foreground: 0 80% 20%;
+    --primary: 120 70% 30%;   /* verde */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 85% 45%;   /* vermelho */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 10 20% 85%;
+    --muted-foreground: 10 20% 40%;
     --accent: 40 100% 50%; /* Dourado */
+    --accent-foreground: 30 100% 15%;
+    --destructive: 0 85% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 10 20% 80%;
+    --input: 10 20% 85%;
+    --ring: 40 100% 50%;
   }
 
   body.theme-halloween {
     --background: 20 14% 5%;
     --foreground: 40 90% 90%;
-    --primary: 30 90% 55%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 280 70% 45%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 30 90% 50%;
-    --accent-foreground: 0 0% 100%;
     --card: 24 10% 10%;
     --card-foreground: 40 90% 90%;
+    --popover: 24 10% 10%;
+    --popover-foreground: 40 90% 90%;
+    --primary: 30 90% 55%; /* laranja abóbora */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 280 70% 45%; /* roxo */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 20 20% 15%;
+    --muted-foreground: 20 20% 70%;
+    --accent: 30 90% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 20% 25%;
+    --input: 30 20% 30%;
+    --ring: 30 90% 55%;
   }
 
   body.theme-verao {
-    --primary: 200 80% 50%;   /* azul piscina */
-    --secondary: 50 90% 50%;  /* amarelo sol */
-    --primary-foreground: 0 0% 0%;
-    --secondary-foreground: 0 0% 0%;
     --background: 45 100% 95%;
+    --foreground: 200 80% 20%;
+    --card: 50 100% 90%;
+    --card-foreground: 200 80% 20%;
+    --popover: 50 100% 90%;
+    --popover-foreground: 200 80% 20%;
+    --primary: 200 80% 50%;   /* azul piscina */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 50 90% 50%;  /* amarelo sol */
+    --secondary-foreground: 200 80% 20%;
+    --muted: 50 50% 85%;
+    --muted-foreground: 50 30% 40%;
+    --accent: 340 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 50 50% 80%;
+    --input: 50 50% 85%;
+    --ring: 200 80% 50%;
   }
 
   body.theme-anonovo {
     --background: 240 10% 4%;
     --foreground: 60 90% 80%;
-    --primary: 60 100% 50%;
+    --card: 240 10% 10%;
+    --card-foreground: 60 90% 80%;
+    --popover: 240 10% 10%;
+    --popover-foreground: 60 90% 80%;
+    --primary: 60 100% 50%; /* Dourado */
     --primary-foreground: 240 100% 5%;
-    --secondary: 240 50% 70%;
+    --secondary: 240 50% 70%; /* Prata/Lilás */
+    --secondary-foreground: 240 10% 10%;
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 10% 60%;
     --accent: 50 100% 60%;
+    --accent-foreground: 240 100% 5%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 10% 25%;
+    --input: 240 10% 30%;
+    --ring: 60 100% 50%;
   }
 
   body.theme-carnaval {
     --background: 310 30% 95%;
     --foreground: 280 100% 20%;
-    --primary: 320 80% 55%;
+    --card: 0 0% 100%;
+    --card-foreground: 280 100% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 280 100% 20%;
+    --primary: 320 80% 55%; /* rosa choque */
     --primary-foreground: 0 0% 100%;
-    --secondary: 140 70% 45%;
-    --accent: 50 100% 55%;
+    --secondary: 140 70% 45%; /* verde */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 310 30% 90%;
+    --muted-foreground: 310 20% 40%;
+    --accent: 50 100% 55%;    /* amarelo */
+    --accent-foreground: 280 100% 20%;
+    --destructive: 0 90% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 310 30% 85%;
+    --input: 310 30% 90%;
+    --ring: 320 80% 55%;
   }
 
   body.theme-pascoa {
     --background: 300 50% 98%;
     --foreground: 270 30% 30%;
-    --primary: 330 100% 85%;
+    --card: 0 0% 100%;
+    --card-foreground: 270 30% 30%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 30% 30%;
+    --primary: 330 100% 85%;   /* rosa bebê */
     --primary-foreground: 270 30% 30%;
-    --secondary: 180 60% 80%;
-    --accent: 60 100% 75%;
+    --secondary: 180 60% 80%;  /* azul bebê */
+    --secondary-foreground: 180 40% 25%;
+    --muted: 300 50% 95%;
+    --muted-foreground: 300 30% 50%;
+    --accent: 60 100% 75%;     /* amarelinho */
+    --accent-foreground: 60 40% 20%;
+    --destructive: 350 90% 70%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 300 50% 90%;
+    --input: 300 50% 95%;
+    --ring: 330 100% 85%;
   }
   
   body.theme-independencia {
     --background: 120 60% 15%;
     --foreground: 60 80% 90%;
-    --primary: 120 100% 25%;
+    --card: 120 60% 20%;
+    --card-foreground: 60 80% 90%;
+    --popover: 120 60% 20%;
+    --popover-foreground: 60 80% 90%;
+    --primary: 120 100% 25%;   /* verde bandeira */
     --primary-foreground: 0 0% 100%;
-    --secondary: 60 100% 50%;
-    --accent: 240 60% 50%;
+    --secondary: 60 100% 50%;  /* amarelo */
+    --secondary-foreground: 120 100% 10%;
+    --muted: 120 50% 25%;
+    --muted-foreground: 120 30% 70%;
+    --accent: 240 60% 50%;     /* azul */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 50% 30%;
+    --input: 120 50% 35%;
+    --ring: 60 100% 50%;
   }
   
   body.theme-outono {
     --background: 30 30% 90%;
     --foreground: 20 60% 20%;
-    --primary: 25 80% 45%;
+    --card: 30 30% 95%;
+    --card-foreground: 20 60% 20%;
+    --popover: 30 30% 95%;
+    --popover-foreground: 20 60% 20%;
+    --primary: 25 80% 45%;     /* marrom/laranja */
     --primary-foreground: 0 0% 100%;
     --secondary: 40 40% 60%;
+    --secondary-foreground: 20 60% 15%;
+    --muted: 30 30% 85%;
+    --muted-foreground: 30 20% 40%;
     --accent: 15 70% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 75% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 30% 80%;
+    --input: 30 30% 85%;
+    --ring: 25 80% 45%;
   }
 
   body.theme-inverno {
     --background: 210 30% 96%;
     --foreground: 210 20% 25%;
-    --primary: 200 40% 50%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 20% 25%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 20% 25%;
+    --primary: 200 40% 50%;    /* azul frio */
     --primary-foreground: 0 0% 100%;
     --secondary: 220 20% 70%;
+    --secondary-foreground: 220 20% 20%;
+    --muted: 210 30% 90%;
+    --muted-foreground: 210 20% 45%;
     --accent: 190 60% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 30% 85%;
+    --input: 210 30% 90%;
+    --ring: 190 60% 45%;
   }
 
   body.theme-primavera {
     --background: 100 40% 95%;
     --foreground: 340 40% 30%;
-    --primary: 340 70% 60%;
+    --card: 100 40% 98%;
+    --card-foreground: 340 40% 30%;
+    --popover: 100 40% 98%;
+    --popover-foreground: 340 40% 30%;
+    --primary: 340 70% 60%;    /* rosa vivo */
     --primary-foreground: 0 0% 100%;
-    --secondary: 130 50% 75%;
-    --accent: 30 90% 65%;
+    --secondary: 130 50% 75%;  /* verde claro */
+    --secondary-foreground: 130 30% 25%;
+    --muted: 100 40% 90%;
+    --muted-foreground: 100 20% 40%;
+    --accent: 30 90% 65%;      /* laranja pastel */
+    --accent-foreground: 30 50% 20%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 100 40% 85%;
+    --input: 100 40% 90%;
+    --ring: 340 70% 60%;
   }
 
   .dark {
