@@ -77,6 +77,11 @@ function Sidebar() {
 
 function Header() {
   const router = useRouter();
+  const [isClient, setIsClient] = React.useState(false);
+
+  React.useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const handleLogout = () => {
     router.push('/');
@@ -91,55 +96,57 @@ function Header() {
           </Link>
         </div>
         <div className="flex items-center gap-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-               <Button variant="ghost" className="flex items-center gap-2 focus-visible:ring-0 focus-visible:ring-offset-0 hover:bg-primary/80">
-                <Avatar className="h-9 w-9">
-                  <AvatarImage src="/man.png" />
-                  <AvatarFallback>U</AvatarFallback>
-                </Avatar>
-                <span className="hidden sm:inline">Nome do Usuário</span>
-                <ChevronDown className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                 <Link href="/dashboard/profile">
-                  <User className="mr-2 h-4 w-4" />
-                  <span>Perfil</span>
-                 </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <KeyRound className="mr-2 h-4 w-4" />
-                <span>Alterar Senha</span>
-              </DropdownMenuItem>
-               <DropdownMenuItem asChild>
-                 <Link href="/dashboard/create-user">
-                  <UserPlus className="mr-2 h-4 w-4" />
-                  <span>Criar usuário</span>
-                 </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/dashboard/user-settings">
-                  <Wrench className="mr-2 h-4 w-4" />
-                  <span>Alterar Setor / Usuário</span>
-                </Link>
-              </DropdownMenuItem>
-               <DropdownMenuItem asChild>
-                <Link href="/dashboard/settings">
-                  <Settings className="mr-2 h-4 w-4" />
-                  <span>Configurações</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>Sair</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {isClient && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                 <Button variant="ghost" className="flex items-center gap-2 focus-visible:ring-0 focus-visible:ring-offset-0 hover:bg-primary/80">
+                  <Avatar className="h-9 w-9">
+                    <AvatarImage src="/man.png" alt="Avatar do usuário" />
+                    <AvatarFallback>U</AvatarFallback>
+                  </Avatar>
+                  <span className="hidden sm:inline">Nome do Usuário</span>
+                  <ChevronDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                   <Link href="/dashboard/profile">
+                    <User className="mr-2 h-4 w-4" />
+                    <span>Perfil</span>
+                   </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <KeyRound className="mr-2 h-4 w-4" />
+                  <span>Alterar Senha</span>
+                </DropdownMenuItem>
+                 <DropdownMenuItem asChild>
+                   <Link href="/dashboard/create-user">
+                    <UserPlus className="mr-2 h-4 w-4" />
+                    <span>Criar usuário</span>
+                   </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard/user-settings">
+                    <Wrench className="mr-2 h-4 w-4" />
+                    <span>Alterar Setor / Usuário</span>
+                  </Link>
+                </DropdownMenuItem>
+                 <DropdownMenuItem asChild>
+                  <Link href="/dashboard/settings">
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Configurações</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Sair</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </div>
     </header>
