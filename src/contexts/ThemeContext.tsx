@@ -1,6 +1,7 @@
 
 "use client";
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { useAutoThemeWatcher } from "@/hooks/use-auto-theme-watcher";
 
 export type Theme =
   | "anonovo"
@@ -67,34 +68,29 @@ const getAutomaticTheme = (): Theme => {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const ThemeWatcherComponent = () => {
+  useAutoThemeWatcher();
+  return null;
+}
+
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [activeTheme, setActiveTheme] = useState<Theme>("default");
   
   const setBodyThemeClass = useCallback((theme: Theme) => {
     setActiveTheme(prevTheme => {
-      // Otimização: não fazer nada se o tema já estiver ativo
-      if (prevTheme === theme && document.body.classList.contains(`theme-${theme}`)) {
+      if (prevTheme === theme && typeof document !== 'undefined' && document.body.classList.contains(`theme-${theme}`)) {
         return prevTheme;
       }
-
-      Object.keys(themeDisplayNames).forEach(t => {
-        document.body.classList.remove(`theme-${t}`);
-      });
-      document.body.classList.add(`theme-${theme}`);
+      if (typeof document !== 'undefined') {
+        Object.keys(themeDisplayNames).forEach(t => {
+          document.body.classList.remove(`theme-${t}`);
+        });
+        document.body.classList.add(`theme-${theme}`);
+      }
       return theme;
     });
   }, []);
   
-  useEffect(() => {
-    // Define o tema automático inicial quando o componente é montado no cliente.
-    const autoTheme = getAutomaticTheme();
-    setBodyThemeClass(autoTheme);
-  }, [setBodyThemeClass]);
-
-  const applyTempTheme = (tempTheme: Theme) => {
-    setBodyThemeClass(tempTheme);
-  };
-
   const resetTheme = useCallback(() => {
     const autoTheme = getAutomaticTheme();
     setBodyThemeClass(autoTheme);
@@ -103,7 +99,8 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const themeName = themeDisplayNames[activeTheme] || "Padrão";
 
   return (
-    <ThemeContext.Provider value={{ theme: activeTheme, themeName, applyTempTheme, resetTheme }}>
+    <ThemeContext.Provider value={{ theme: activeTheme, themeName, applyTempTheme: setBodyThemeClass, resetTheme }}>
+      <ThemeWatcherComponent />
       {children}
     </ThemeContext.Provider>
   );
