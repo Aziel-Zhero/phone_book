@@ -33,11 +33,9 @@ import {
 import { useTheme } from '@/contexts/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 import type { Theme } from '@/contexts/ThemeContext';
-import ReactFlow, { Background, Controls, MiniMap } from 'reactflow';
-import type { Node, Edge } from 'reactflow';
+import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge } from 'reactflow';
 import 'reactflow/dist/style.css';
 import FlowNode from '@/components/flow-node';
-
 
 const seasonalThemes: { name: string; icon: React.ReactNode; rule: string, theme: Theme }[] = [
     { name: "Ano Novo", icon: "🎆", rule: "Janeiro (1 a 31)", theme: "anonovo" },
@@ -80,6 +78,10 @@ const initialEdges: Edge[] = [
 
 const nodeTypes = {
   flow: FlowNode,
+};
+
+const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
+  return <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative">{children}</div>;
 };
 
 export default function SettingsPage() {
@@ -234,20 +236,22 @@ export default function SettingsPage() {
               </CardHeader>
               <CardContent>
                 <div className="mt-6 border-t pt-6">
-                  <div className="p-4 border rounded-md min-h-[500px] bg-muted/20 relative">
-                    <ReactFlow
-                      nodes={initialNodes}
-                      edges={initialEdges}
-                      nodeTypes={nodeTypes}
-                      fitView
-                      className="bg-background"
-                      proOptions={{ hideAttribution: true }}
-                    >
-                      <Background />
-                      <Controls />
-                      <MiniMap />
-                    </ReactFlow>
-                  </div>
+                 {isClient && (
+                    <ReactFlowWrapper>
+                        <ReactFlow
+                          nodes={initialNodes}
+                          edges={initialEdges}
+                          nodeTypes={nodeTypes}
+                          fitView
+                          className="bg-background"
+                          proOptions={{ hideAttribution: true }}
+                        >
+                          <Background />
+                          <Controls />
+                          <MiniMap />
+                        </ReactFlow>
+                    </ReactFlowWrapper>
+                  )}
                 </div>
               </CardContent>
             </Card>
