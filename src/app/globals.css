@@ -35,7 +35,7 @@
     --radius: 0.5rem;
   }
 
-  body.theme-natal {
+  .theme-natal {
     --background: 10 10% 90%;
     --foreground: 0 80% 20%;
     --card: 10 10% 95%;
@@ -57,7 +57,7 @@
     --ring: 40 100% 50%;
   }
 
-  body.theme-halloween {
+  .theme-halloween {
     --background: 20 14% 5%;
     --foreground: 40 90% 90%;
     --card: 24 10% 10%;
@@ -79,7 +79,7 @@
     --ring: 30 90% 55%;
   }
 
-  body.theme-verao {
+  .theme-verao {
     --background: 45 100% 95%;
     --foreground: 200 80% 20%;
     --card: 50 100% 90%;
@@ -101,7 +101,7 @@
     --ring: 200 80% 50%;
   }
 
-  body.theme-anonovo {
+  .theme-anonovo {
     --background: 240 10% 4%;
     --foreground: 60 90% 80%;
     --card: 240 10% 10%;
@@ -123,7 +123,7 @@
     --ring: 60 100% 50%;
   }
 
-  body.theme-carnaval {
+  .theme-carnaval {
     --background: 310 30% 95%;
     --foreground: 280 100% 20%;
     --card: 0 0% 100%;
@@ -145,7 +145,7 @@
     --ring: 320 80% 55%;
   }
 
-  body.theme-pascoa {
+  .theme-pascoa {
     --background: 300 50% 98%;
     --foreground: 270 30% 30%;
     --card: 0 0% 100%;
@@ -167,7 +167,7 @@
     --ring: 330 100% 85%;
   }
   
-  body.theme-independencia {
+  .theme-independencia {
     --background: 120 60% 15%;
     --foreground: 60 80% 90%;
     --card: 120 60% 20%;
@@ -189,7 +189,7 @@
     --ring: 60 100% 50%;
   }
   
-  body.theme-outono {
+  .theme-outono {
     --background: 30 30% 90%;
     --foreground: 20 60% 20%;
     --card: 30 30% 95%;
@@ -211,7 +211,7 @@
     --ring: 25 80% 45%;
   }
 
-  body.theme-inverno {
+  .theme-inverno {
     --background: 210 30% 96%;
     --foreground: 210 20% 25%;
     --card: 0 0% 100%;
@@ -233,7 +233,7 @@
     --ring: 190 60% 45%;
   }
 
-  body.theme-primavera {
+  .theme-primavera {
     --background: 100 40% 95%;
     --foreground: 340 40% 30%;
     --card: 100 40% 98%;

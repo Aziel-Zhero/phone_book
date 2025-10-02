@@ -10,8 +10,6 @@ import {
   CardDescription,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
 import {
   Tabs,
   TabsContent,
@@ -24,34 +22,12 @@ import {
   CheckCircle,
   AlertCircle,
   Palette,
-  CalendarDays,
-  Sparkles,
-  Swords,
-  Undo2,
   Share2,
 } from 'lucide-react';
-import { useTheme } from '@/contexts/ThemeContext';
-import { Badge } from '@/components/ui/badge';
-import type { Theme } from '@/contexts/ThemeContext';
 import ReactFlow, { Background, Controls, type Node, type Edge } from 'reactflow';
 import 'reactflow/dist/style.css';
 import FlowNode from '@/components/flow-node';
-
-const seasonalThemes: { name: string; icon: React.ReactNode; rule: string, theme: Theme }[] = [
-    { name: "Ano Novo", icon: "🎆", rule: "Janeiro (1 a 31)", theme: "anonovo" },
-    { name: "Carnaval", icon: "🎭", rule: "Fevereiro (1 a 28/29)", theme: "carnaval" },
-    { name: "Páscoa", icon: "🐰", rule: "Abril (1 a 30)", theme: "pascoa" },
-    { name: "Independência", icon: <Swords className="h-4 w-4 inline-block" />, rule: "Setembro (1 a 30)", theme: "independencia" },
-    { name: "Halloween", icon: "🎃", rule: "Outubro (1 a 31)", theme: "halloween" },
-    { name: "Natal", icon: "🎄", rule: "Dezembro (1 a 31)", theme: "natal" },
-];
-
-const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: Theme }[] = [
-    { name: "Outono", icon: "🍂", rule: "Março (1 a 5)", theme: "outono" },
-    { name: "Inverno", icon: "❄️", rule: "Junho (1 a 5)", theme: "inverno" },
-    { name: "Primavera", icon: "🌸", rule: "Setembro (1 a 5)", theme: "primavera" },
-    { name: "Verão", icon: "☀️", rule: "Dezembro (1 a 5)", theme: "verao" },
-];
+import { ThemeSwitcher } from '@/components/ThemeSwitcher';
 
 const initialNodes: Node[] = [
   { id: 'users', type: 'flow', data: { label: 'Tipos de Usuário', description: 'Categorias de acesso' }, position: { x: 300, y: 50 } },
@@ -86,7 +62,6 @@ const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
 
 export default function SettingsPage() {
   const [isConnected, setIsConnected] = React.useState(true); // Mock status
-  const { themeName, applyTempTheme, resetTheme } = useTheme();
   const [isClient, setIsClient] = React.useState(false);
 
   React.useEffect(() => {
@@ -159,7 +134,7 @@ export default function SettingsPage() {
                   <h3 className="font-medium text-lg">Informações da Conexão</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label htmlFor="db">Banco de Dados</Label>
+                      <label htmlFor="db">Banco de Dados</label>
                       <Input id="db" defaultValue="unimed_agenda" readOnly />
                     </div>
                   </div>
@@ -183,45 +158,9 @@ export default function SettingsPage() {
               </CardHeader>
               <CardContent className="space-y-6">
                  <div className="flex flex-wrap items-center gap-4 rounded-lg border bg-card p-4">
-                  <span className="font-medium">Tema Automático:</span>
-                   <div className="flex items-center gap-2">
-                      <Sparkles className="h-5 w-5 text-primary" />
-                      <Badge variant="default" className="text-sm">{themeName}</Badge>
-                  </div>
-                   <Button variant="outline" size="sm" onClick={resetTheme} className="ml-auto">
-                      <Undo2 className="mr-2 h-4 w-4" />
-                      Restaurar Tema
-                  </Button>
+                  <span className="font-medium">Trocar Tema Manualmente:</span>
+                  <ThemeSwitcher />
                 </div>
-
-                 <div>
-                   <h3 className="text-lg font-medium mb-4 flex items-center gap-2"><CalendarDays className="h-5 w-5" /> Datas Comemorativas (mês inteiro)</h3>
-                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {seasonalThemes.map(item => (
-                          <div key={item.name} className="p-4 border rounded-md bg-muted/50 flex flex-col justify-between">
-                              <div>
-                                  <p className="font-semibold text-base mb-1">{item.icon} {item.name}</p>
-                                  <p className="text-xs text-muted-foreground mb-3">{item.rule}</p>
-                              </div>
-                              <Button variant="secondary" size="sm" onClick={() => applyTempTheme(item.theme)}>Testar Tema</Button>
-                          </div>
-                      ))}
-                   </div>
-                 </div>
-                  <div>
-                   <h3 className="text-lg font-medium mb-4 flex items-center gap-2"><CalendarDays className="h-5 w-5" /> Estações do Ano (primeiros 5 dias)</h3>
-                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {seasonThemes.map(item => (
-                          <div key={item.name} className="p-4 border rounded-md bg-muted/50 flex flex-col justify-between">
-                             <div>
-                              <p className="font-semibold text-base mb-1">{item.icon} {item.name}</p>
-                              <p className="text-sm text-muted-foreground mb-3">{item.rule}</p>
-                             </div>
-                             <Button variant="secondary" size="sm" onClick={() => applyTempTheme(item.theme)}>Testar Tema</Button>
-                          </div>
-                      ))}
-                   </div>
-                 </div>
               </CardContent>
             </Card>
           </TabsContent>
@@ -260,5 +199,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
-    

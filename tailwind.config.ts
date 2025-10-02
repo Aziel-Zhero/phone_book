@@ -9,7 +9,7 @@ export default {
   ],
   safelist: [
     {
-      pattern: /theme-(anonovo|carnaval|pascoa|independencia|halloween|natal|outono|inverno|primavera|verao|default)/,
+      pattern: /theme-(default|natal|halloween|verao|anonovo|carnaval|pascoa|independencia|outono|inverno|primavera)/,
     },
   ],
   theme: {
