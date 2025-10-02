@@ -151,7 +151,7 @@ export default function SettingsPage() {
                       <div>
                           <CardTitle className="text-xl">Temas Sazonais</CardTitle>
                           <CardDescription>
-                           O sistema muda de aparência automaticamente em datas especiais.
+                           O sistema aplica um tema automático em datas especiais. Você pode trocá-lo manualmente aqui.
                           </CardDescription>
                       </div>
                 </div>
