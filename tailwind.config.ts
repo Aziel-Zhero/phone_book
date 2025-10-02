@@ -7,6 +7,11 @@ export default {
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  safelist: [
+    {
+      pattern: /theme-(anonovo|carnaval|pascoa|independencia|halloween|natal|outono|inverno|primavera|verao|default)/,
+    },
+  ],
   theme: {
     container: {
       center: true,
