@@ -33,7 +33,8 @@ import {
 import { useTheme } from '@/contexts/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 import type { Theme } from '@/contexts/ThemeContext';
-import ReactFlow, { Background, Controls, MiniMap, Node, Edge } from 'reactflow';
+import ReactFlow, { Background, Controls, MiniMap } from 'reactflow';
+import type { Node, Edge } from 'reactflow';
 import 'reactflow/dist/style.css';
 
 
@@ -52,10 +53,6 @@ const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: 
     { name: "Primavera", icon: "🌸", rule: "Setembro (1 a 5)", theme: "primavera" },
     { name: "Verão", icon: "☀️", rule: "Dezembro (1 a 5)", theme: "verao" },
 ];
-
-const nodeTypes = {
-  default: Node,
-};
 
 const initialNodes: Node[] = [
   { id: 'users', type: 'input', data: { label: 'Tipos de Usuário' }, position: { x: 50, y: 50 }, style: { background: 'hsl(var(--primary))', color: 'hsl(var(--primary-foreground))', borderColor: 'hsl(var(--primary))' } },
@@ -80,6 +77,9 @@ const initialEdges: Edge[] = [
   { id: 'e-permissions-menuTI', source: 'permissions', target: 'menuTI', animated: true },
 ];
 
+const nodeTypes = {
+  default: (props: any) => <div {...props} />,
+};
 
 export default function SettingsPage() {
   const [isConnected, setIsConnected] = React.useState(true); // Mock status
