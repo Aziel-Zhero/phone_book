@@ -33,7 +33,7 @@ import {
 import { useTheme } from '@/contexts/ThemeContext';
 import { Badge } from '@/components/ui/badge';
 import type { Theme } from '@/contexts/ThemeContext';
-import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge } from 'reactflow';
+import ReactFlow, { Background, Controls, type Node, type Edge } from 'reactflow';
 import 'reactflow/dist/style.css';
 import FlowNode from '@/components/flow-node';
 
@@ -54,15 +54,15 @@ const seasonThemes: { name: string; icon: React.ReactNode; rule: string, theme: 
 ];
 
 const initialNodes: Node[] = [
-  { id: 'users', type: 'flow', data: { label: 'Tipos de Usuário', description: 'Categorias de acesso' }, position: { x: 50, y: 50 } },
-  { id: 'ti', type: 'flow', data: { label: 'TI', description: 'Acesso total' }, position: { x: -100, y: 200 } },
-  { id: 'medicos', type: 'flow', data: { label: 'Médicos', description: 'Acesso a prontuários' }, position: { x: 50, y: 350 } },
-  { id: 'setores', type: 'flow', data: { label: 'Usuários/Setores', description: 'Acesso limitado' }, position: { x: 200, y: 200 } },
-  { id: 'groups', type: 'flow', data: { label: 'Grupos', description: 'Conjunto de permissões' }, position: { x: 450, y: 50 } },
-  { id: 'groupA', type: 'flow', data: { label: 'Grupo A', description: 'Administradores' }, position: { x: 450, y: 200 } },
-  { id: 'permissions', type: 'flow', data: { label: 'Permissões de Menu', description: 'Telas acessíveis' }, position: { x: 850, y: 50 } },
-  { id: 'menuInicio', type: 'flow', data: { label: 'Início', description: 'Tela principal' }, position: { x: 850, y: 200 } },
-  { id: 'menuTI', type: 'flow', data: { label: 'Tecnologia da Informação', description: 'Acesso à TI' }, position: { x: 850, y: 350 } },
+  { id: 'users', type: 'flow', data: { label: 'Tipos de Usuário', description: 'Categorias de acesso' }, position: { x: 300, y: 50 } },
+  { id: 'ti', type: 'flow', data: { label: 'TI', description: 'Acesso total' }, position: { x: 50, y: 250 } },
+  { id: 'medicos', type: 'flow', data: { label: 'Médicos', description: 'Acesso a prontuários' }, position: { x: 300, y: 450 } },
+  { id: 'setores', type: 'flow', data: { label: 'Usuários/Setores', description: 'Acesso limitado' }, position: { x: 550, y: 250 } },
+  { id: 'groups', type: 'flow', data: { label: 'Grupos', description: 'Conjunto de permissões' }, position: { x: 900, y: 50 } },
+  { id: 'groupA', type: 'flow', data: { label: 'Grupo A', description: 'Administradores' }, position: { x: 900, y: 250 } },
+  { id: 'permissions', type: 'flow', data: { label: 'Permissões de Menu', description: 'Telas acessíveis' }, position: { x: 1500, y: 50 } },
+  { id: 'menuInicio', type: 'flow', data: { label: 'Início', description: 'Tela principal' }, position: { x: 1500, y: 250 } },
+  { id: 'menuTI', type: 'flow', data: { label: 'Tecnologia da Informação', description: 'Acesso à TI' }, position: { x: 1500, y: 450 } },
 ];
 
 const initialEdges: Edge[] = [
@@ -245,10 +245,11 @@ export default function SettingsPage() {
                           fitView
                           className="bg-background"
                           proOptions={{ hideAttribution: true }}
+                          nodesDraggable={true}
+                          panOnDrag={true}
                         >
                           <Background />
                           <Controls />
-                          <MiniMap />
                         </ReactFlow>
                     </ReactFlowWrapper>
                   )}
