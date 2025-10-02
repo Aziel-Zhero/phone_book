@@ -81,7 +81,7 @@ const nodeTypes = {
 };
 
 const ReactFlowWrapper = ({ children }: { children: React.ReactNode }) => {
-  return <div className="w-full aspect-video p-4 border rounded-md bg-muted/20 relative">{children}</div>;
+  return <div className="w-full h-[500px] p-4 border rounded-md bg-muted/20 relative">{children}</div>;
 };
 
 export default function SettingsPage() {
@@ -242,14 +242,14 @@ export default function SettingsPage() {
                           nodes={initialNodes}
                           edges={initialEdges}
                           nodeTypes={nodeTypes}
-                          fitView
+                          defaultViewport={{ x: 850, y: 250, zoom: 0.7 }}
                           className="bg-background"
                           proOptions={{ hideAttribution: true }}
                           nodesDraggable={true}
                           panOnDrag={true}
                         >
                           <Background />
-                          <Controls />
+                          <Controls showInteractive={false} />
                         </ReactFlow>
                     </ReactFlowWrapper>
                   )}
