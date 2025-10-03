@@ -75,7 +75,7 @@ export default function TermsPage() {
                  <div className="space-y-2">
                   <h3 className="font-semibold text-foreground">4. Seus Direitos</h3>
                   <p>
-                    Como titular dos dados, você tem o direito de solicitar o acesso, a correção ou a exclusão de suas informações. Para exercer seus direitos, entre em contato com o departamento de Tecnologia da Informação.
+                    Você tem o direito de solicitar o acesso, a correção ou a exclusão de informações. Para exercer seus direitos, entre em contato com o departamento de Tecnologia da Informação.
                   </p>
                 </div>
               </AccordionContent>
