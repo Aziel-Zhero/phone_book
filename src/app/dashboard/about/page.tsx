@@ -53,13 +53,13 @@ export default function AboutPage() {
       </Card>
 
       <div className="mt-8">
-        <h2 className="text-xl font-bold text-primary mb-12 flex items-center gap-2">
+        <h2 className="text-xl font-bold text-primary mb-4 flex items-center gap-2">
           <Milestone />
           Nossa Linha do Tempo
         </h2>
         
         {/* Horizontal Timeline for larger screens */}
-        <div className="hidden md:flex justify-center">
+        <div className="hidden md:flex justify-center mt-40">
             <div className="relative w-full max-w-5xl">
                 <div className="absolute top-1/2 left-0 w-full h-0.5 bg-border -translate-y-1/2"></div>
                 <div className="flex justify-between relative">
@@ -74,7 +74,7 @@ export default function AboutPage() {
                                         <p className="text-sm font-semibold text-primary">{item.year}</p>
                                         <CardTitle className="text-lg">{item.title}</CardTitle>
                                     </CardHeader>
-                                    <CardContent className="flex flex-col items-center gap-4">
+                                    <CardContent className="flex flex-col items-center gap-4 p-4">
                                         <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
                                             <Image
                                                 src={item.image}
@@ -107,7 +107,7 @@ export default function AboutPage() {
                                 <p className="text-sm font-semibold text-primary">{item.year}</p>
                                 <CardTitle className="text-lg">{item.title}</CardTitle>
                             </CardHeader>
-                            <CardContent className="flex flex-col items-center gap-4">
+                            <CardContent className="flex flex-col items-center gap-4 p-4">
                                 <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
                                     <Image
                                         src={item.image}
