@@ -39,16 +39,16 @@ function Sidebar() {
   const menuItems = [
     { href: '/dashboard', label: 'Início' },
     { href: '/dashboard/ti', label: 'Tecnologia da Informação' },
-    { href: '#', label: 'Hospital' },
-    { href: '#', label: 'Sede' },
-    { href: '#', label: 'Unimeds' },
-    { href: '#', label: 'Corporativos' },
-    { href: '#', label: 'Outros Setores' },
-    { href: '#', label: 'Médicos Cooperados' },
-    { href: '#', label: 'Outros Médicos' },
-    { href: '#', label: 'Funcionários' },
-    { href: '#', label: 'Ex-funcionários' },
-    { href: '#', label: 'Personalizado' },
+    { href: '/dashboard/hospital', label: 'Hospital' },
+    { href: '/dashboard/sede', label: 'Sede' },
+    { href: '/dashboard/unimeds', label: 'Unimeds' },
+    { href: '/dashboard/corporativos', label: 'Corporativos' },
+    { href: '/dashboard/outros-setores', label: 'Outros Setores' },
+    { href: '/dashboard/medicos-cooperados', label: 'Médicos Cooperados' },
+    { href: '/dashboard/outros-medicos', label: 'Outros Médicos' },
+    { href: '/dashboard/funcionarios', label: 'Funcionários' },
+    { href: '/dashboard/ex-funcionarios', label: 'Ex-funcionários' },
+    { href: '/dashboard/personalizado', label: 'Personalizado' },
   ];
 
   return (
