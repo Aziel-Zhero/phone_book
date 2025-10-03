@@ -30,7 +30,8 @@ interface ContactListProps {
 
 const getRowsPerPage = (height: number) => {
   if (height > 1080) return 13;
-  if (height > 768) return 9;
+  if (height > 920) return 9;
+  if (height > 768) return 7;
   return 6;
 };
 
@@ -39,15 +40,25 @@ export default function ContactList({ title, contacts, icon }: ContactListProps)
   const [currentPage, setCurrentPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10); 
   const [filteredContacts, setFilteredContacts] = React.useState<Contact[]>(contacts);
+  const tableContainerRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const handleResize = () => {
-      setRowsPerPage(getRowsPerPage(window.innerHeight));
+      if (tableContainerRef.current) {
+        setRowsPerPage(getRowsPerPage(tableContainerRef.current.clientHeight));
+      }
     };
 
     handleResize();
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    
+    // Also run on initial mount
+    const timeoutId = setTimeout(handleResize, 0);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      clearTimeout(timeoutId);
+    }
   }, []);
 
   React.useEffect(() => {
@@ -96,9 +107,9 @@ export default function ContactList({ title, contacts, icon }: ContactListProps)
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto rounded-lg border bg-card shadow-sm hidden md:block">
+      <div ref={tableContainerRef} className="flex-1 overflow-auto rounded-lg border bg-card shadow-sm hidden md:block">
         <Table>
-          <TableHeader>
+          <TableHeader className="sticky top-0 bg-card z-10">
             <TableRow>
               <TableHead>Setor</TableHead>
               <TableHead>Nome</TableHead>

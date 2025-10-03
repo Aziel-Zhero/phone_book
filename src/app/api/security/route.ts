@@ -1,6 +1,11 @@
 
 import { NextResponse } from 'next/server';
 
+/**
+ * @file Rota de API para permissões de segurança.
+ * @summary Retorna um objeto de permissões de exemplo para o usuário logado, determinando o que ele pode ver e fazer.
+ */
+
 // Dados de exemplo para as permissões de um usuário.
 // Isso normalmente seria derivado do grupo ao qual o usuário pertence.
 const userPermissions = {

@@ -3,10 +3,14 @@ import { NextResponse } from 'next/server';
 import { contacts } from '@/lib/contacts-data';
 import type { Contact } from '@/lib/contacts-data';
 
-// Em um cenário real, aqui você faria a conexão com o seu banco de dados (Oracle, MySQL, etc.)
-// e buscaria os dados.
-//
-// Exemplo com o driver 'oracledb' (que precisaria ser instalado):
+/**
+ * @file Rota de API para obter contatos.
+ * @summary Retorna uma lista de contatos, com suporte a filtro por query.
+ * Em um cenário real, aqui você faria a conexão com o seu banco de dados (Oracle, MySQL, etc.)
+ * e buscaria os dados.
+ */
+
+// Exemplo de como a função de busca no banco de dados poderia ser:
 //
 // import oracledb from 'oracledb';
 //

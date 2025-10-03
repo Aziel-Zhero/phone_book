@@ -1,6 +1,11 @@
 
 import { NextResponse } from 'next/server';
 
+/**
+ * @file Rota de API para contatos personalizados.
+ * @summary Retorna uma lista de contatos personalizados para o usuário (atualmente com dados mocados).
+ */
+
 // Dados de exemplo para a lista de contatos personalizados de um usuário.
 // No futuro, você buscaria isso do banco, provavelmente filtrando pelo ID do usuário logado.
 const customContacts = [

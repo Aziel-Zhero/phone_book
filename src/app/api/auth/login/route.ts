@@ -1,6 +1,11 @@
 
 import { NextResponse } from 'next/server';
 
+/**
+ * @file Rota de API para autenticação de usuário.
+ * @summary Simula a autenticação de um usuário. Em um cenário real, aqui ocorreria a validação de credenciais contra um banco de dados.
+ */
+
 export async function POST(request: Request) {
   try {
     const { login, senha } = await request.json();

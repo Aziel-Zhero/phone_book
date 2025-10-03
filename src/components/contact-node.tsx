@@ -4,11 +4,8 @@ import React from 'react';
 import { Handle, Position, NodeProps } from 'reactflow';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Phone, Star } from 'lucide-react';
 import type { Contact } from '@/lib/contacts-data';
-import AnimationSuggester from './animation-suggester';
 
 const ContactNode: React.FC<NodeProps<Contact>> = ({ data }) => {
   const { nome, cargo, email, ramal, celular, id } = data;

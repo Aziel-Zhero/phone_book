@@ -1,6 +1,11 @@
 
 import { NextResponse } from 'next/server';
 
+/**
+ * @file Rota de API para grupos de usuários.
+ * @summary Retorna uma lista de grupos de usuários disponíveis no sistema (atualmente com dados mocados).
+ */
+
 // No futuro, estes dados viriam do seu banco de dados Oracle.
 const groups = [
   { id: '1', name: 'Administradores', description: 'Acesso total ao sistema' },

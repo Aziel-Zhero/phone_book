@@ -16,6 +16,7 @@ import {
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
 import { BookUser } from 'lucide-react';
+import type { CheckedState } from '@radix-ui/react-checkbox';
 
 export default function CreateUserPage() {
   const [isMedico, setIsMedico] = React.useState(false);
@@ -34,9 +35,10 @@ export default function CreateUserPage() {
     setGeneratedPassword(senhaGerada);
   };
 
-  const handleCheckboxChange = (checked: boolean) => {
-    setIsMedico(checked);
-    if (!checked) {
+  const handleCheckboxChange = (checked: CheckedState) => {
+    const isChecked = checked === true;
+    setIsMedico(isChecked);
+    if (!isChecked) {
       setCrm('');
     }
   };
@@ -116,6 +118,7 @@ export default function CreateUserPage() {
                         value={crm}
                         onChange={(e) => setCrm(e.target.value)}
                         disabled={!isMedico}
+                        placeholder={isMedico ? "Digite o CRM" : "Não aplicável"}
                         required={isMedico}
                     />
                  </div>

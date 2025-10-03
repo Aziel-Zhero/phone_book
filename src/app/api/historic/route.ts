@@ -1,6 +1,11 @@
 
 import { NextResponse } from 'next/server';
 
+/**
+ * @file Rota de API para histórico de atividades.
+ * @summary Retorna um histórico de exemplo para o usuário logado.
+ */
+
 // Dados de exemplo para o histórico de um usuário.
 const userHistory = [
   { id: 1, date: '2024-07-29T10:00:00Z', action: 'Login no sistema', details: 'IP: 192.168.1.1' },
