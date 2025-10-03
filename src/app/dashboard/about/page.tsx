@@ -60,45 +60,74 @@ export default function AboutPage() {
           <Milestone />
           Nossa Linha do Tempo
         </h2>
-
-        <div className="relative wrap overflow-hidden p-10 py-0">
-          <div className="absolute left-1/2 h-full border border-border border-dashed" style={{ transform: 'translateX(-50%)' }}></div>
-          
-          {timelineData.map((item, index) => (
-            <div
-              key={index}
-              className={`mb-8 flex justify-between items-center w-full ${
-                index % 2 === 0 ? 'flex-row-reverse left-timeline' : 'right-timeline'
-              }`}
-            >
-              <div className="order-1 w-5/12"></div>
-              <div className="z-20 flex items-center order-1 bg-primary shadow-xl w-8 h-8 rounded-full">
-                <div className="h-3 w-3 bg-primary-foreground rounded-full mx-auto"></div>
-              </div>
-              <div className="order-1 w-5/12 px-1 py-4">
-                 <Card className="overflow-hidden text-center hover:shadow-lg transition-shadow">
-                    <CardHeader className="pb-2">
-                       <p className="text-sm font-semibold text-primary">{item.year}</p>
-                       <CardTitle className="text-lg">{item.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex flex-col items-center gap-4">
-                       <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
-                         <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          className="object-cover"
-                          data-ai-hint={item.hint}
-                        />
-                       </div>
-                       <p className="text-sm text-muted-foreground px-2">{item.description}</p>
-                    </CardContent>
-                 </Card>
-              </div>
+        
+        {/* Horizontal Timeline for larger screens */}
+        <div className="hidden md:flex justify-center">
+            <div className="relative w-full max-w-5xl">
+                <div className="absolute top-1/2 left-0 w-full h-0.5 bg-border -translate-y-1/2"></div>
+                <div className="flex justify-between relative">
+                    {timelineData.map((item, index) => (
+                        <div key={index} className="relative flex-1">
+                             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-8 h-8 rounded-full bg-primary shadow-xl">
+                               <div className="h-3 w-3 bg-primary-foreground rounded-full"></div>
+                            </div>
+                            <div className={`w-full ${index % 2 === 0 ? 'mb-8' : 'mt-8'}`}>
+                                <Card className={`mx-auto max-w-xs overflow-hidden text-center hover:shadow-lg transition-shadow ${index % 2 === 0 ? 'absolute bottom-full left-1/2 -translate-x-1/2 mb-6' : 'absolute top-full left-1/2 -translate-x-1/2 mt-6'}`}>
+                                    <CardHeader className="pb-2">
+                                        <p className="text-sm font-semibold text-primary">{item.year}</p>
+                                        <CardTitle className="text-lg">{item.title}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="flex flex-col items-center gap-4">
+                                        <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
+                                            <Image
+                                                src={item.image}
+                                                alt={item.title}
+                                                fill
+                                                className="object-cover"
+                                                data-ai-hint={item.hint}
+                                            />
+                                        </div>
+                                        <p className="text-sm text-muted-foreground px-2">{item.description}</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
-          ))}
         </div>
 
+        {/* Vertical Timeline for smaller screens */}
+        <div className="relative wrap overflow-hidden p-4 py-0 md:hidden">
+            <div className="absolute left-4 h-full border border-border border-dashed" style={{ transform: 'translateX(-50%)' }}></div>
+            {timelineData.map((item, index) => (
+                <div key={index} className="mb-8 flex items-center w-full">
+                    <div className="z-20 flex items-center order-1 bg-primary shadow-xl w-8 h-8 rounded-full">
+                        <div className="h-3 w-3 bg-primary-foreground rounded-full mx-auto"></div>
+                    </div>
+                    <div className="order-1 w-full ml-4">
+                        <Card className="overflow-hidden text-left hover:shadow-lg transition-shadow">
+                            <CardHeader className="pb-2">
+                                <p className="text-sm font-semibold text-primary">{item.year}</p>
+                                <CardTitle className="text-lg">{item.title}</CardTitle>
+                            </CardHeader>
+                            <CardContent className="flex flex-col items-center gap-4">
+                                <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        fill
+                                        className="object-cover"
+                                        data-ai-hint={item.hint}
+                                    />
+                                </div>
+                                <p className="text-sm text-muted-foreground px-2">{item.description}</p>
+                            </CardContent>
+                        </Card>
+                    </div>
+                </div>
+            ))}
+        </div>
       </div>
     </div>
   );
