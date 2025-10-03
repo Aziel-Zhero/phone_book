@@ -37,7 +37,7 @@ export default function TermsPage() {
                 <div className="space-y-2">
                   <h3 className="font-semibold text-foreground">2. Acurácia das Informações</h3>
                   <p>
-                    As informações de contato são gerenciadas pela equipe de Tecnologia da Informação. Embora nos esforcemos para manter os dados atualizados, não garantimos a precisão absoluta de todas as informações. Contate o suporte em caso de inconsistências.
+                    As informações de contato são gerenciadas pela equipe de Tecnologia da Informação. Contate o suporte em caso de inconsistências.
                   </p>
                 </div>
                 <div className="space-y-2">
@@ -63,7 +63,7 @@ export default function TermsPage() {
                  <div className="space-y-2">
                   <h3 className="font-semibold text-foreground">2. Uso dos Dados</h3>
                   <p>
-                    As informações coletadas são usadas exclusivamente para facilitar a comunicação interna e o acesso aos contatos profissionais dentro da Unimed. Seus dados não serão compartilhados com terceiros sem o seu consentimento explícito.
+                    As informações coletadas são usadas exclusivamente para facilitar a comunicação interna e o acesso aos contatos profissionais dentro da Unimed. Seus dados não serão compartilhados com terceiros.
                   </p>
                 </div>
                  <div className="space-y-2">
