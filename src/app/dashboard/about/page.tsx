@@ -2,7 +2,7 @@
 'use client';
 
 import * as React from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Info, Milestone } from 'lucide-react';
 import Image from 'next/image';
 
@@ -38,9 +38,6 @@ export default function AboutPage() {
       <Card>
         <CardHeader>
           <CardTitle>Uma Nova Experiência em Comunicação</CardTitle>
-          <CardDescription>
-            Bem-vindo à mais recente evolução da nossa agenda de contatos.
-          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground">
           <p>
