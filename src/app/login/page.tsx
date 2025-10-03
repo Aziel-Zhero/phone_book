@@ -1,22 +1,59 @@
 
 'use client';
 
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from 'next/image';
-import { User } from 'lucide-react';
+import { User, Loader2 } from 'lucide-react';
 import PixelBlast from "@/components/pixel-blast";
+import { useToast } from "@/hooks/use-toast";
 import './PixelBlast.css';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    router.push('/dashboard');
+    setIsLoading(true);
+
+    const formData = new FormData(e.target as HTMLFormElement);
+    const login = formData.get('login');
+    const senha = formData.get('senha');
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ login, senha }),
+      });
+
+      if (response.ok) {
+        router.push('/dashboard');
+      } else {
+        const errorData = await response.json();
+        toast({
+          variant: "destructive",
+          title: "Erro de Login",
+          description: errorData.message || "Usuário ou senha inválidos.",
+        });
+      }
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Erro de Conexão",
+        description: "Não foi possível conectar ao servidor. Tente novamente mais tarde.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -65,21 +102,22 @@ export default function LoginPage() {
             <div className="bg-card p-8 pt-10">
               <form method="POST" onSubmit={handleLogin} className="flex flex-col gap-6">
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-                  <Label htmlFor="inputEmail" className="w-20 text-muted-foreground whitespace-nowrap text-sm text-right">Usuário</Label>
-                  <Input type="text" id="inputEmail" name="login" autoComplete="username"
+                  <Label htmlFor="login" className="w-20 text-muted-foreground whitespace-nowrap text-sm text-right">Usuário</Label>
+                  <Input type="text" id="login" name="login" autoComplete="username"
                     className="p-2 text-xs bg-transparent border-t-0 border-l-0 border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0"
-                    placeholder="Digite seu usuário" required autoFocus />
+                    placeholder="Digite seu usuário" required autoFocus disabled={isLoading} />
                 </div>
 
                 <div className="grid grid-cols-[auto_1fr] items-center gap-2">
-                  <Label htmlFor="inputPassword" className="w-20 text-muted-foreground whitespace-nowrap text-sm text-right">Senha</Label>
-                  <Input type="password" id="inputPassword" name="senha" autoComplete="current-password"
-                    className="p-2 text-xs bg-transparent border-t-0 border-l-0 border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite sua senha" required />
+                  <Label htmlFor="senha" className="w-20 text-muted-foreground whitespace-nowrap text-sm text-right">Senha</Label>
+                  <Input type="password" id="senha" name="senha" autoComplete="current-password"
+                    className="p-2 text-xs bg-transparent border-t-0 border-l-0 border-b-2 border-r-2 border-primary/50 rounded-none rounded-br-3xl focus-visible:ring-0 focus-visible:ring-offset-0" placeholder="Digite sua senha" required disabled={isLoading} />
                 </div>
 
                 <Button type="submit"
-                  className="w-3/4 mx-auto bg-primary text-primary-foreground font-semibold py-2 rounded-3xl hover:bg-primary/90 focus:ring-2 focus:ring-primary/50 text-base h-auto">
-                  Acessar
+                  className="w-3/4 mx-auto bg-primary text-primary-foreground font-semibold py-2 rounded-3xl hover:bg-primary/90 focus:ring-2 focus:ring-primary/50 text-base h-auto"
+                  disabled={isLoading}>
+                  {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Acessar"}
                 </Button>
               </form>
 
