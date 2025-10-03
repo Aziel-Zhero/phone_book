@@ -8,23 +8,20 @@ import Image from 'next/image';
 
 const timelineData = [
   {
-    year: '2010-2018',
+    year: '2001-2024',
     title: 'A Primeira Lista',
-    description: 'A era das planilhas. Uma solução funcional, porém limitada, que serviu como a base inicial para a organização de contatos.',
     image: 'https://picsum.photos/seed/sheet/600/400',
     hint: 'spreadsheet document',
   },
   {
-    year: '2019-2024',
+    year: '2024',
     title: 'A Segunda Lista',
-    description: 'A transição para um sistema dedicado, que centralizou os dados mas ainda apresentava desafios de usabilidade e performance.',
     image: 'https://picsum.photos/seed/oldsystem/600/400',
     hint: 'old software',
   },
   {
     year: '2025',
     title: 'A Agenda Atual',
-    description: 'Uma interface moderna, rápida e intuitiva, com temas sazonais e foco total na experiência do usuário.',
     image: 'https://picsum.photos/seed/newsystem/600/400',
     hint: 'modern interface',
   },
@@ -87,7 +84,6 @@ export default function AboutPage() {
                                                 data-ai-hint={item.hint}
                                             />
                                         </div>
-                                        <p className="text-sm text-muted-foreground px-2">{item.description}</p>
                                     </CardContent>
                                 </Card>
                             </div>
@@ -121,7 +117,6 @@ export default function AboutPage() {
                                         data-ai-hint={item.hint}
                                     />
                                 </div>
-                                <p className="text-sm text-muted-foreground px-2">{item.description}</p>
                             </CardContent>
                         </Card>
                     </div>
