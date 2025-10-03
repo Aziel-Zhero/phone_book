@@ -57,5 +57,7 @@ export async function GET(request: Request) {
     );
   }
 
-  return NextResponse.json(filteredContacts);
+  // O Status Code (ex: 200 para sucesso, 404 para não encontrado)
+  // é definido no segundo argumento do NextResponse.json()
+  return NextResponse.json(filteredContacts, { status: 200 });
 }

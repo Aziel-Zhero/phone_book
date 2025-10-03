@@ -38,5 +38,7 @@ const groups = [
 export async function GET(request: Request) {
   // Aqui iria a lógica para buscar os grupos do banco de dados.
   // const data = await getGroupsFromOracleDB();
-  return NextResponse.json(groups);
+
+  // O Status Code (ex: 200 para sucesso) é definido no segundo argumento do NextResponse.json()
+  return NextResponse.json(groups, { status: 200 });
 }

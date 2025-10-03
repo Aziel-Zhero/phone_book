@@ -37,7 +37,10 @@ const customContacts = [
  */
 export async function GET(request: Request) {
   // Lógica futura: obter o ID do usuário da sessão/token e buscar seus contatos personalizados.
-  return NextResponse.json(customContacts);
+
+  // O Status Code (ex: 200 para sucesso, 401 para não autorizado)
+  // é definido no segundo argumento do NextResponse.json()
+  return NextResponse.json(customContacts, { status: 200 });
 }
 
 // Você também poderia adicionar funções POST, PUT, DELETE aqui para gerenciar a lista personalizada.

@@ -60,5 +60,8 @@ const userPermissions = {
 export async function GET(request: Request) {
   // Lógica futura: obter o usuário da sessão/token, verificar seu grupo
   // e montar o objeto de permissões com base nas regras de negócio.
-  return NextResponse.json(userPermissions);
+
+  // O Status Code (ex: 200 para sucesso, 403 para proibido)
+  // é definido no segundo argumento do NextResponse.json()
+  return NextResponse.json(userPermissions, { status: 200 });
 }

@@ -36,5 +36,7 @@ const userHistory = [
  */
 export async function GET(request: Request) {
   // Lógica futura: obter o ID do usuário e buscar seu histórico de ações no banco.
-  return NextResponse.json(userHistory);
+
+  // O Status Code (ex: 200 para sucesso) é definido no segundo argumento do NextResponse.json()
+  return NextResponse.json(userHistory, { status: 200 });
 }
