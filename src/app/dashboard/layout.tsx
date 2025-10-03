@@ -97,7 +97,7 @@ function Header() {
   };
 
   return (
-    <header className="bg-primary text-primary-foreground shadow-lg">
+    <header className="bg-primary text-primary-foreground border-b border-black/10">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <div className="flex items-center gap-2">
           <Link href="/dashboard">
