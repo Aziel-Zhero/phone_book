@@ -13,10 +13,14 @@ export async function POST(request: Request) {
     //    const connection = await oracledb.getConnection({ user, password, connectString });
     //
     // 2. Executar a query de forma segura para evitar SQL Injection.
+    //    Em vez de concatenar strings, usamos "bind variables" (ex: :login).
+    //    O driver do banco de dados garante que os valores sejam tratados como dados, e não como código.
+    //    Isso neutraliza ataques de SQL Injection de forma eficaz.
+    //
     //    const result = await connection.execute(
     //      `SELECT CDFUN, NOFUN, CDGRUPO FROM web.FUNCIONARIO 
     //       WHERE CDFUN = :login AND web.CRIPT(CDSENHA, 'XMSDES-CRIPT') = :senha`,
-    //      { login: login, senha: senha }
+    //      { login: login, senha: senha } // As variáveis são passadas aqui
     //    );
     //
     // 3. Verificar se a query retornou algum usuário.
