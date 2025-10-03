@@ -59,7 +59,7 @@ export default function AboutPage() {
         </h2>
         
         {/* Horizontal Timeline for larger screens */}
-        <div className="hidden md:flex justify-center mt-40">
+        <div className="hidden md:flex justify-center mt-32 mb-40">
             <div className="relative w-full max-w-5xl">
                 <div className="absolute top-1/2 left-0 w-full h-0.5 bg-border -translate-y-1/2"></div>
                 <div className="flex justify-between relative">
@@ -68,24 +68,22 @@ export default function AboutPage() {
                              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-8 h-8 rounded-full bg-primary shadow-xl">
                                <div className="h-3 w-3 bg-primary-foreground rounded-full"></div>
                             </div>
-                            <div className="w-full">
-                                <Card className={`mx-auto max-w-xs overflow-hidden text-center hover:shadow-lg transition-shadow ${index % 2 === 0 ? 'absolute bottom-full left-1/2 -translate-x-1/2 mb-6' : 'absolute top-full left-1/2 -translate-x-1/2 mt-6'}`}>
-                                    <CardHeader className="pb-2">
-                                        <p className="text-sm font-semibold text-primary">{item.year}</p>
-                                        <CardTitle className="text-lg">{item.title}</CardTitle>
-                                    </CardHeader>
-                                    <CardContent className="flex flex-col items-center gap-4 p-4">
-                                        <div className="relative w-full aspect-video rounded-lg overflow-hidden border">
-                                            <Image
-                                                src={item.image}
-                                                alt={item.title}
-                                                fill
-                                                className="object-cover"
-                                                data-ai-hint={item.hint}
-                                            />
-                                        </div>
-                                    </CardContent>
-                                </Card>
+                            {/* Text above the line */}
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-6 w-48 text-center">
+                                <p className="text-sm font-semibold text-primary">{item.year}</p>
+                                <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
+                            </div>
+                            {/* Image below the line */}
+                            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-6 w-48">
+                                <div className="relative w-full aspect-video rounded-lg overflow-hidden border-2 border-border shadow-lg">
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        fill
+                                        className="object-cover"
+                                        data-ai-hint={item.hint}
+                                    />
+                                </div>
                             </div>
                         </div>
                     ))}
