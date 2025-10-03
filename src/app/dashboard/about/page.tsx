@@ -56,18 +56,26 @@ export default function AboutPage() {
       </Card>
 
       <div className="mt-8">
-        <h2 className="text-xl font-bold text-primary mb-6 flex items-center gap-2">
+        <h2 className="text-xl font-bold text-primary mb-12 flex items-center gap-2">
           <Milestone />
           Nossa Linha do Tempo
         </h2>
 
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-1/2 top-8 bottom-8 w-0.5 bg-border -translate-x-1/2 hidden md:block"></div>
-
-          <div className="flex flex-col md:flex-row justify-between gap-12 md:gap-0">
-            {timelineData.map((item, index) => (
-              <div key={index} className="flex-1">
+        <div className="relative wrap overflow-hidden p-10 py-0">
+          <div className="absolute left-1/2 h-full border border-border border-dashed" style={{ transform: 'translateX(-50%)' }}></div>
+          
+          {timelineData.map((item, index) => (
+            <div
+              key={index}
+              className={`mb-8 flex justify-between items-center w-full ${
+                index % 2 === 0 ? 'flex-row-reverse left-timeline' : 'right-timeline'
+              }`}
+            >
+              <div className="order-1 w-5/12"></div>
+              <div className="z-20 flex items-center order-1 bg-primary shadow-xl w-8 h-8 rounded-full">
+                <div className="h-3 w-3 bg-primary-foreground rounded-full mx-auto"></div>
+              </div>
+              <div className="order-1 w-5/12 px-1 py-4">
                  <Card className="overflow-hidden text-center hover:shadow-lg transition-shadow">
                     <CardHeader className="pb-2">
                        <p className="text-sm font-semibold text-primary">{item.year}</p>
@@ -87,9 +95,10 @@ export default function AboutPage() {
                     </CardContent>
                  </Card>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
+
       </div>
     </div>
   );
