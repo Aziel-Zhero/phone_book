@@ -47,7 +47,7 @@ export default function AboutPage() {
             Entendemos que uma comunicação ágil e eficiente é a base para um bom trabalho. Por isso, repensamos completamente a nossa antiga lista de ramais, transformando-a em uma ferramenta moderna, rápida e, por que não, divertida.
           </p>
           <p>
-            A nova interface foi desenhada para ser intuitiva, permitindo que você encontre o que precisa em segundos. Mas não paramos por aí! Introduzimos os <strong className="text-primary/90">temas sazonais</strong>, que mudam a aparência do sistema para celebrar datas especiais e campanhas importantes, tornando a rotina de trabalho um pouco mais leve e engajadora.
+            A nova interface foi desenhada para ser intuitiva, mas não paramos por aí! Novos temas sazonais, que mudam a aparência do sistema para celebrar datas especiais e campanhas importantes.
           </p>
         </CardContent>
       </Card>
