@@ -12,6 +12,7 @@ import {
   Wrench,
   LayoutDashboard,
   Info,
+  FileText,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -159,6 +160,12 @@ function Header() {
                     <Settings className="mr-2 h-4 w-4" />
                     <span>Configurações</span>
                   </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                   <Link href="/dashboard/terms">
+                    <FileText className="mr-2 h-4 w-4" />
+                    <span>Termos</span>
+                   </Link>
                 </DropdownMenuItem>
                  <DropdownMenuItem asChild>
                   <Link href="/dashboard/about">
