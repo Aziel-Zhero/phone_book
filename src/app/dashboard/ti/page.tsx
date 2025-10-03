@@ -24,9 +24,9 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const getRowsPerPage = (height: number) => {
-  if (height > 1080) return 15;
-  if (height > 768) return 10;
-  return 8;
+  if (height > 1080) return 13;
+  if (height > 768) return 9;
+  return 6;
 };
 
 export default function TiPage() {
