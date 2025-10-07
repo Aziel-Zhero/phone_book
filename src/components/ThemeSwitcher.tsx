@@ -11,13 +11,13 @@ export function ThemeSwitcher() {
 
   const handleThemeChange = (newTheme: Theme) => {
     // If an accessibility theme is active, clear it first.
-    if (accessibilityTheme.type !== 'none') {
+    if (accessibilityTheme?.type !== 'none') {
       clearAccessibilityTheme();
     }
     setTheme(newTheme);
   }
 
-  const activeTheme = accessibilityTheme.type !== 'none' ? accessibilityTheme.type : theme;
+  const activeTheme = accessibilityTheme?.type && accessibilityTheme.type !== 'none' ? accessibilityTheme.type : theme;
 
   const groupedThemes = (Object.entries(themeDisplayNames) as [Theme, ThemeInfo][]).reduce(
     (acc, [themeKey, themeInfo]) => {
@@ -76,5 +76,3 @@ export function ThemeSwitcher() {
     </div>
   )
 }
-
-    
