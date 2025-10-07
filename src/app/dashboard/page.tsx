@@ -1,10 +1,14 @@
 
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import * as React from 'react';
+import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
+import { MapPin, AlertTriangle } from "lucide-react";
+import { useFormStore } from '@/hooks/useFormStore';
+import { UpdateProfileForm } from '@/components/UpdateProfileForm';
+import { Button } from '@/components/ui/button';
 
 const units = [
   { 
@@ -105,9 +109,44 @@ const units = [
   },
 ];
 
+const UpdateFormPopup = () => {
+  const { isUpdateFormActive } = useFormStore();
+  const [isOpen, setIsOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const hasBeenShown = localStorage.getItem('updateFormShown');
+    if (isUpdateFormActive && hasBeenShown !== 'true') {
+      setIsOpen(true);
+    }
+  }, [isUpdateFormActive]);
+
+  const handleClose = () => {
+    localStorage.setItem('updateFormShown', 'true');
+    setIsOpen(false);
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <AlertTriangle className="text-amber-500" />
+            Aviso Importante
+          </DialogTitle>
+          <DialogDescription>
+            Por favor, preencha o formulário para manter suas informações cadastrais atualizadas.
+          </DialogDescription>
+        </DialogHeader>
+        <UpdateProfileForm onFormSubmit={handleClose} />
+      </DialogContent>
+    </Dialog>
+  );
+};
+
 export default function DashboardPage() {
   return (
     <div className="flex-1">
+      <UpdateFormPopup />
       <div className="flex items-center gap-2 mb-6">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-6 h-6 text-primary">
           <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />

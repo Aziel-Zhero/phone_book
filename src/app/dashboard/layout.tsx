@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   Info,
   FileText,
+  FilePen,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
@@ -153,6 +154,12 @@ function Header() {
                   <Link href="/dashboard/user-settings">
                     <Wrench className="mr-2 h-4 w-4" />
                     <span>Alterar Setor / Usuário</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard/forms">
+                    <FilePen className="mr-2 h-4 w-4" />
+                    <span>Formulários</span>
                   </Link>
                 </DropdownMenuItem>
                  <DropdownMenuItem asChild>
