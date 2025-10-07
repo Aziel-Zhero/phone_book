@@ -33,16 +33,16 @@ export type ThemeInfo = {
 
 export const themeDisplayNames: Record<Theme, ThemeInfo> = {
   default: { name: 'Padrão', icon: Palmtree, category: 'Padrão', period: 'Padrão do sistema', phrase: '❤️ Sua saúde em primeiro lugar, sempre.' },
-  natal: { name: 'Natal', icon: Snowflake, category: 'Datas Comemorativas', period: 'Dezembro', phrase: '🎁 “Natal — o melhor presente é saúde: faça seu check-up antes da ceia.”' },
-  outubrorosa: { name: 'Outubro Rosa', icon: Heart, category: 'Campanhas', period: 'Outubro', phrase: '🎀 “Outubro Rosa — a prevenção é o melhor presente que você pode se dar.”' },
-  halloween: { name: 'Halloween', icon: Ghost, category: 'Datas Comemorativas', period: 'Fim de Outubro', phrase: '👻 “Gostosuras ou travessuras? Escolha a prevenção e viva sem sustos.”' },
-  anonovo: { name: 'Ano Novo', icon: Sparkles, category: 'Datas Comemorativas', period: 'Janeiro', phrase: '🥂 “Ano Novo — saúde nova: check-up em dia vale mais que promessa de virada.”' },
+  natal: { name: 'Natal', icon: Snowflake, category: 'Datas Comemorativas', period: '20/12 a 27/12', phrase: '🎁 “Natal — o melhor presente é saúde: faça seu check-up antes da ceia.”' },
+  outubrorosa: { name: 'Outubro Rosa', icon: Heart, category: 'Campanhas', period: '01/10 a 27/10', phrase: '🎀 “Outubro Rosa — a prevenção é o melhor presente que você pode se dar.”' },
+  halloween: { name: 'Halloween', icon: Ghost, category: 'Datas Comemorativas', period: '28/10 a 31/10', phrase: '👻 “Gostosuras ou travessuras? Escolha a prevenção e viva sem sustos.”' },
+  anonovo: { name: 'Ano Novo', icon: Sparkles, category: 'Datas Comemorativas', period: '28/12 a 03/01', phrase: '🥂 “Ano Novo — saúde nova: check-up em dia vale mais que promessa de virada.”' },
   carnaval: { name: 'Carnaval', icon: FerrisWheel, category: 'Datas Comemorativas', period: 'Fevereiro', phrase: '🎭 “Carnaval — caia na folia, não no pronto-socorro: previna-se e faça sua consulta.”' },
   pascoa: { name: 'Páscoa', icon: Egg, category: 'Datas Comemorativas', period: 'Abril', phrase: '🐇 “Páscoa — chocolate é bom, mas glicemia controlada é melhor: cuide-se nesta data.”' },
-  independencia: { name: 'Independência', icon: Landmark, category: 'Datas Comemorativas', period: 'Setembro', phrase: '⚔️ “Independência — é ter saúde para viver bem: marque sua consulta e liberte-se das filas.”' },
+  independencia: { name: 'Independência', icon: Landmark, category: 'Datas Comemorativas', period: '01/09 a 07/09', phrase: '⚔️ “Independência — é ter saúde para viver bem: marque sua consulta e liberte-se das filas.”' },
   novembroazul: { name: 'Novembro Azul', icon: Shield, category: 'Campanhas', period: 'Novembro', phrase: '👨🏻‍🦳 Novembro Azul — azul não é só cor de camisa, é lembrete de que prevenir o câncer de próstata salva vidas.'},
-  setembroamarelo: { name: 'Setembro Amarelo', icon: Ribbon, category: 'Campanhas', period: 'Setembro', phrase: '💛 “Setembro Amarelo — sua vida importa. Falar é a melhor solução.”' },
-  verao: { name: 'Verão', icon: Sun, category: 'Estações do Ano', period: 'Início de Dezembro', phrase: '🏖️ “Verão — sol forte pede protetor solar, e sua saúde pede prevenção.”' },
+  setembroamarelo: { name: 'Setembro Amarelo', icon: Ribbon, category: 'Campanhas', period: '08/09 a 30/09', phrase: '💛 “Setembro Amarelo — sua vida importa. Falar é a melhor solução.”' },
+  verao: { name: 'Verão', icon: Sun, category: 'Estações do Ano', period: '01/12 a 19/12', phrase: '🏖️ “Verão — sol forte pede protetor solar, e sua saúde pede prevenção.”' },
   outono: { name: 'Outono', icon: Leaf, category: 'Estações do Ano', period: 'Início de Março', phrase: '🍃 “Outono — folhas caem, mas sua saúde não pode cair: aproveite e cuide-se.”' },
   inverno: { name: 'Inverno', icon: Snowflake, category: 'Estações do Ano', period: 'Início de Junho', phrase: '❄️ “Inverno — no frio, a gripe ronda: vacina e consulta são seu melhor cobertor.”' },
   primavera: { name: 'Primavera', icon: Sprout, category: 'Estações do Ano', period: 'Início de Setembro', phrase: '🌸 “Primavera — flores no ar, alergias também: cuide da sua saúde nesta estação.”' },
@@ -57,60 +57,53 @@ export function getAutomaticTheme(): Theme {
   const month = now.getMonth() + 1; // 1-12
   const day = now.getDate();
 
-  let newTheme: Theme = "default";
+  // Fim de ano / Ano Novo (Dezembro 28 - Janeiro 3)
+  if ((month === 12 && day >= 28) || (month === 1 && day <= 3)) {
+    return "anonovo";
+  }
 
-  // Regra de prioridade: Datas comemorativas/Campanhas têm preferência sobre estações.
+  // Lógica para os outros meses
   switch (month) {
-    case 1: // Janeiro
-      newTheme = "anonovo";
-      break;
     case 2: // Fevereiro
-      newTheme = "carnaval";
-      break;
+      return "carnaval";
     case 4: // Abril
-      newTheme = "pascoa";
-      break;
+      return "pascoa";
     case 9: // Setembro
-      if (day <= 7) {
-        newTheme = "independencia";
-      } else {
-        newTheme = "setembroamarelo";
-      }
+      if (day >= 1 && day <= 7) return "independencia";
+      if (day >= 8 && day <= 30) return "setembroamarelo";
       break;
     case 10: // Outubro
-      if (day <= 27) {
-        newTheme = "outubrorosa";
-      } else {
-        newTheme = "halloween";
-      }
+      if (day >= 1 && day <= 27) return "outubrorosa";
+      if (day >= 28 && day <= 31) return "halloween";
       break;
     case 11: // Novembro
-      newTheme = "novembroazul";
-      break;
+      return "novembroazul";
     case 12: // Dezembro
-      newTheme = "natal";
+      if (day >= 1 && day <= 19) return "verao";
+      if (day >= 20 && day <= 27) return "natal";
       break;
   }
 
-  // Se nenhuma data comemorativa foi encontrada, checa as estações.
-  if (newTheme === "default" && day <= 5) {
+  // Estações no início do mês, se nenhuma data comemorativa for aplicada
+  if (day <= 5) {
     switch (month) {
-      case 3: // Março
-        newTheme = "outono";
-        break;
-      case 6: // Junho
-        newTheme = "inverno";
-        break;
-      case 9: // Setembro - Campanhas têm prioridade
-        if (newTheme === 'default') newTheme = "primavera";
-        break;
-      case 12: // Dezembro - Natal tem prioridade
-        if (newTheme === 'default') newTheme = "verao";
-        break;
+      case 3:
+        return "outono";
+      case 6:
+        return "inverno";
+      case 9: // Primavera (não entra aqui por causa do Setembro Amarelo)
+        break; 
     }
   }
+  
+  // Se não for nenhuma data especial, retorna o tema primavera se for o caso
+  // ou o default
+  if (month === 9 || month === 10 || month === 11) {
+    return 'primavera';
+  }
 
-  return newTheme;
+
+  return "default";
 }
 
 
