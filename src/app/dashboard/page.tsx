@@ -3,12 +3,9 @@
 
 import * as React from 'react';
 import { Card, CardContent } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import Image from "next/image";
-import { MapPin, AlertTriangle } from "lucide-react";
-import { useFormStore } from '@/hooks/useFormStore';
-import { UpdateProfileForm } from '@/components/UpdateProfileForm';
-import { Button } from '@/components/ui/button';
+import { MapPin } from "lucide-react";
 
 const units = [
   { 
@@ -81,7 +78,7 @@ const units = [
     description: "Focada na saúde do trabalhador, a SOU oferece um portfólio completo de serviços em medicina e segurança do trabalho para empresas da região.",
     href: "#", 
     imgSrc: "/sou.png",
-    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.872477312384!2d-45.46197178857434!3d-22.9181150791518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61de9380922f%3A0x5a1f81f1b2067a9d!2sR.%20Maj.%20Jos%C3%A9%20dos%20Santos%20Moreira%2C%20749%20-%20S%C3%A3o%20Benedito%2C%20Pindamonhangaba%20-%20SP%2C%2012402-020!5e0!3m2!1spt-BR!2sbr!4v1700684501258!5m2!1spt-BR!2sbr"
+    mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.872477312384!2d-45.46197178857434!3d-22.9181150791518!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cc61de9380922f%3A0x5a1f81f1b2067a9d!2sR.%20Maj.%20Jos%C3%A9%20dos%20Santos%20Moreira%2C%20749%20-%20S%C3%A3o%20Benedito%C2%A0%2C%20Pindamonhangaba%20-%20SP%2C%2012402-020!5e0!3m2!1spt-BR!2sbr!4v1700684501258!5m2!1spt-BR!2sbr"
   },
   { 
     id: 'farmacia', 
@@ -109,44 +106,9 @@ const units = [
   },
 ];
 
-const UpdateFormPopup = () => {
-  const { isUpdateFormActive } = useFormStore();
-  const [isOpen, setIsOpen] = React.useState(false);
-
-  React.useEffect(() => {
-    const hasBeenShown = localStorage.getItem('updateFormShown');
-    if (isUpdateFormActive && hasBeenShown !== 'true') {
-      setIsOpen(true);
-    }
-  }, [isUpdateFormActive]);
-
-  const handleClose = () => {
-    localStorage.setItem('updateFormShown', 'true');
-    setIsOpen(false);
-  };
-
-  return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <AlertTriangle className="text-amber-500" />
-            Aviso Importante
-          </DialogTitle>
-          <DialogDescription>
-            Por favor, preencha o formulário para manter suas informações cadastrais atualizadas.
-          </DialogDescription>
-        </DialogHeader>
-        <UpdateProfileForm onFormSubmit={handleClose} />
-      </DialogContent>
-    </Dialog>
-  );
-};
-
 export default function DashboardPage() {
   return (
     <div className="flex-1">
-      <UpdateFormPopup />
       <div className="flex items-center gap-2 mb-6">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-6 h-6 text-primary">
           <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
@@ -241,3 +203,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

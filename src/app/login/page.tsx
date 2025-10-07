@@ -1,17 +1,59 @@
 
 'use client';
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from 'next/image';
-import { User, Loader2 } from 'lucide-react';
+import { User, Loader2, AlertTriangle } from 'lucide-react';
 import PixelBlast from "@/components/pixel-blast";
 import { useToast } from "@/hooks/use-toast";
+import { useFormStore } from '@/hooks/useFormStore';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import './PixelBlast.css';
+
+const UpdateRequiredPopup = () => {
+  const { isUpdateFormActive } = useFormStore();
+  const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    // Only show the popup if the form is active AND the user hasn't completed it in this session.
+    const hasCompleted = sessionStorage.getItem('profileUpdated');
+    if (isUpdateFormActive && hasCompleted !== 'true') {
+      setIsOpen(true);
+    }
+  }, [isUpdateFormActive]);
+
+  const handleGoToForm = () => {
+    router.push('/update-profile');
+  };
+
+  return (
+    <Dialog open={isOpen}>
+      <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()} hideCloseButton>
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <AlertTriangle className="text-amber-500" />
+            Atualização Cadastral Necessária
+          </DialogTitle>
+          <DialogDescription>
+            Para continuar, você precisa atualizar suas informações cadastrais. É um processo rápido e importante para mantermos seus dados em dia.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button onClick={handleGoToForm} className="w-full">
+            Ir para o formulário
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
 
 export default function LoginPage() {
   const router = useRouter();
@@ -58,6 +100,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
+       <UpdateRequiredPopup />
       <div style={{ width: '100%', height: '100vh', position: 'fixed', top: 0, left: 0, zIndex: 0 }}>
         <PixelBlast
           variant="circle"
@@ -81,9 +124,6 @@ export default function LoginPage() {
       </div>
       <main className="flex items-center justify-center p-4 z-10 flex-1">
         <div className="relative">
-          
-
-          {/* Badge */}
           <div className="w-full max-w-sm bg-background rounded-3xl shadow-lg border-4 border-border overflow-hidden relative">
             <div className="bg-primary p-6 relative h-[22rem] flex flex-col justify-between">
               <div className="flex justify-start">
@@ -95,7 +135,6 @@ export default function LoginPage() {
                   <User className="w-10 h-10 text-primary-foreground" />
                 </div>
               </div>
-               {/* Empty div for spacing */}
                <div></div>
             </div>
 
@@ -140,3 +179,5 @@ export default function LoginPage() {
     </div>
   );
 }
+
+    

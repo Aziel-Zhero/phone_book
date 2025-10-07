@@ -7,14 +7,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 interface UpdateProfileFormProps {
-    onFormSubmit: () => void;
+    onFormSubmit?: () => void;
 }
 
 export function UpdateProfileForm({ onFormSubmit }: UpdateProfileFormProps) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = React.useState(false);
+  const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,7 +35,10 @@ export function UpdateProfileForm({ onFormSubmit }: UpdateProfileFormProps) {
       title: 'Sucesso!',
       description: 'Seu cadastro foi atualizado.',
     });
-    onFormSubmit();
+    
+    // Mark as completed in the session and redirect back to login
+    sessionStorage.setItem('profileUpdated', 'true');
+    router.push('/login');
   };
 
   return (
@@ -64,9 +69,11 @@ export function UpdateProfileForm({ onFormSubmit }: UpdateProfileFormProps) {
       </div>
       <div className="flex justify-end mt-2">
         <Button type="submit" disabled={isLoading}>
-          {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Salvar Alterações"}
+          {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Salvar e Continuar"}
         </Button>
       </div>
     </form>
   );
 }
+
+    
