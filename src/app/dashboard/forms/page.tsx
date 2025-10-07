@@ -3,22 +3,46 @@
 
 import * as React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useFormStore } from '@/hooks/useFormStore';
-import { FileText } from 'lucide-react';
+import { FileText, CalendarOff, CalendarCheck } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 export default function FormsPage() {
-  const { isUpdateFormActive, toggleForm } = useFormStore();
+  const {
+    fourMonthCycleEnabled,
+    manualCampaignEnabled,
+    manualCampaignEndDate,
+    toggleFourMonthCycle,
+    toggleManualCampaign,
+  } = useFormStore();
 
-  const handleToggle = () => {
-    toggleForm();
+  const handleCycleToggle = () => {
+    toggleFourMonthCycle();
     toast({
       title: "Configuração salva!",
-      description: `O formulário de atualização foi ${!isUpdateFormActive ? 'ativado' : 'desativado'}.`,
+      description: `O ciclo de atualização quadrimestral foi ${!fourMonthCycleEnabled ? 'ativado' : 'desativado'}.`,
     });
   };
+
+  const handleCampaignToggle = () => {
+    toggleManualCampaign();
+    if (!manualCampaignEnabled) {
+      toast({
+        title: "Campanha manual ativada!",
+        description: "O formulário de atualização será exibido para todos por 7 dias.",
+      });
+    } else {
+      toast({
+        title: "Campanha manual desativada.",
+        description: "A solicitação de atualização foi interrompida.",
+      });
+    }
+  };
+  
+  const isFormActive = fourMonthCycleEnabled || manualCampaignEnabled;
 
   return (
     <div className="flex-1">
@@ -31,24 +55,45 @@ export default function FormsPage() {
         <CardHeader>
           <CardTitle>Formulário de Atualização Cadastral</CardTitle>
           <CardDescription>
-            Ative este formulário para solicitar que todos os usuários atualizem suas informações ao acessar o dashboard.
+            Ative para solicitar que usuários atualizem suas informações ao acessar o sistema.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-6">
           <div className="flex items-center space-x-4 rounded-md border p-4">
+            <CalendarCheck className="h-6 w-6 text-primary" />
             <div className="flex-1 space-y-1">
               <p className="text-sm font-medium leading-none">
-                Status do Formulário
+                Ciclo de Atualização Automática (4 meses)
               </p>
               <p className="text-sm text-muted-foreground">
-                {isUpdateFormActive ? 'Ativo. O pop-up será exibido para os usuários.' : 'Inativo. Nenhum pop-up será exibido.'}
+                Se ativo, solicitará a atualização a cada 4 meses.
               </p>
             </div>
             <Switch
-              id="form-toggle"
-              checked={isUpdateFormActive}
-              onCheckedChange={handleToggle}
-              aria-label="Ativar formulário de atualização"
+              id="cycle-toggle"
+              checked={fourMonthCycleEnabled}
+              onCheckedChange={handleCycleToggle}
+              aria-label="Ativar ciclo de atualização quadrimestral"
+            />
+          </div>
+          
+          <div className="flex items-center space-x-4 rounded-md border p-4">
+             <CalendarOff className="h-6 w-6 text-amber-600" />
+            <div className="flex-1 space-y-1">
+              <p className="text-sm font-medium leading-none">
+                Campanha Manual de 1 Semana
+              </p>
+               <p className="text-sm text-muted-foreground">
+                {manualCampaignEnabled && manualCampaignEndDate
+                  ? `Campanha ativa. Termina em: ${format(new Date(manualCampaignEndDate), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}.`
+                  : "Ative para capturar dados por uma semana."}
+              </p>
+            </div>
+            <Switch
+              id="campaign-toggle"
+              checked={manualCampaignEnabled}
+              onCheckedChange={handleCampaignToggle}
+              aria-label="Ativar campanha de uma semana"
             />
           </div>
         </CardContent>

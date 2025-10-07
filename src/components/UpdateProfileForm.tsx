@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { contacts, type Contact } from '@/lib/contacts-data';
+import { useFormStore } from '@/hooks/useFormStore';
 
 const MAX_RAMAIS = 4;
 const MAX_TELEFONES = 2;
@@ -24,6 +25,7 @@ export function UpdateProfileForm() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
+  const { setLastUpdateTimestamp } = useFormStore();
 
   const [selectedSector, setSelectedSector] = React.useState<string>('');
   const [availableNames, setAvailableNames] = React.useState<string[]>([]);
@@ -86,7 +88,6 @@ export function UpdateProfileForm() {
     // Simulating an API call
     await new Promise(resolve => setTimeout(resolve, 1500));
 
-    // In a real scenario, you would collect the data and send it to an API
     const updatedData = {
       contactId: selectedContact?.id,
       ramais: ramais.filter(Boolean).join(' / '),
@@ -95,12 +96,16 @@ export function UpdateProfileForm() {
     console.log('Dados a serem enviados:', updatedData);
 
     setIsLoading(false);
+    
+    // Set the update timestamp for the 4-month cycle logic
+    setLastUpdateTimestamp(new Date().toISOString());
+    // Mark as completed for the current session
+    sessionStorage.setItem('profileUpdated', 'true');
+
     toast({
       title: 'Sucesso!',
       description: 'Seu cadastro foi atualizado. Você será redirecionado para o login.',
     });
-    
-    sessionStorage.setItem('profileUpdated', 'true');
     
     setTimeout(() => {
       router.push('/login');

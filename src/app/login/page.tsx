@@ -16,17 +16,21 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import './PixelBlast.css';
 
 const UpdateRequiredPopup = () => {
-  const { isUpdateFormActive } = useFormStore();
+  const { isFormActive } = useFormStore();
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
-    // Only show the popup if the form is active AND the user hasn't completed it in this session.
+    // This effect runs on the client and checks the form status
+    // isFormActive is now a function that computes the active state
+    const shouldShowPopup = isFormActive();
+    
     const hasCompleted = sessionStorage.getItem('profileUpdated');
-    if (isUpdateFormActive && hasCompleted !== 'true') {
+    
+    if (shouldShowPopup && hasCompleted !== 'true') {
       setIsOpen(true);
     }
-  }, [isUpdateFormActive]);
+  }, [isFormActive]);
 
   const handleGoToForm = () => {
     router.push('/update-profile');
@@ -179,5 +183,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    
