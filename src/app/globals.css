@@ -146,25 +146,25 @@
   }
 
   .theme-carnaval {
-    --background: 310 30% 95%;
-    --foreground: 280 100% 20%;
+    --background: 50 100% 97%;
+    --foreground: 270 60% 30%;
     --card: 0 0% 100%;
-    --card-foreground: 280 100% 20%;
+    --card-foreground: 270 60% 30%;
     --popover: 0 0% 100%;
-    --popover-foreground: 280 100% 20%;
-    --primary: 320 80% 55%; /* rosa choque */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 140 70% 45%; /* verde */
+    --popover-foreground: 270 60% 30%;
+    --primary: 50 95% 58%;     /* Amarelo Ouro */
+    --primary-foreground: 50 95% 15%;
+    --secondary: 270 70% 60%;  /* Roxo Vibrante */
     --secondary-foreground: 0 0% 100%;
-    --muted: 310 30% 90%;
+    --muted: 310 30% 92%;
     --muted-foreground: 310 20% 40%;
-    --accent: 50 100% 55%;    /* amarelo */
-    --accent-foreground: 280 100% 20%;
-    --destructive: 0 90% 60%;
+    --accent: 140 60% 50%;     /* Verde Limão */
+    --accent-foreground: 140 60% 15%;
+    --destructive: 0 85% 55%; /* Vermelho */
     --destructive-foreground: 0 0% 100%;
-    --border: 310 30% 85%;
-    --input: 310 30% 90%;
-    --ring: 320 80% 55%;
+    --border: 270 30% 85%;
+    --input: 270 30% 92%;
+    --ring: 270 70% 60%;
   }
 
   .theme-pascoa {
@@ -320,39 +320,6 @@
     --input: 145 10% 25%;
     --ring: 151 70% 36%;
   }
-
-  .theme-protanopia,
-  .theme-deuteranopia {
-    --background: 225 30% 95%;
-    --foreground: 225 30% 10%;
-    --primary: 220 85% 45%; /* Azul Forte */
-    --primary-foreground: 210 100% 98%;
-    --secondary: 50 95% 50%; /* Amarelo */
-    --secondary-foreground: 50 100% 10%;
-    --accent: 215 90% 55%; /* Azul Médio */
-    --accent-foreground: 210 100% 98%;
-    --card: 225 30% 98%;
-    --card-foreground: 225 30% 10%;
-    --border: 225 30% 85%;
-    --input: 225 30% 88%;
-    --ring: 220 85% 45%;
-  }
-
-  .theme-tritanopia {
-    --background: 350 30% 95%;
-    --foreground: 350 50% 10%;
-    --primary: 0 80% 50%; /* Vermelho Vivo */
-    --primary-foreground: 0 100% 98%;
-    --secondary: 170 60% 40%; /* Ciano/Turquesa */
-    --secondary-foreground: 170 100% 95%;
-    --accent: 355 85% 55%; /* Vermelho Claro */
-    --accent-foreground: 0 100% 98%;
-    --card: 350 30% 98%;
-    --card-foreground: 350 50% 10%;
-    --border: 350 30% 85%;
-    --input: 350 30% 88%;
-    --ring: 0 80% 50%;
-  }
 }
 
 @layer base {
@@ -364,5 +331,3 @@
     font-family: 'Inter', sans-serif;
   }
 }
-
-    
