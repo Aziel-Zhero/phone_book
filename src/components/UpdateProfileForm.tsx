@@ -8,15 +8,76 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { contacts, type Contact } from '@/lib/contacts-data';
 
-interface UpdateProfileFormProps {
-    onFormSubmit?: () => void;
-}
+const MAX_RAMAIS = 4;
+const MAX_TELEFONES = 2;
 
-export function UpdateProfileForm({ onFormSubmit }: UpdateProfileFormProps) {
+export function UpdateProfileForm() {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = React.useState(false);
   const router = useRouter();
+
+  const [selectedSector, setSelectedSector] = React.useState<string>('');
+  const [availableNames, setAvailableNames] = React.useState<string[]>([]);
+  const [selectedContact, setSelectedContact] = React.useState<Contact | null>(null);
+
+  const [ramais, setRamais] = React.useState<string[]>(Array(MAX_RAMAIS).fill(''));
+  const [telefones, setTelefones] = React.useState<string[]>(Array(MAX_TELEFONES).fill(''));
+
+  const uniqueSectors = React.useMemo(() => {
+    const sectors = new Set(contacts.map(c => c.setor));
+    return Array.from(sectors).sort();
+  }, []);
+
+  const handleSectorChange = (sector: string) => {
+    setSelectedSector(sector);
+    setSelectedContact(null);
+    setRamais(Array(MAX_RAMAIS).fill(''));
+    setTelefones(Array(MAX_TELEFONES).fill(''));
+    const names = contacts.filter(c => c.setor === sector).map(c => c.nome);
+    setAvailableNames(names);
+  };
+
+  const handleNameChange = (name: string) => {
+    const contact = contacts.find(c => c.nome === name && c.setor === selectedSector) || null;
+    setSelectedContact(contact);
+
+    if (contact) {
+      const existingRamais = contact.ramal.split('/').map(r => r.trim()).filter(Boolean);
+      const newRamais = Array(MAX_RAMAIS).fill('');
+      existingRamais.forEach((ramal, i) => {
+        if (i < MAX_RAMAIS) newRamais[i] = ramal;
+      });
+      setRamais(newRamais);
+
+      const existingTelefones = contact.telefone.split('/').map(t => t.trim()).filter(Boolean);
+      const newTelefones = Array(MAX_TELEFONES).fill('');
+      existingTelefones.forEach((tel, i) => {
+        if (i < MAX_TELEFONES) newTelefones[i] = tel;
+      });
+      setTelefones(newTelefones);
+    }
+  };
+
+  const handleRamalChange = (index: number, value: string) => {
+    const newRamais = [...ramais];
+    newRamais[index] = value;
+    setRamais(newRamais);
+  };
+
+  const handleTelefoneChange = (index: number, value: string) => {
+    const newTelefones = [...telefones];
+    newTelefones[index] = value;
+    setTelefones(newTelefones);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,55 +86,99 @@ export function UpdateProfileForm({ onFormSubmit }: UpdateProfileFormProps) {
     // Simulating an API call
     await new Promise(resolve => setTimeout(resolve, 1500));
 
-    // In a real scenario, you would get form data and send it to an API
-    // const formData = new FormData(e.target as HTMLFormElement);
-    // const data = Object.fromEntries(formData.entries());
-    // console.log(data);
+    // In a real scenario, you would collect the data and send it to an API
+    const updatedData = {
+      contactId: selectedContact?.id,
+      ramais: ramais.filter(Boolean).join(' / '),
+      telefones: telefones.filter(Boolean).join(' / '),
+    };
+    console.log('Dados a serem enviados:', updatedData);
 
     setIsLoading(false);
     toast({
       title: 'Sucesso!',
-      description: 'Seu cadastro foi atualizado.',
+      description: 'Seu cadastro foi atualizado. Você será redirecionado para o login.',
     });
     
-    // Mark as completed in the session and redirect back to login
     sessionStorage.setItem('profileUpdated', 'true');
-    router.push('/login');
+    
+    setTimeout(() => {
+      router.push('/login');
+    }, 2000);
   };
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4 py-4">
-      <div className="grid grid-cols-4 items-center gap-4">
-        <Label htmlFor="nome" className="text-right">
-          Nome
-        </Label>
-        <Input id="nome" defaultValue="Nome do Usuário" className="col-span-3" required />
+    <form onSubmit={handleSubmit} className="space-y-6 py-4">
+      <div className="grid grid-cols-1 gap-4">
+        <div className="space-y-2">
+            <Label htmlFor="setor">Setor</Label>
+            <Select onValueChange={handleSectorChange} value={selectedSector}>
+              <SelectTrigger id="setor">
+                <SelectValue placeholder="Selecione seu setor" />
+              </SelectTrigger>
+              <SelectContent>
+                {uniqueSectors.map(sector => (
+                  <SelectItem key={sector} value={sector}>{sector}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+        </div>
+
+        {selectedSector && (
+          <div className="space-y-2">
+            <Label htmlFor="nome">Nome</Label>
+            <Select onValueChange={handleNameChange} disabled={!availableNames.length}>
+              <SelectTrigger id="nome">
+                <SelectValue placeholder="Selecione seu nome" />
+              </SelectTrigger>
+              <SelectContent>
+                {availableNames.map(name => (
+                  <SelectItem key={name} value={name}>{name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
       </div>
-      <div className="grid grid-cols-4 items-center gap-4">
-        <Label htmlFor="setor" className="text-right">
-          Setor
-        </Label>
-        <Input id="setor" defaultValue="Tecnologia da Informação" className="col-span-3" required />
-      </div>
-      <div className="grid grid-cols-4 items-center gap-4">
-        <Label htmlFor="ramal" className="text-right">
-          Ramal
-        </Label>
-        <Input id="ramal" defaultValue="1234" className="col-span-3" />
-      </div>
-       <div className="grid grid-cols-4 items-center gap-4">
-        <Label htmlFor="telefone" className="text-right">
-          Telefone
-        </Label>
-        <Input id="telefone" type="tel" defaultValue="(12) 99999-8888" className="col-span-3" />
-      </div>
-      <div className="flex justify-end mt-2">
-        <Button type="submit" disabled={isLoading}>
+
+      {selectedContact && (
+        <div className="space-y-6 border-t pt-6">
+          <div className="space-y-4">
+            <Label>Ramais (até {MAX_RAMAIS})</Label>
+            <div className="grid grid-cols-2 gap-4">
+              {ramais.map((ramal, i) => (
+                <Input
+                  key={`ramal-${i}`}
+                  id={`ramal-${i}`}
+                  placeholder={`Ramal ${i + 1}`}
+                  value={ramal}
+                  onChange={e => handleRamalChange(i, e.target.value)}
+                />
+              ))}
+            </div>
+          </div>
+          <div className="space-y-4">
+            <Label>Telefones (até {MAX_TELEFONES})</Label>
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {telefones.map((tel, i) => (
+                <Input
+                  key={`telefone-${i}`}
+                  id={`telefone-${i}`}
+                  placeholder={`Telefone ${i + 1}`}
+                  value={tel}
+                  onChange={e => handleTelefoneChange(i, e.target.value)}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      
+      <div className="flex justify-end mt-6">
+        <Button type="submit" disabled={isLoading || !selectedContact}>
           {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Salvar e Continuar"}
         </Button>
       </div>
     </form>
   );
 }
-
-    
