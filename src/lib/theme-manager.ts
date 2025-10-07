@@ -18,6 +18,7 @@ import {
   Shield,
   Heart,
   Eye,
+  Ribbon,
 } from 'lucide-react';
 import { type Theme } from "@/hooks/useTheme";
 
@@ -40,6 +41,7 @@ export const themeDisplayNames: Record<Theme, ThemeInfo> = {
   pascoa: { name: 'Páscoa', icon: Egg, category: 'Datas Comemorativas', period: 'Abril', phrase: '🐇 “Páscoa — chocolate é bom, mas glicemia controlada é melhor: cuide-se nesta data.”' },
   independencia: { name: 'Independência', icon: Landmark, category: 'Datas Comemorativas', period: 'Setembro', phrase: '⚔️ “Independência — é ter saúde para viver bem: marque sua consulta e liberte-se das filas.”' },
   novembroazul: { name: 'Novembro Azul', icon: Shield, category: 'Campanhas', period: 'Novembro', phrase: '👨🏻‍🦳 Novembro Azul — azul não é só cor de camisa, é lembrete de que prevenir o câncer de próstata salva vidas.'},
+  setembroamarelo: { name: 'Setembro Amarelo', icon: Ribbon, category: 'Campanhas', period: 'Setembro', phrase: '💛 “Setembro Amarelo — sua vida importa. Falar é a melhor solução.”' },
   verao: { name: 'Verão', icon: Sun, category: 'Estações do Ano', period: 'Início de Dezembro', phrase: '🏖️ “Verão — sol forte pede protetor solar, e sua saúde pede prevenção.”' },
   outono: { name: 'Outono', icon: Leaf, category: 'Estações do Ano', period: 'Início de Março', phrase: '🍃 “Outono — folhas caem, mas sua saúde não pode cair: aproveite e cuide-se.”' },
   inverno: { name: 'Inverno', icon: Snowflake, category: 'Estações do Ano', period: 'Início de Junho', phrase: '❄️ “Inverno — no frio, a gripe ronda: vacina e consulta são seu melhor cobertor.”' },
@@ -69,7 +71,11 @@ export function getAutomaticTheme(): Theme {
       newTheme = "pascoa";
       break;
     case 9: // Setembro
-      newTheme = "independencia";
+      if (day <= 7) {
+        newTheme = "independencia";
+      } else {
+        newTheme = "setembroamarelo";
+      }
       break;
     case 10: // Outubro
       if (day <= 27) {
@@ -95,11 +101,11 @@ export function getAutomaticTheme(): Theme {
       case 6: // Junho
         newTheme = "inverno";
         break;
-      case 9: // Setembro - Independência tem prioridade, mas caso mude
-        newTheme = "primavera";
+      case 9: // Setembro - Campanhas têm prioridade
+        if (newTheme === 'default') newTheme = "primavera";
         break;
-      case 12: // Dezembro - Natal tem prioridade, mas caso mude
-        newTheme = "verao";
+      case 12: // Dezembro - Natal tem prioridade
+        if (newTheme === 'default') newTheme = "verao";
         break;
     }
   }

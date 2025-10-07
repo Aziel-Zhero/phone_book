@@ -152,15 +152,15 @@
     --card-foreground: 270 60% 30%;
     --popover: 0 0% 100%;
     --popover-foreground: 270 60% 30%;
-    --primary: 50 95% 58%;     /* Amarelo Ouro */
+    --primary: 50 95% 58%;
     --primary-foreground: 50 95% 15%;
-    --secondary: 270 70% 60%;  /* Roxo Vibrante */
+    --secondary: 270 70% 60%;
     --secondary-foreground: 0 0% 100%;
     --muted: 310 30% 92%;
     --muted-foreground: 310 20% 40%;
-    --accent: 140 60% 50%;     /* Verde Limão */
+    --accent: 140 60% 50%;
     --accent-foreground: 140 60% 15%;
-    --destructive: 0 85% 55%; /* Vermelho */
+    --destructive: 0 85% 55%;
     --destructive-foreground: 0 0% 100%;
     --border: 270 30% 85%;
     --input: 270 30% 92%;
@@ -299,6 +299,28 @@
     --ring: 210 90% 50%;
   }
 
+  .theme-setembroamarelo {
+    --background: 50 100% 95%;
+    --foreground: 45 100% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 45 100% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 45 100% 10%;
+    --primary: 50 100% 50%; /* Amarelo */
+    --primary-foreground: 45 100% 10%;
+    --secondary: 0 0% 20%; /* Cinza escuro */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 50 100% 90%;
+    --muted-foreground: 50 20% 40%;
+    --accent: 0 0% 40%; /* Cinza médio */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 50 100% 85%;
+    --input: 50 100% 90%;
+    --ring: 50 100% 50%;
+  }
+
   .dark {
     --background: 151 100% 10%;
     --foreground: 145 25% 90%;
@@ -320,6 +342,10 @@
     --input: 145 10% 25%;
     --ring: 151 70% 36%;
   }
+  
+  .theme-protanopia, .theme-deuteranopia, .theme-tritanopia, .theme-custom-accessible {
+    /* These themes are applied via JS in ThemeProvider, not here directly */
+  }
 }
 
 @layer base {
@@ -331,3 +357,5 @@
     font-family: 'Inter', sans-serif;
   }
 }
+
+    

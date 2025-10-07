@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 
-export type Theme = 'default' | 'natal' | 'halloween' | 'verao' | 'anonovo' | 'carnaval' | 'pascoa' | 'independencia' | 'outono' | 'inverno' | 'primavera' | 'novembroazul' | 'outubrorosa' | 'protanopia' | 'deuteranopia' | 'tritanopia';
+export type Theme = 'default' | 'natal' | 'halloween' | 'verao' | 'anonovo' | 'carnaval' | 'pascoa' | 'independencia' | 'outono' | 'inverno' | 'primavera' | 'novembroazul' | 'outubrorosa' | 'setembroamarelo' | 'protanopia' | 'deuteranopia' | 'tritanopia';
 
 export type AccessibilityTheme = {
   type: 'protanopia' | 'deuteranopia' | 'tritanopia' | 'custom' | 'none';
@@ -23,10 +23,13 @@ export const useTheme = create<ThemeStore>()(
       accessibilityTheme: { type: 'none', colors: [] },
       setTheme: (theme) => set({ 
         theme,
-        accessibilityTheme: { type: 'none', colors: [] } // Reset accessibility when a seasonal theme is set
+        // Do not reset accessibility theme here, so it can persist across seasonal theme changes
       }),
       setAccessibilityTheme: (accessibilityTheme) => set({ accessibilityTheme }),
-      clearAccessibilityTheme: () => set({ accessibilityTheme: { type: 'none', colors: [] } }),
+      clearAccessibilityTheme: () => set((state) => ({ 
+        ...state,
+        accessibilityTheme: { type: 'none', colors: [] } 
+      })),
     }),
     {
       name: 'theme-storage',

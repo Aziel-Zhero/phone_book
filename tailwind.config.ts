@@ -9,7 +9,7 @@ export default {
   ],
   safelist: [
     {
-      pattern: /theme-(default|natal|halloween|verao|anonovo|carnaval|pascoa|independencia|outono|inverno|primavera|novembroazul)/,
+      pattern: /theme-(default|natal|halloween|verao|anonovo|carnaval|pascoa|independencia|outono|inverno|primavera|novembroazul|setembroamarelo|outubrorosa)/,
     },
   ],
   theme: {
@@ -93,3 +93,5 @@ export default {
   },
   plugins: [require('tailwindcss-animate')],
 } satisfies Config;
+
+    
