@@ -7,10 +7,21 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Calendar } from 'lucide-react'
 
 export function ThemeSwitcher() {
-  const { theme, setTheme } = useTheme()
+  const { theme, setTheme, accessibilityTheme, clearAccessibilityTheme } = useTheme()
+
+  const handleThemeChange = (newTheme: Theme) => {
+    // If an accessibility theme is active, clear it first.
+    if (accessibilityTheme.type !== 'none') {
+      clearAccessibilityTheme();
+    }
+    setTheme(newTheme);
+  }
+
+  const activeTheme = accessibilityTheme.type !== 'none' ? accessibilityTheme.type : theme;
 
   const groupedThemes = (Object.entries(themeDisplayNames) as [Theme, ThemeInfo][]).reduce(
     (acc, [themeKey, themeInfo]) => {
+       if (themeInfo.category === 'Acessibilidade') return acc; // Don't show accessibility themes here
       const { category } = themeInfo
       if (!acc[category]) {
         acc[category] = []
@@ -18,10 +29,10 @@ export function ThemeSwitcher() {
       acc[category].push({ key: themeKey, ...themeInfo })
       return acc
     },
-    {} as Record<ThemeInfo['category'], (ThemeInfo & { key: Theme })[]>
+    {} as Record<Exclude<ThemeInfo['category'], 'Acessibilidade'>, (ThemeInfo & { key: Theme })[]>
   )
 
-  const categoryOrder: ThemeInfo['category'][] = ['Padrão', 'Campanhas', 'Datas Comemorativas', 'Estações do Ano'];
+  const categoryOrder: Exclude<ThemeInfo['category'], 'Acessibilidade'>[] = ['Padrão', 'Campanhas', 'Datas Comemorativas', 'Estações do Ano'];
 
   return (
     <div className="space-y-8">
@@ -32,11 +43,11 @@ export function ThemeSwitcher() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {groupedThemes[category]?.map((t) => {
                 const Icon = t.icon
-                const isActive = theme === t.key
+                const isActive = activeTheme === t.key
                 return (
                   <Card
                     key={t.key}
-                    onClick={() => setTheme(t.key)}
+                    onClick={() => handleThemeChange(t.key)}
                     className={cn(
                       'cursor-pointer transition-all duration-200 hover:shadow-lg',
                       'bg-card/80 backdrop-blur-sm border-2',
@@ -65,3 +76,5 @@ export function ThemeSwitcher() {
     </div>
   )
 }
+
+    
