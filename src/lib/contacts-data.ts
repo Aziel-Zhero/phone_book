@@ -14,102 +14,102 @@ export type Contact = {
 export const contacts: Contact[] = [
     {
         "id": 1,
-        "nome": "João da Silva",
-        "setor": "Vendas",
-        "ramal": "1234",
-        "telefone": "(12) 3333-1111",
-        "email": "joao.silva@unimed.com.br",
-        "observacoes": "Gerente de Contas Chave",
-        "cargo": "Gerente de Contas"
+        "nome": "Aziel Asaffe",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2001",
+        "telefone": "",
+        "email": "aziel.asaffe@unimed.example.com",
+        "observacoes": "Desenvolvimento de Sistemas",
+        "cargo": "Desenvolvedor"
     },
     {
         "id": 2,
-        "nome": "Maria Oliveira",
-        "setor": "Marketing",
-        "ramal": "1235",
+        "nome": "Danilo Brito",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2002",
         "telefone": "",
-        "email": "maria.oliveira@unimed.com.br",
-        "observacoes": "Especialista em Mídias Sociais",
-        "cargo": "Especialista em Mídias"
+        "email": "danilo.brito@unimed.example.com",
+        "observacoes": "Análise de Negócios e Requisitos",
+        "cargo": "Analista de Negocio"
     },
     {
         "id": 3,
-        "nome": "Carlos Pereira",
-        "setor": "Desenvolvimento",
-        "ramal": "1236 / 1237 / 1238 / 1239",
-        "telefone": "(12) 3333-2222 / (12) 3333-2223",
-        "email": "carlos.pereira@unimed.com.br",
-        "observacoes": "Desenvolvedor Full Stack Sênior",
-        "cargo": "Desenvolvedor Sênior"
+        "nome": "Edmilson Braz",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2003",
+        "telefone": "",
+        "email": "edmilson.braz@unimed.example.com",
+        "observacoes": "Coordenação da equipe de TI",
+        "cargo": "Coordenador de TI"
     },
     {
         "id": 4,
-        "nome": "Ana Costa",
-        "setor": "Recursos Humanos",
-        "ramal": "1240",
+        "nome": "Mirian Barros",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2004",
         "telefone": "",
-        "email": "ana.costa@unimed.com.br",
-        "observacoes": "Gerente de RH",
-        "cargo": "Gerente de RH"
+        "email": "mirian.barros@unimed.example.com",
+        "observacoes": "Análise de Negócios e Requisitos",
+        "cargo": "Analista de Negocio"
     },
     {
         "id": 5,
-        "nome": "Pedro Santos",
-        "setor": "Design",
-        "ramal": "1241",
-        "telefone": "(12) 3333-4444",
-        "email": "pedro.santos@unimed.com.br",
-        "observacoes": "UI/UX Designer",
-        "cargo": "UI/UX Designer"
+        "nome": "Naomi",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2005",
+        "telefone": "",
+        "email": "naomi@unimed.example.com",
+        "observacoes": "Desenvolvimento de Sistemas",
+        "cargo": "Desenvolvedor"
     },
     {
         "id": 6,
-        "nome": "Juliana Ferreira",
-        "setor": "Financeiro",
-        "ramal": "1245",
+        "nome": "Guilherme Massarent",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2006",
         "telefone": "",
-        "email": "juliana.ferreira@unimed.com.br",
-        "observacoes": "Analista Financeiro",
-        "cargo": "Analista Financeiro"
+        "email": "guilherme.massarent@unimed.example.com",
+        "observacoes": "Gerenciamento de Infraestrutura",
+        "cargo": "Infraestrutura"
     },
     {
         "id": 7,
-        "nome": "Lucas Gomes",
-        "setor": "Suporte Técnico",
-        "ramal": "1242 / 1243",
+        "nome": "Caio Humberto",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2007",
         "telefone": "",
-        "email": "lucas.gomes@unimed.com.br",
-        "observacoes": "Atendimento Nível 2",
-        "cargo": "Suporte Nível 2"
+        "email": "caio.humberto@unimed.example.com",
+        "observacoes": "Gerenciamento de Infraestrutura",
+        "cargo": "Infraestrutura"
     },
     {
         "id": 8,
-        "nome": "Beatriz Lima",
-        "setor": "Projetos",
-        "ramal": "1246",
+        "nome": "Adriano Silverio",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2008",
         "telefone": "",
-        "email": "beatriz.lima@unimed.com.br",
-        "observacoes": "Gerente de Projetos",
-        "cargo": "Gerente de Projetos"
+        "email": "adriano.silverio@unimed.example.com",
+        "observacoes": "Gerenciamento de Infraestrutura",
+        "cargo": "Infraestrutura"
     },
     {
         "id": 9,
-        "nome": "Fernando Almeida",
-        "setor": "Infraestrutura",
-        "ramal": "1247",
+        "nome": "Elivelton",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2009",
         "telefone": "",
-        "email": "fernando.almeida@unimed.com.br",
-        "observacoes": "Engenheiro de Redes",
-        "cargo": "Engenheiro de Redes"
+        "email": "elivelton@unimed.example.com",
+        "observacoes": "Análise de Sistemas",
+        "cargo": "Analista"
     },
     {
         "id": 10,
-        "nome": "Camila Martins",
-        "setor": "Marketing",
-        "ramal": "1244",
+        "nome": "Evertom",
+        "setor": "Tecnologia da Informação",
+        "ramal": "2010",
         "telefone": "",
-        "email": "camila.martins@unimed.com.br",
-        "observacoes": "Especialista em SEO",
-        "cargo": "Especialista em SEO"
+        "email": "evertom@unimed.example.com",
+        "observacoes": "Gerenciamento de Infraestrutura",
+        "cargo": "Infraestrutura"
     }
 ];
