@@ -146,24 +146,24 @@
   }
 
   .theme-carnaval {
-    --background: 50 100% 97%;
-    --foreground: 270 60% 30%;
+    --background: 10 80% 95%;
+    --foreground: 0 60% 30%;
     --card: 0 0% 100%;
-    --card-foreground: 270 60% 30%;
+    --card-foreground: 0 60% 30%;
     --popover: 0 0% 100%;
-    --popover-foreground: 270 60% 30%;
-    --primary: 50 95% 58%;
-    --primary-foreground: 50 95% 15%;
-    --secondary: 270 70% 60%;
+    --popover-foreground: 0 60% 30%;
+    --primary: 0 85% 55%; /* Vermelho */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 70% 60%; /* Roxo */
     --secondary-foreground: 0 0% 100%;
     --muted: 310 30% 92%;
     --muted-foreground: 310 20% 40%;
-    --accent: 140 60% 50%;
-    --accent-foreground: 140 60% 15%;
+    --accent: 50 95% 58%; /* Amarelo */
+    --accent-foreground: 50 95% 15%;
     --destructive: 0 85% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 270 30% 85%;
-    --input: 270 30% 92%;
+    --border: 10 30% 85%;
+    --input: 10 30% 92%;
     --ring: 270 70% 60%;
   }
 
