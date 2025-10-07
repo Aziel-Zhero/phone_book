@@ -31,12 +31,12 @@ export default function FormsPage() {
     toggleManualCampaign();
     if (!manualCampaignEnabled) {
       toast({
-        title: "Campanha manual ativada!",
+        title: "Ciclo de atualização de 1 semana ativado!",
         description: "O formulário de atualização será exibido para todos por 7 dias.",
       });
     } else {
       toast({
-        title: "Campanha manual desativada.",
+        title: "Ciclo de atualização desativado.",
         description: "A solicitação de atualização foi interrompida.",
       });
     }
@@ -81,11 +81,11 @@ export default function FormsPage() {
              <CalendarOff className="h-6 w-6 text-amber-600" />
             <div className="flex-1 space-y-1">
               <p className="text-sm font-medium leading-none">
-                Campanha Manual de 1 Semana
+                Ciclo de Atualização de 1 Semana
               </p>
                <p className="text-sm text-muted-foreground">
                 {manualCampaignEnabled && manualCampaignEndDate
-                  ? `Campanha ativa. Termina em: ${format(new Date(manualCampaignEndDate), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}.`
+                  ? `Ciclo de atualização ativo. Termina em: ${format(new Date(manualCampaignEndDate), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}.`
                   : "Ative para capturar dados por uma semana."}
               </p>
             </div>
@@ -93,7 +93,7 @@ export default function FormsPage() {
               id="campaign-toggle"
               checked={manualCampaignEnabled}
               onCheckedChange={handleCampaignToggle}
-              aria-label="Ativar campanha de uma semana"
+              aria-label="Ativar ciclo de atualização de uma semana"
             />
           </div>
         </CardContent>
