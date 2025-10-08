@@ -14,9 +14,33 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { BookUser } from 'lucide-react';
+import { BookUser, RefreshCw } from 'lucide-react';
+import { useToast } from "@/hooks/use-toast";
 
 export default function CreateUserPage() {
+  const { toast } = useToast();
+  const [password, setPassword] = React.useState('');
+
+  const generatePassword = () => {
+    const chars = '0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=';
+    let newPassword = 'Uni';
+    for (let i = 0; i < 6; i++) {
+      newPassword += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    setPassword(newPassword);
+  };
+
+  React.useEffect(() => {
+    generatePassword();
+  }, []);
+
+  const handleCopyToClipboard = () => {
+    navigator.clipboard.writeText(password);
+    toast({
+      title: "Senha copiada!",
+      description: "A senha foi copiada para a área de transferência.",
+    });
+  }
 
   return (
     <div className="flex-1">
@@ -52,10 +76,36 @@ export default function CreateUserPage() {
                     <SelectItem value="Cooperado">Cooperado</SelectItem>
                     <SelectItem value="Ramais Diversos">Ramais Diversos</SelectItem>
                     <SelectItem value="Outros Médicos">Outros Médicos</SelectItem>
-                     <SelectItem value="Tecnologia da Informação">Tecnologia da Informação</SelectItem>
+                    <SelectItem value="Tecnologia da Informação">Tecnologia da Informação</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
+
+               <div className="space-y-2">
+                <Label htmlFor="grupo">Grupo</Label>
+                <Select name="grupo" required>
+                  <SelectTrigger id="grupo">
+                    <SelectValue placeholder="Selecione o grupo" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="admin">Administradores</SelectItem>
+                    <SelectItem value="medicos">Médicos</SelectItem>
+                    <SelectItem value="atendimento">Atendimento</SelectItem>
+                    <SelectItem value="financeiro">Financeiro</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+               <div className="space-y-2">
+                <Label htmlFor="password">Senha</Label>
+                <div className="flex items-center gap-2">
+                  <Input id="password" name="password" value={password} readOnly onClick={handleCopyToClipboard} className="cursor-pointer" />
+                  <Button type="button" variant="outline" size="icon" onClick={generatePassword}>
+                    <RefreshCw className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+
 
               <div className="space-y-2">
                 <Label htmlFor="ramal1">Ramal 1</Label>
