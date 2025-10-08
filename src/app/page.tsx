@@ -29,16 +29,16 @@ const nodeTypes = {
 };
 
 const nodePositions: { [key: number]: { x: number; y: number } } = {
-  1: { x: 350, y: -200 },   // Joao
-  2: { x: -50, y: -200 },  // Maria
-  3: { x: -350, y: -100 }, // Carlos
-  4: { x: -400, y: 100 },   // Ana
-  5: { x: -350, y: 300 },   // Pedro
-  6: { x: -50, y: 400 },    // Juliana
-  7: { x: 350, y: 400 },    // Lucas
-  8: { x: 650, y: 300 },    // Beatriz
-  9: { x: 700, y: 100 },   // Fernando
-  10: { x: 650, y: -100 },  // Camila
+  1: { x: 350, y: -200 },   // Aziel Asaffe
+  2: { x: -50, y: -200 },  // Danilo Brito
+  3: { x: -350, y: -100 }, // Edmilson Braz
+  4: { x: -400, y: 100 },   // Mirian Barros
+  5: { x: -350, y: 300 },   // Naomi
+  6: { x: -50, y: 400 },    // Guilherme Massarent
+  7: { x: 350, y: 400 },    // Caio Humberto
+  8: { x: 650, y: 300 },    // Adriano Silverio
+  9: { x: 700, y: 100 },   // Elivelton
+  10: { x: 650, y: -100 },  // Evertom
 };
 
 
@@ -101,7 +101,7 @@ export default function Home() {
                 <AlertDialogFooter>
                    <AlertDialogCancel>Fechar</AlertDialogCancel>
                    <AlertDialogAction asChild>
-                    <a href="https://glpi.unimedpinda.com.br" target="_blank" rel="noopener noreferrer">
+                    <a href="http://192.168.30.234/glpi/index.php?noAUTO=1" target="_blank" rel="noopener noreferrer">
                       Ir para o GLPI
                     </a>
                   </AlertDialogAction>

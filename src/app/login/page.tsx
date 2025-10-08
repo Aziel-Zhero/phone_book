@@ -165,7 +165,7 @@ export default function LoginPage() {
               </form>
 
               <div className="mt-4 text-center">
-                <Link href="https://glpi.unimedpinda.com.br" target="_blank" rel="noopener noreferrer"
+                <Link href="http://192.168.30.234/glpi/index.php?noAUTO=1" target="_blank" rel="noopener noreferrer"
                   className="text-xs text-primary hover:underline">
                   Esqueceu a senha?
                 </Link>
