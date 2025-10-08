@@ -300,25 +300,25 @@
   }
 
   .theme-setembroamarelo {
-    --background: 50 100% 95%;
-    --foreground: 45 100% 10%;
+    --background: 50 30% 95%;
+    --foreground: 45 100% 20%;
     --card: 0 0% 100%;
-    --card-foreground: 45 100% 10%;
+    --card-foreground: 45 100% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 45 100% 10%;
-    --primary: 50 100% 50%; /* Amarelo */
-    --primary-foreground: 45 100% 10%;
-    --secondary: 0 0% 20%; /* Cinza escuro */
-    --secondary-foreground: 0 0% 98%;
-    --muted: 50 100% 90%;
+    --popover-foreground: 45 100% 20%;
+    --primary: 50 90% 55%; /* amarelo vibrante */
+    --primary-foreground: 45 100% 15%;
+    --secondary: 210 70% 45%; /* azul */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 50 30% 90%;
     --muted-foreground: 50 20% 40%;
-    --accent: 0 0% 40%; /* Cinza médio */
-    --accent-foreground: 0 0% 98%;
+    --accent: 210 80% 60%; /* azul mais claro */
+    --accent-foreground: 215 100% 15%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 50 100% 85%;
-    --input: 50 100% 90%;
-    --ring: 50 100% 50%;
+    --border: 50 30% 85%;
+    --input: 50 30% 90%;
+    --ring: 50 90% 55%;
   }
 
   .dark {
