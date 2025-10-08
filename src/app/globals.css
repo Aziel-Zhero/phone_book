@@ -300,24 +300,24 @@
   }
 
   .theme-setembroamarelo {
-    --background: 50 80% 95%;
-    --foreground: 45 100% 15%;
+    --background: 10 80% 95%;
+    --foreground: 0 60% 30%;
     --card: 0 0% 100%;
-    --card-foreground: 45 100% 15%;
+    --card-foreground: 0 60% 30%;
     --popover: 0 0% 100%;
-    --popover-foreground: 45 100% 15%;
+    --popover-foreground: 0 60% 30%;
     --primary: 50 100% 55%;
     --primary-foreground: 45 100% 10%;
-    --secondary: 45 80% 45%;
-    --secondary-foreground: 50 90% 95%;
-    --muted: 50 30% 90%;
-    --muted-foreground: 50 20% 40%;
-    --accent: 50 90% 60%;
-    --accent-foreground: 45 100% 10%;
-    --destructive: 0 90% 60%;
+    --secondary: 270 70% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 310 30% 92%;
+    --muted-foreground: 310 20% 40%;
+    --accent: 50 95% 58%;
+    --accent-foreground: 50 95% 15%;
+    --destructive: 0 85% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 50 30% 85%;
-    --input: 50 30% 90%;
+    --border: 10 30% 85%;
+    --input: 10 30% 92%;
     --ring: 50 100% 55%;
   }
 
