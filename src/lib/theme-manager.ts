@@ -35,6 +35,7 @@ export const themeDisplayNames: Record<Theme, ThemeInfo> = {
   default: { name: 'Padrão', icon: Palmtree, category: 'Padrão', period: 'Padrão do sistema', phrase: '❤️ Sua saúde em primeiro lugar, sempre.' },
   natal: { name: 'Natal', icon: Snowflake, category: 'Datas Comemorativas', period: '20/12 a 27/12', phrase: '🎁 “Natal — o melhor presente é saúde: faça seu check-up antes da ceia.”' },
   outubrorosa: { name: 'Outubro Rosa', icon: Heart, category: 'Campanhas', period: '01/10 a 27/10', phrase: '👩🏻‍🦰 “Outubro Rosa — a prevenção é o melhor presente que você pode se dar.”' },
+  agostodourado: { name: 'Agosto Dourado', icon: Ribbon, category: 'Campanhas', period: 'Agosto', phrase: '💛 “Agosto Dourado — amamentar é um ato de amor que vale ouro.”' },
   halloween: { name: 'Halloween', icon: Ghost, category: 'Datas Comemorativas', period: '28/10 a 31/10', phrase: '👻 “Gostosuras ou travessuras? Escolha a prevenção e viva sem sustos.”' },
   anonovo: { name: 'Ano Novo', icon: Sparkles, category: 'Datas Comemorativas', period: '28/12 a 03/01', phrase: '🥂 “Ano Novo — saúde nova: check-up em dia vale mais que promessa de virada.”' },
   carnaval: { name: 'Carnaval', icon: FerrisWheel, category: 'Datas Comemorativas', period: 'Fevereiro', phrase: '🎭 “Carnaval — caia na folia, não no pronto-socorro: previna-se e faça sua consulta.”' },
@@ -68,6 +69,8 @@ export function getAutomaticTheme(): Theme {
       return "carnaval";
     case 4: // Abril
       return "pascoa";
+    case 8: // Agosto
+      return "agostodourado";
     case 9: // Setembro
       if (day >= 1 && day <= 7) return "independencia";
       if (day >= 8 && day <= 30) return "setembroamarelo";

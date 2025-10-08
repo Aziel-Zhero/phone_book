@@ -306,8 +306,8 @@
     --card-foreground: 0 60% 30%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 60% 30%;
-    --primary: 50 100% 55%;
-    --primary-foreground: 45 100% 10%;
+    --primary: 50 95% 58%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 270 70% 60%;
     --secondary-foreground: 0 0% 100%;
     --muted: 310 30% 92%;
@@ -318,7 +318,29 @@
     --destructive-foreground: 0 0% 100%;
     --border: 10 30% 85%;
     --input: 10 30% 92%;
-    --ring: 50 100% 55%;
+    --ring: 270 70% 60%;
+  }
+
+  .theme-agostodourado {
+    --background: 45 100% 97%;
+    --foreground: 35 100% 15%;
+    --card: 45 100% 99%;
+    --card-foreground: 35 100% 15%;
+    --popover: 45 100% 99%;
+    --popover-foreground: 35 100% 15%;
+    --primary: 40 100% 50%; /* Dourado/Amarelo */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 30% 85%;
+    --secondary-foreground: 35 100% 15%;
+    --muted: 40 40% 94%;
+    --muted-foreground: 40 20% 40%;
+    --accent: 40 90% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 30% 88%;
+    --input: 40 30% 90%;
+    --ring: 40 90% 50%;
   }
 
   .dark {
