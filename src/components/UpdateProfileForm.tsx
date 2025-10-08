@@ -18,7 +18,7 @@ import {
 import { contacts, type Contact } from '@/lib/contacts-data';
 import { useFormStore } from '@/hooks/useFormStore';
 
-const MAX_RAMAIS = 4;
+const MAX_RAMAIS = 3;
 const MAX_TELEFONES = 2;
 
 export function UpdateProfileForm() {
@@ -33,6 +33,9 @@ export function UpdateProfileForm() {
 
   const [ramais, setRamais] = React.useState<string[]>(Array(MAX_RAMAIS).fill(''));
   const [telefones, setTelefones] = React.useState<string[]>(Array(MAX_TELEFONES).fill(''));
+  const [celular, setCelular] = React.useState('');
+  const [observacoes, setObservacoes] = React.useState('');
+
 
   const uniqueSectors = React.useMemo(() => {
     const sectors = new Set(contacts.map(c => c.setor));
@@ -44,6 +47,8 @@ export function UpdateProfileForm() {
     setSelectedContact(null);
     setRamais(Array(MAX_RAMAIS).fill(''));
     setTelefones(Array(MAX_TELEFONES).fill(''));
+    setCelular('');
+    setObservacoes('');
     const names = contacts.filter(c => c.setor === sector).map(c => c.nome);
     setAvailableNames(names);
   };
@@ -53,19 +58,14 @@ export function UpdateProfileForm() {
     setSelectedContact(contact);
 
     if (contact) {
-      const existingRamais = contact.ramal.split('/').map(r => r.trim()).filter(Boolean);
-      const newRamais = Array(MAX_RAMAIS).fill('');
-      existingRamais.forEach((ramal, i) => {
-        if (i < MAX_RAMAIS) newRamais[i] = ramal;
-      });
-      setRamais(newRamais);
+      const newRamais = [contact.ramal1 || '', contact.ramal2 || '', contact.ramal3 || ''];
+      setRamais(newRamais.slice(0, MAX_RAMAIS));
 
-      const existingTelefones = contact.telefone.split('/').map(t => t.trim()).filter(Boolean);
-      const newTelefones = Array(MAX_TELEFONES).fill('');
-      existingTelefones.forEach((tel, i) => {
-        if (i < MAX_TELEFONES) newTelefones[i] = tel;
-      });
-      setTelefones(newTelefones);
+      const newTelefones = [contact.telefone1 || '', contact.telefone2 || ''];
+      setTelefones(newTelefones.slice(0, MAX_TELEFONES));
+      
+      setCelular(contact.celular || '');
+      setObservacoes(contact.observacoes || '');
     }
   };
 
@@ -90,8 +90,13 @@ export function UpdateProfileForm() {
 
     const updatedData = {
       contactId: selectedContact?.id,
-      ramais: ramais.filter(Boolean).join(' / '),
-      telefones: telefones.filter(Boolean).join(' / '),
+      ramal1: ramais[0],
+      ramal2: ramais[1],
+      ramal3: ramais[2],
+      telefone1: telefones[0],
+      telefone2: telefones[1],
+      celular: celular,
+      observacoes: observacoes,
     };
     console.log('Dados a serem enviados:', updatedData);
 
@@ -131,7 +136,7 @@ export function UpdateProfileForm() {
 
         {selectedSector && (
           <div className="space-y-2">
-            <Label htmlFor="nome">Nome</Label>
+            <Label htmlFor="nome">Usuário</Label>
             <Select onValueChange={handleNameChange} disabled={!availableNames.length}>
               <SelectTrigger id="nome">
                 <SelectValue placeholder="Selecione seu nome" />
@@ -149,8 +154,8 @@ export function UpdateProfileForm() {
       {selectedContact && (
         <div className="space-y-6 border-t pt-6">
           <div className="space-y-4">
-            <Label>Ramais (até {MAX_RAMAIS})</Label>
-            <div className="grid grid-cols-2 gap-4">
+            <Label>Ramais</Label>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {ramais.map((ramal, i) => (
                 <Input
                   key={`ramal-${i}`}
@@ -163,7 +168,7 @@ export function UpdateProfileForm() {
             </div>
           </div>
           <div className="space-y-4">
-            <Label>Telefones (até {MAX_TELEFONES})</Label>
+            <Label>Telefones</Label>
              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {telefones.map((tel, i) => (
                 <Input
@@ -175,6 +180,14 @@ export function UpdateProfileForm() {
                 />
               ))}
             </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="celular">Celular</Label>
+            <Input id="celular" value={celular} onChange={e => setCelular(e.target.value)} placeholder="Celular" />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="observacoes">Observações</Label>
+            <Input id="observacoes" value={observacoes} onChange={e => setObservacoes(e.target.value)} placeholder="Observações" />
           </div>
         </div>
       )}

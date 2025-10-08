@@ -10,7 +10,7 @@ export default function MedicosCooperadosPage() {
   return (
     <ContactList 
       title="Médicos Cooperados"
-      contacts={contacts.filter(c => c.cargo.toLowerCase().includes('médico'))}
+      contacts={contacts.filter(c => c.setor.toLowerCase().includes('cooperado'))}
       icon={<Stethoscope className="h-6 w-6 text-primary" />}
     />
   );

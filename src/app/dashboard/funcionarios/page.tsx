@@ -10,7 +10,7 @@ export default function FuncionariosPage() {
   return (
     <ContactList 
       title="Funcionários"
-      contacts={contacts.filter(c => !c.setor.toLowerCase().includes('ex-'))}
+      contacts={contacts} // Mostra todos os contatos como funcionários
       icon={<UserCog className="h-6 w-6 text-primary" />}
     />
   );

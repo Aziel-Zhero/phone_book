@@ -66,8 +66,12 @@ export default function ContactList({ title, contacts, icon }: ContactListProps)
     const filtered = contacts.filter(contact =>
       contact.nome.toLowerCase().includes(lowercasedFilter) ||
       contact.setor.toLowerCase().includes(lowercasedFilter) ||
-      (contact.ramal && contact.ramal.toString().toLowerCase().includes(lowercasedFilter)) ||
-      (contact.telefone && contact.telefone.toString().toLowerCase().includes(lowercasedFilter)) ||
+      (contact.ramal1 && contact.ramal1.toLowerCase().includes(lowercasedFilter)) ||
+      (contact.ramal2 && contact.ramal2.toLowerCase().includes(lowercasedFilter)) ||
+      (contact.ramal3 && contact.ramal3.toLowerCase().includes(lowercasedFilter)) ||
+      (contact.telefone1 && contact.telefone1.toLowerCase().includes(lowercasedFilter)) ||
+      (contact.telefone2 && contact.telefone2.toLowerCase().includes(lowercasedFilter)) ||
+      (contact.celular && contact.celular.toLowerCase().includes(lowercasedFilter)) ||
       (contact.observacoes && contact.observacoes.toLowerCase().includes(lowercasedFilter))
     );
     setFilteredContacts(filtered);
@@ -99,7 +103,7 @@ export default function ContactList({ title, contacts, icon }: ContactListProps)
            </div>
            <Input
             type="text"
-            placeholder="Buscar por nome, setor, ramal..."
+            placeholder="Buscar por usuário, setor, ramal..."
             className="w-full pl-10 pr-4 py-2"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
@@ -112,9 +116,13 @@ export default function ContactList({ title, contacts, icon }: ContactListProps)
           <TableHeader className="sticky top-0 bg-card z-10">
             <TableRow>
               <TableHead>Setor</TableHead>
-              <TableHead>Nome</TableHead>
-              <TableHead>Ramal</TableHead>
-              <TableHead>Telefone</TableHead>
+              <TableHead>Usuário</TableHead>
+              <TableHead>Ramal 1</TableHead>
+              <TableHead>Ramal 2</TableHead>
+              <TableHead>Ramal 3</TableHead>
+              <TableHead>Telefone 1</TableHead>
+              <TableHead>Telefone 2</TableHead>
+              <TableHead>Celular</TableHead>
               <TableHead>Observações</TableHead>
             </TableRow>
           </TableHeader>
@@ -124,14 +132,18 @@ export default function ContactList({ title, contacts, icon }: ContactListProps)
                 <TableRow key={contact.id}>
                   <TableCell className="py-2 px-4">{contact.setor}</TableCell>
                   <TableCell className="font-medium py-2 px-4">{contact.nome}</TableCell>
-                  <TableCell className="py-2 px-4">{contact.ramal}</TableCell>
-                  <TableCell className="py-2 px-4">{contact.telefone}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.ramal1}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.ramal2}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.ramal3}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.telefone1}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.telefone2}</TableCell>
+                  <TableCell className="py-2 px-4">{contact.celular}</TableCell>
                   <TableCell className="py-2 px-4">{contact.observacoes}</TableCell>
                 </TableRow>
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={5} className="h-24 text-center">
+                <TableCell colSpan={9} className="h-24 text-center">
                   Nenhum resultado encontrado.
                 </TableCell>
               </TableRow>
@@ -149,8 +161,10 @@ export default function ContactList({ title, contacts, icon }: ContactListProps)
               </CardHeader>
               <CardContent className="p-4 pt-0 text-sm space-y-1">
                 <p><strong>Setor:</strong> {contact.setor}</p>
-                <p><strong>Ramal:</strong> {contact.ramal || 'N/A'}</p>
-                <p><strong>Telefone:</strong> {contact.telefone || 'N/A'}</p>
+                <p><strong>Ramal 1:</strong> {contact.ramal1 || 'N/A'}</p>
+                 <p><strong>Ramal 2:</strong> {contact.ramal2 || 'N/A'}</p>
+                <p><strong>Telefone 1:</strong> {contact.telefone1 || 'N/A'}</p>
+                <p><strong>Celular:</strong> {contact.celular || 'N/A'}</p>
                 <p><strong>Observações:</strong> {contact.observacoes || 'N/A'}</p>
               </CardContent>
             </Card>

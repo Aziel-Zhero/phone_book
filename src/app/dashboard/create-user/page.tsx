@@ -13,35 +13,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
 import { BookUser } from 'lucide-react';
-import type { CheckedState } from '@radix-ui/react-checkbox';
 
 export default function CreateUserPage() {
-  const [isMedico, setIsMedico] = React.useState(false);
-  const [crm, setCrm] = React.useState('');
-  const [generatedPassword, setGeneratedPassword] = React.useState('');
-
-  const handleGerarSenha = () => {
-    const prefixo = 'Uni';
-    const numeros = Math.floor(100 + Math.random() * 900);
-    const caracteresEspeciais = ['@', '#', '$', '%', '&', '*', '!', '?'];
-    const caracterAleatorio =
-      caracteresEspeciais[
-        Math.floor(Math.random() * caracteresEspeciais.length)
-      ];
-    const senhaGerada = prefixo + numeros + caracterAleatorio;
-    setGeneratedPassword(senhaGerada);
-  };
-
-  const handleCheckboxChange = (checked: CheckedState) => {
-    const isChecked = checked === true;
-    setIsMedico(isChecked);
-    if (!isChecked) {
-      setCrm('');
-    }
-  };
 
   return (
     <div className="flex-1">
@@ -58,14 +33,10 @@ export default function CreateUserPage() {
           <form>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <Label htmlFor="nome">Nome</Label>
+                <Label htmlFor="nome">Usuário</Label>
                 <Input id="nome" name="nome" required />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="sobrenome">Sobrenome</Label>
-                <Input id="sobrenome" name="sobrenome" required />
-              </div>
-
+              
               <div className="space-y-2">
                 <Label htmlFor="setor">Setor</Label>
                 <Select name="setor" required>
@@ -73,91 +44,43 @@ export default function CreateUserPage() {
                     <SelectValue placeholder="Selecione o setor" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="1">Sede</SelectItem>
-                    <SelectItem value="2">Hospital</SelectItem>
-                    <SelectItem value="3">Telefones Diversos</SelectItem>
-                    <SelectItem value="4">Clínica</SelectItem>
-                    <SelectItem value="5">Unimeds</SelectItem>
-                    <SelectItem value="6">Cooperado</SelectItem>
-                    <SelectItem value="8">Ramais Diversos</SelectItem>
-                    <SelectItem value="9">Outros Médicos</SelectItem>
+                    <SelectItem value="Sede">Sede</SelectItem>
+                    <SelectItem value="Hospital">Hospital</SelectItem>
+                    <SelectItem value="Telefones Diversos">Telefones Diversos</SelectItem>
+                    <SelectItem value="Clínica">Clínica</SelectItem>
+                    <SelectItem value="Unimeds">Unimeds</SelectItem>
+                    <SelectItem value="Cooperado">Cooperado</SelectItem>
+                    <SelectItem value="Ramais Diversos">Ramais Diversos</SelectItem>
+                    <SelectItem value="Outros Médicos">Outros Médicos</SelectItem>
+                     <SelectItem value="Tecnologia da Informação">Tecnologia da Informação</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="tipo">Tipo</Label>
-                <Select name="tipo" required>
-                  <SelectTrigger id="tipo">
-                    <SelectValue placeholder="Selecione o tipo" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1">Médico</SelectItem>
-                    <SelectItem value="2">Funcionário</SelectItem>
-                    <SelectItem value="3">Tecnologia</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="md:col-span-2 flex flex-col sm:flex-row sm:items-center sm:space-x-8 space-y-4 sm:space-y-0">
-                 <div className="flex items-center gap-3">
-                    <Checkbox
-                        id="isMedico"
-                        checked={isMedico}
-                        onCheckedChange={handleCheckboxChange}
-                    />
-                    <Label htmlFor="isMedico" className="font-medium text-muted-foreground whitespace-nowrap">
-                        É Médico?
-                    </Label>
-                 </div>
-                 <div className="w-full space-y-2">
-                    <Label htmlFor="crm">CRM</Label>
-                    <Input
-                        id="crm"
-                        name="crm"
-                        value={crm}
-                        onChange={(e) => setCrm(e.target.value)}
-                        disabled={!isMedico}
-                        placeholder={isMedico ? "Digite o CRM" : "Não aplicável"}
-                        required={isMedico}
-                    />
-                 </div>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="tel1">Telefone 1</Label>
-                <Input id="tel1" name="tel1" required />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="tel2">Telefone 2</Label>
-                <Input id="tel2" name="tel2" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="tel3">Telefone Corporativo</Label>
-                <Input id="tel3" name="tel3" />
+                <Label htmlFor="ramal1">Ramal 1</Label>
+                <Input id="ramal1" name="ramal1" />
               </div>
                <div className="space-y-2">
-                <Label htmlFor="tel4">Ramal 1</Label>
-                <Input id="tel4" name="tel4" />
+                <Label htmlFor="ramal2">Ramal 2</Label>
+                <Input id="ramal2" name="ramal2" />
               </div>
                <div className="space-y-2">
-                <Label htmlFor="tel5">Ramal 2</Label>
-                <Input id="tel5" name="tel5" />
+                <Label htmlFor="ramal3">Ramal 3</Label>
+                <Input id="ramal3" name="ramal3" />
               </div>
 
-              <div className="flex items-end gap-4 flex-wrap">
-                 <Button type="button" variant="secondary" onClick={handleGerarSenha}>
-                    Gerar Senha
-                 </Button>
-                <div className="flex-1 min-w-[150px] space-y-2">
-                    <Label htmlFor="senha">Senha</Label>
-                    <Input
-                        id="senha"
-                        name="senha"
-                        value={generatedPassword}
-                        readOnly
-                    />
-                </div>
+              <div className="space-y-2">
+                <Label htmlFor="telefone1">Telefone 1</Label>
+                <Input id="telefone1" name="telefone1" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="telefone2">Telefone 2</Label>
+                <Input id="telefone2" name="telefone2" />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="celular">Celular</Label>
+                <Input id="celular" name="celular" />
               </div>
 
               <div className="md:col-span-2 space-y-2">

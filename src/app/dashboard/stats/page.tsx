@@ -56,26 +56,30 @@ const chartConfig = {
 export default function StatsPage() {
 
   const handleGenerateReport = () => {
-    const headers = ['Nome', 'Setor', 'Cargo', 'Ramal', 'Telefone', 'Celular', 'Observacoes'];
+    const headers = ['Usuário', 'Setor', 'Ramal 1', 'Ramal 2', 'Ramal 3', 'Telefone 1', 'Telefone 2', 'Celular', 'Observações'];
     
     const sanitizeCell = (cellValue: string | undefined | null): string => {
         if (cellValue === null || cellValue === undefined) {
             return '""';
         }
         const str = String(cellValue);
+        // Envolve o valor em aspas duplas se contiver ponto e vírgula, aspas ou nova linha
         if (str.includes(';') || str.includes('"') || str.includes('\n')) {
+            // Escapa aspas duplas existentes duplicando-as
             return `"${str.replace(/"/g, '""')}"`;
         }
-        return `"${str}"`;
+        return `"${str}"`; // Envolve todos os valores em aspas para consistência
     };
 
     const csvRows = contacts.map(c => 
         [
             sanitizeCell(c.nome),
             sanitizeCell(c.setor),
-            sanitizeCell(c.cargo),
-            sanitizeCell(c.ramal),
-            sanitizeCell(c.telefone),
+            sanitizeCell(c.ramal1),
+            sanitizeCell(c.ramal2),
+            sanitizeCell(c.ramal3),
+            sanitizeCell(c.telefone1),
+            sanitizeCell(c.telefone2),
             sanitizeCell(c.celular),
             sanitizeCell(c.observacoes)
         ].join(';')

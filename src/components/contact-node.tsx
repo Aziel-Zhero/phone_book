@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -8,8 +9,9 @@ import { Phone, Star } from 'lucide-react';
 import type { Contact } from '@/lib/contacts-data';
 
 const ContactNode: React.FC<NodeProps<Contact>> = ({ data }) => {
-  const { nome, cargo, email, ramal, celular, id } = data;
+  const { nome, observacoes, ramal1, celular, id } = data;
   const initials = nome.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+  const cargo = observacoes || 'Setor de TI';
 
   return (
     <>
@@ -26,10 +28,10 @@ const ContactNode: React.FC<NodeProps<Contact>> = ({ data }) => {
           </div>
         </CardHeader>
         <CardContent className="p-4 pt-0 space-y-2 text-sm">
-          {ramal && (
+          {ramal1 && (
             <div className="flex items-center gap-2">
               <Phone className="h-4 w-4 text-muted-foreground" />
-              <span className="text-muted-foreground">Ramal: {ramal}</span>
+              <span className="text-muted-foreground">Ramal: {ramal1}</span>
             </div>
           )}
           {celular && (
