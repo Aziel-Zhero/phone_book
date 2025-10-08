@@ -42,13 +42,13 @@
     --card-foreground: 0 80% 20%;
     --popover: 10 10% 95%;
     --popover-foreground: 0 80% 20%;
-    --primary: 120 70% 30%;   /* verde */
+    --primary: 120 70% 30%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 85% 45%;   /* vermelho */
+    --secondary: 0 85% 45%;
     --secondary-foreground: 0 0% 100%;
     --muted: 10 20% 85%;
     --muted-foreground: 10 20% 40%;
-    --accent: 40 100% 50%; /* Dourado */
+    --accent: 40 100% 50%;
     --accent-foreground: 30 100% 15%;
     --destructive: 0 85% 45%;
     --destructive-foreground: 0 0% 100%;
@@ -86,13 +86,13 @@
     --card-foreground: 280 100% 20%;
     --popover: 0 0% 100%;
     --popover-foreground: 280 100% 20%;
-    --primary: 320 80% 55%; /* rosa choque */
+    --primary: 320 80% 55%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 140 70% 45%; /* verde */
+    --secondary: 140 70% 45%;
     --secondary-foreground: 0 0% 100%;
     --muted: 310 30% 90%;
     --muted-foreground: 310 20% 40%;
-    --accent: 50 100% 55%;    /* amarelo */
+    --accent: 50 100% 55%;
     --accent-foreground: 280 100% 20%;
     --destructive: 0 90% 60%;
     --destructive-foreground: 0 0% 100%;
@@ -108,9 +108,9 @@
     --card-foreground: 200 80% 20%;
     --popover: 50 100% 90%;
     --popover-foreground: 200 80% 20%;
-    --primary: 200 80% 50%;   /* azul piscina */
+    --primary: 200 80% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 50 90% 50%;  /* amarelo sol */
+    --secondary: 50 90% 50%;
     --secondary-foreground: 200 80% 20%;
     --muted: 50 50% 85%;
     --muted-foreground: 50 30% 40%;
@@ -152,13 +152,13 @@
     --card-foreground: 0 60% 30%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 60% 30%;
-    --primary: 0 85% 55%; /* Vermelho */
+    --primary: 0 85% 55%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 270 70% 60%; /* Roxo */
+    --secondary: 270 70% 60%;
     --secondary-foreground: 0 0% 100%;
     --muted: 310 30% 92%;
     --muted-foreground: 310 20% 40%;
-    --accent: 50 95% 58%; /* Amarelo */
+    --accent: 50 95% 58%;
     --accent-foreground: 50 95% 15%;
     --destructive: 0 85% 55%;
     --destructive-foreground: 0 0% 100%;
@@ -174,13 +174,13 @@
     --card-foreground: 30 50% 20%;
     --popover: 0 0% 100%;
     --popover-foreground: 30 50% 20%;
-    --primary: 30 50% 35%; /* Marrom Chocolate */
+    --primary: 30 50% 35%;
     --primary-foreground: 30 50% 95%;
-    --secondary: 90 40% 80%; /* Verde claro */
+    --secondary: 90 40% 80%;
     --secondary-foreground: 90 40% 25%;
     --muted: 30 50% 95%;
     --muted-foreground: 30 30% 50%;
-    --accent: 50 100% 85%; /* Amarelo claro */
+    --accent: 50 100% 85%;
     --accent-foreground: 50 40% 20%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
@@ -196,13 +196,13 @@
     --card-foreground: 120 100% 15%;
     --popover: 0 0% 100%;
     --popover-foreground: 120 100% 15%;
-    --primary: 120 100% 25%;   /* verde bandeira */
+    --primary: 120 100% 25%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 60 100% 50%;  /* amarelo */
+    --secondary: 60 100% 50%;
     --secondary-foreground: 120 100% 10%;
     --muted: 60 100% 96%;
     --muted-foreground: 60 30% 40%;
-    --accent: 240 60% 50%;     /* azul */
+    --accent: 240 60% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
@@ -218,7 +218,7 @@
     --card-foreground: 20 60% 20%;
     --popover: 30 30% 95%;
     --popover-foreground: 20 60% 20%;
-    --primary: 25 80% 45%;     /* marrom/laranja */
+    --primary: 25 80% 45%;
     --primary-foreground: 0 0% 100%;
     --secondary: 40 40% 60%;
     --secondary-foreground: 20 60% 15%;
@@ -240,7 +240,7 @@
     --card-foreground: 210 20% 25%;
     --popover: 0 0% 100%;
     --popover-foreground: 210 20% 25%;
-    --primary: 200 40% 50%;    /* azul frio */
+    --primary: 200 40% 50%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 20% 70%;
     --secondary-foreground: 220 20% 20%;
@@ -262,13 +262,13 @@
     --card-foreground: 280 40% 25%;
     --popover: 0 0% 100%;
     --popover-foreground: 280 40% 25%;
-    --primary: 280 60% 60%; /* Roxo */
+    --primary: 280 60% 60%;
     --primary-foreground: 280 40% 98%;
-    --secondary: 280 80% 90%; /* Lilás */
+    --secondary: 280 80% 90%;
     --secondary-foreground: 280 40% 25%;
     --muted: 280 50% 95%;
     --muted-foreground: 280 20% 40%;
-    --accent: 310 70% 65%; /* Rosa complementar */
+    --accent: 310 70% 65%;
     --accent-foreground: 310 50% 20%;
     --destructive: 0 80% 60%;
     --destructive-foreground: 0 0% 100%;
