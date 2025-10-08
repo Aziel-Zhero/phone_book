@@ -143,9 +143,11 @@ function Header() {
                     <span>Dashboard</span>
                    </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <KeyRound className="mr-2 h-4 w-4" />
-                  <span>Alterar Senha</span>
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard/change-password">
+                    <KeyRound className="mr-2 h-4 w-4" />
+                    <span>Alterar Senha</span>
+                  </Link>
                 </DropdownMenuItem>
                  <DropdownMenuItem asChild>
                    <Link href="/dashboard/create-user">
