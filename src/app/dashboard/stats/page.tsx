@@ -56,10 +56,33 @@ const chartConfig = {
 export default function StatsPage() {
 
   const handleGenerateReport = () => {
-    const headers = ['Nome', 'Setor', 'Ramal'];
+    const headers = ['Nome', 'Setor', 'Cargo', 'Ramal', 'Telefone', 'Celular', 'Observacoes'];
+    
+    // Helper function to safely wrap values in quotes if they contain commas
+    const sanitizeCell = (cellValue: string | undefined | null) => {
+        if (cellValue === null || cellValue === undefined) {
+            return '""';
+        }
+        const str = String(cellValue);
+        // If the string contains a comma, quote, or newline, wrap it in double quotes
+        // and escape any existing double quotes by doubling them.
+        if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+            return `"${str.replace(/"/g, '""')}"`;
+        }
+        return `"${str}"`; // Always quote to be safe
+    };
+
     const csvContent = [
       headers.join(','),
-      ...contacts.map(c => [c.nome, c.setor, `"${c.ramal}"`].join(','))
+      ...contacts.map(c => [
+          sanitizeCell(c.nome),
+          sanitizeCell(c.setor),
+          sanitizeCell(c.cargo),
+          sanitizeCell(c.ramal),
+          sanitizeCell(c.telefone),
+          sanitizeCell(c.celular),
+          sanitizeCell(c.observacoes)
+      ].join(','))
     ].join('\n');
 
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
