@@ -126,7 +126,10 @@ function Header() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
+                <div className="px-2 py-1.5">
+                  <p className="text-sm font-semibold">Tecnologia da Informação</p>
+                  <p className="text-xs text-muted-foreground">Administradores</p>
+                </div>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                    <Link href="/dashboard/profile">
