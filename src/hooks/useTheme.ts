@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 
-export type Theme = 'default' | 'natal' | 'halloween' | 'verao' | 'anonovo' | 'carnaval' | 'pascoa' | 'independencia' | 'outono' | 'inverno' | 'primavera' | 'novembroazul' | 'outubrorosa' | 'setembroamarelo' | 'agostodourado' | 'protanopia' | 'deuteranopia' | 'tritanopia';
+export type Theme = 'default' | 'natal' | 'halloween' | 'verao' | 'anonovo' | 'carnaval' | 'pascoa' | 'independencia' | 'outono' | 'inverno' | 'primavera' | 'novembroazul' | 'outubrorosa' | 'protanopia' | 'deuteranopia' | 'tritanopia';
 
 export type AccessibilityTheme = {
   type: 'protanopia' | 'deuteranopia' | 'tritanopia' | 'custom' | 'none';
