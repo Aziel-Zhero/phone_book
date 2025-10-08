@@ -10,19 +10,19 @@ const timelineData = [
   {
     year: '2001-2024',
     title: 'A Primeira Lista',
-    image: 'https://picsum.photos/seed/sheet/600/400',
+    image: '/2001.png',
     hint: 'spreadsheet document',
   },
   {
     year: '2024',
     title: 'A Segunda Lista',
-    image: 'https://picsum.photos/seed/oldsystem/600/400',
+    image: '/2024.png',
     hint: 'old software',
   },
   {
     year: '2025',
     title: 'A Agenda Atual',
-    image: 'https://picsum.photos/seed/newsystem/600/400',
+    image: '/2025.png',
     hint: 'modern interface',
   },
 ];
