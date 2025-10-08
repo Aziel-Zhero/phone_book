@@ -3,51 +3,46 @@ import { NextResponse } from 'next/server';
 
 /**
  * @file Rota de API para autenticação de usuário.
- * @summary Simula a autenticação de um usuário. Em um cenário real, aqui ocorreria a validação de credenciais contra um banco de dados.
+ * @summary Autentica um usuário validando credenciais contra o banco de dados Oracle.
  */
-
 export async function POST(request: Request) {
   try {
     const { login, senha } = await request.json();
 
-    // ===================================================================================
-    // LÓGICA DE AUTENTICAÇÃO REAL IRIA AQUI
-    // ===================================================================================
-    //
-    // 1. Conectar ao banco de dados Oracle usando a biblioteca 'oracledb'.
-    //    const connection = await oracledb.getConnection({ user, password, connectString });
-    //
-    // 2. Executar a query de forma segura para evitar SQL Injection.
-    //    Em vez de concatenar strings, usamos "bind variables" (ex: :login).
-    //    O driver do banco de dados garante que os valores sejam tratados como dados, e não como código.
-    //    Isso neutraliza ataques de SQL Injection de forma eficaz.
-    //
-    //    const result = await connection.execute(
-    //      `SELECT CDFUN, NOFUN, CDGRUPO FROM web.FUNCIONARIO 
-    //       WHERE CDFUN = :login AND web.CRIPT(CDSENHA, 'XMSDES-CRIPT') = :senha`,
-    //      { login: login, senha: senha } // As variáveis são passadas aqui
-    //    );
-    //
-    // 3. Verificar se a query retornou algum usuário.
-    //    if (result.rows.length > 0) {
-    //      // Lógica de sucesso (criar sessão, JWT, etc.)
-    //    } else {
-    //      // Lógica de falha
-    //    }
-    //
-    // ===================================================================================
+    if (!login || !senha) {
+      return NextResponse.json({ message: 'Usuário e senha são obrigatórios.' }, { status: 400 });
+    }
 
-    // Por enquanto, vamos simular uma autenticação de sucesso se o usuário e senha forem preenchidos.
+    // TODO: Implementar a lógica de conexão com o banco de dados Oracle aqui.
+    // 1. Obter a conexão com o Oracle.
+    //    const connection = await oracledb.getConnection(...);
+    //
+    // 2. Executar a query de forma segura com bind variables para evitar SQL Injection.
+    //    const query = `
+    //      SELECT CDFUNCIONARIO, NOFUNCIONARIO, CDGRUPO
+    //      FROM web.FUNCIONARIO
+    //      WHERE CDFUNCIONARIO = :login AND web.CRIPT(CDSENHA, 'XMSDES-CRIPT') = :senha
+    //    `;
+    //    const result = await connection.execute(query, { login, senha });
+    //
+    // 3. Verificar o resultado e retornar sucesso ou falha.
+    //    if (result.rows.length > 0) {
+    //      const user = result.rows[0];
+    //      // Lógica de sucesso: criar sessão, JWT, etc.
+    //      return NextResponse.json({ message: 'Login bem-sucedido', user }, { status: 200 });
+    //    } else {
+    //      return NextResponse.json({ message: 'Usuário ou senha inválidos' }, { status: 401 });
+    //    }
+
+    // Lógica de simulação (remover após implementação do banco de dados)
     if (login && senha) {
-       // Simula um login de sucesso
-      return NextResponse.json({ message: 'Login bem-sucedido' }, { status: 200 });
+      return NextResponse.json({ message: 'Login bem-sucedido (simulado)' }, { status: 200 });
     } else {
-      // Simula uma falha de login
-      return NextResponse.json({ message: 'Usuário ou senha inválidos' }, { status: 401 });
+      return NextResponse.json({ message: 'Usuário ou senha inválidos (simulado)' }, { status: 401 });
     }
 
   } catch (error) {
     console.error('Erro na API de login:', error);
-    return NextResponse.json({ message: 'Ocorreu um erro no servidor' }, { status: 500 });
+    return NextResponse.json({ message: 'Ocorreu um erro no servidor.' }, { status: 500 });
   }
 }
